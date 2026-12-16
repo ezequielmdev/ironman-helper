@@ -1,37 +1,42 @@
-# Mootrius Ironman Helper — RuneLite Plugin
+# Ironman Helper — RuneLite Plugin
 
-An interactive, Quest-Helper-style progression assistant for **Old School RuneScape** inside **RuneLite**, built directly on the complete [**Mootrius Ironman Guide**](https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide) (15 chapters, 249 structured steps, from Tutorial Island through *Song of the Elves*).
+**Developed by CK8**
 
-> **Safety & Compliance Notice**: This plugin is **100% informational and guidance-only**. It performs zero automated in-game actions, clicks, movement, combat, packet manipulation, reflection into external plugins, or credential handling. It has not yet been submitted to or approved by the official RuneLite Plugin Hub.
+A step-by-step progression guide for **Old School RuneScape** Ironman accounts inside **RuneLite**, guiding your account seamlessly from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Quest Point Cape, and Raids (ToA, CoX & ToB)**.
+
+- **Support & Bug Reports (Discord):** https://discord.gg/Y7AAmYTDJY
+- **Repository:** https://github.com/ezequielmdev/ironman-helper
+
+> **Safety & Compliance Notice:** This plugin is **100% informational and guidance-only**. It performs zero automated in-game actions, clicks, movement, combat, packet manipulation, reflection into external plugins, or credential handling.
 
 ---
 
 ## Key Features
 
-- **Complete Mootrius Ironman Guide in RuneLite**: All 15 chapters and 249 interactive steps packaged in a versioned, JAR-safe JSON dataset (`src/main/resources/guide/mootrius_guide.json`), preserving exact guide order, strategy, tips, coordinates, NPCs, objects, items, skill targets, quests, and wiki anchor links.
+- **Complete 19-Chapter / 282-Step Progression Guide**:
+  - Covers Early Game, Combat Quests, Mid-Game Prep (*Graceful*, *Fighter torso*, *Dragon defender*, *Iban's Staff*, *Barrows Gloves*), *Morytania Hard*, *Kingdom of Miscellania*, *Void Knight*, *Royal Titans*, *Slayer Helmet (i)*, *83 Construction POH*, *Song of the Elves*, *Corrupted Gauntlet (Bowfa)*, *Slayer Bosses & Demonbane*, *Vorkath, Zulrah, God Wars Dungeon (including ACB) & Quest Point Cape*, and *Raids Entry (ToA, CoX, ToB)*.
+  - Packaged in a versioned, JAR-safe JSON dataset (`src/main/resources/guide/mootrius_guide.json`).
+- **Multilingual UI (`EN` / `ES` / `PT-BR`)**:
+  - Instant header flag selector (`US`, `ES`, `BR`) translates instructions, chapter titles, and UI labels while keeping all OSRS game terms (items, quests, skills, NPCs, locations) in official English.
 - **Quest Helper Integration (`QuestIntegrationService`)**:
-  - Implements the exact **`Zoinkwiz/quest-helper` PR #2756** (`PluginMessage("questhelper", "start", ...)`) and **PR #2846** (`PluginMessage("questhelper", "selected", ...)`) protocol over RuneLite's official `EventBus`.
-  - Automatically detects at runtime whether the installed Quest Helper build accepts PR #2756, and seamlessly operates in **Assisted Handoff Mode** on the current official Plugin Hub Quest Helper release (`b7cd9948`).
-  - Saves exact guide checkpoint, suspends Ironman overlays during quests to prevent visual conflicts, detects completion via official RuneLite `Quest.getState(client)` and Achievement Diary `Varbits`, restores overlays & sidebar panel, and advances automatically to the next step.
-  - See [docs/QUEST_HELPER_PR_2756_REPORT.md](docs/QUEST_HELPER_PR_2756_REPORT.md) for the full technical analysis.
-- **Quest-Helper-Style Native Sidebar UI**:
-  - Account badge, Quest Helper integration status pill, compact mode toggle, overall & chapter progress bars.
-  - Current step card with color-coded met/unmet skill & quest requirements, available/bank/missing items, interactive sub-objective checklists, next-step preview, and Wiki link.
-  - **Chapters & Search** tab, **Preparation** lookahead tab (configurable 1–25 steps), and **Sync & Profiles** tab.
+  - Maps all **112 Quests** and **34 Achievement Diaries** (146 total steps) for 1-click handoff.
+  - Emits the official `Zoinkwiz/quest-helper` **PR #2756** (`PluginMessage("questhelper", "start", ...)`) and listens for **PR #2846** (`selected`), with automatic **Assisted Handoff Mode** (copies exact helper name to clipboard, posts colored in-game chat guidance, suspends Ironman overlays, auto-detects completion via official RuneLite `Quest` / `Varbits` APIs, restores overlays & panel, and advances).
+  - See [docs/QUEST_HELPER_PR_2756_REPORT.md](docs/QUEST_HELPER_PR_2756_REPORT.md) for the technical report.
+- **Quest-Helper-Style Native Sidebar & In-Game HUD**:
+  - **Guide**, **Prep**, **Sync**, and **About** tabs + quick header icon buttons for **Configure** and **Discord Support**.
+  - Clicking any chapter immediately synchronizes both the side-panel Active Step Card and the movable in-game HUD overlay (`Alt+Drag`), with clickable Prev / Complete / Skip / Next / Quest Helper controls.
+  - Color-coded live status: **green** for completed/owned/banked items, skills, quests, and diaries; **red** for missing/unmet requirements, with automatic completion locking on verifiable goals.
 - **Smart Suspendable Overlays**:
-  - World highlights (destination tile polygon, relevant NPCs, objects/stalls/doors), minimap destination marker & directional edge arrow, World Map marker, and compact in-game HUD — all customizable in color/alpha and automatically paused during Quest Helper handoff.
-- **Intelligent Progress Detection & Existing Account Sync**:
-  - Auto-detects completed quests (104 mapped RuneLite `Quest` enums), completed Achievement Diaries (all 34 Easy/Medium/Hard diaries via official `Varbits`, including Karamja's threshold `2`), real skill levels (including `SAILING`), live inventory/equipment, and explicitly fresh-only bank snapshots.
-  - Existing-account sync analyzes verifiable progress and suggests a safe resume point without falsely checking off unverified historical steps.
-- **Per-Character Persistence & Dual-Account Launchers (`CK8` + `Iron GyomeiH`)**:
-  - Isolated local JSON profiles under `~/.runelite/mootrius-ironman-helper/profiles/` with atomic writes, rolling `.bak` corruption recovery, JSON export/import, schema/guide migration, and confirmation-gated reset.
-  - Supports running **CK8** and **Iron GyomeiH** (and any other character) independently or simultaneously in separate RuneLite Developer Mode windows with zero credential storage.
+  - World highlights (destination tile, NPCs, objects/stalls/doors), minimap destination marker & directional arrow, World Map marker, and compact in-game HUD — customizable in color/alpha and automatically paused during Quest Helper handoff.
+- **Existing Account Sync & Per-Character Profiles**:
+  - Analyzes real skill levels, completed quests, diaries, and items to jump existing accounts to the right checkpoint without falsely marking unverified manual steps.
+  - Saves isolated local profiles per character under `~/.runelite/mootrius-ironman-helper/profiles/` with atomic writes, `.bak` corruption recovery, JSON export/import, and confirmation-gated reset.
 
 ---
 
 ## Requirements
 
-- **Java**: JDK 11+ (tested with OpenJDK 24.0.1 compiling to `--release 11` bytecode for RuneLite & Plugin Hub compatibility).
+- **Java**: JDK 11+ (compiles to `--release 11` bytecode for RuneLite & Plugin Hub compatibility).
 - **Gradle**: Included via Gradle Wrapper (`gradlew.bat` / `gradlew`, Gradle 8.14.2).
 - **RuneLite API**: `net.runelite:client:latest.release` (verified against `1.13.10`).
 
@@ -40,52 +45,31 @@ An interactive, Quest-Helper-style progression assistant for **Old School RuneSc
 ## Building & Testing
 
 ```powershell
-# Compile and run all automated unit & integration tests
+# Compile and run all 25 automated unit & integration tests
 .\gradlew.bat test
 
 # Build standard plugin JAR (Plugin Hub compatible)
 .\gradlew.bat jar
 
-# Build standalone runnable shadow JAR
-.\gradlew.bat shadowJar
-```
-
----
-
-## Running with Multiple Accounts (`CK8` & `Iron GyomeiH`)
-
-Per official RuneLite developer guidelines (`Using-Jagex-Accounts`), external plugins in development are launched in RuneLite Developer Mode and authenticated manually by the account owner via RuneLite's official **Jagex Auth** sidebar panel — never by modifying the Jagex Launcher or storing credentials.
-
-### Option 1: Convenience Batch Launchers (`scripts/`)
-- **Launch for CK8**: Double-click [`scripts/launch-ck8.bat`](scripts/launch-ck8.bat) (or run `.\gradlew.bat runCk8`).
-- **Launch for Iron GyomeiH**: Double-click [`scripts/launch-iron-gyomeih.bat`](scripts/launch-iron-gyomeih.bat) (or run `.\gradlew.bat runIronGyomeiH`).
-- **Launch BOTH simultaneously**: Double-click [`scripts/launch-both-accounts.bat`](scripts/launch-both-accounts.bat).
-
-### Option 2: Generic Developer Launch
-```powershell
+# Launch RuneLite in Developer Mode
 .\gradlew.bat run
 ```
-In each RuneLite window:
-1. Open the official **Jagex Auth** panel on the RuneLite sidebar and sign in manually.
-2. Select **CK8** in one window and/or **Iron GyomeiH** in the other.
-3. Each account automatically loads and saves its own isolated progress file based on RuneLite's official `RSProfileKey` / character name.
-4. Click **Sync -> Analyze Logged-In Account** to jump straight to each character's real progression point.
-
-See [docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md](docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md) for the full test checklist and Jagex Launcher compatibility details.
 
 ---
 
-## Plugin Hub Submission Readiness
+## Multi-Account Developer Launchers (`CK8` & `Iron GyomeiH`)
 
-- `runelite-plugin.properties` configured with `build=standard` (zero external third-party dependencies beyond `net.runelite:client` transitive deps).
-- 48×48 `icon.png` included at repository root.
-- All plugin resources loaded exclusively via `Class.getResourceAsStream(...)` (JAR-safe).
-- Zero invasive reflection, zero automation, zero credential storage, zero Jagex rule violations.
-- Technical architecture documented in [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md).
+Per official RuneLite developer guidelines, local builds run in RuneLite Developer Mode and authenticate manually through RuneLite's official **Jagex Auth** sidebar panel:
+
+- `.\gradlew.bat runCk8` (or [`scripts/launch-ck8.bat`](scripts/launch-ck8.bat))
+- `.\gradlew.bat runIronGyomeiH` (or [`scripts/launch-iron-gyomeih.bat`](scripts/launch-iron-gyomeih.bat))
+- [`scripts/launch-both-accounts.bat`](scripts/launch-both-accounts.bat) to launch both windows simultaneously.
+
+See [docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md](docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md) and [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for full documentation.
 
 ---
 
 ## Attribution & License
 
-- **Plugin Code**: Licensed under the BSD 2-Clause License.
-- **Guide Data**: Adapted from [**Guide:Mootrius Ironman Guide**](https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide) (Wiki revision `15433886`), originally created by **Mootrius** and contributors on the Old School RuneScape Wiki, used under the **CC BY-NC-SA 3.0** license.
+- **Plugin Code**: Developed by **CK8**, licensed under the **BSD 2-Clause License** (see [LICENSE](LICENSE)).
+- **Guide Foundation**: Early/mid-game routing adapted from the community **Mootrius Ironman Guide** (Old School RuneScape Wiki, revision `15433886`), used under **CC BY-NC-SA 3.0**, expanded with additional Ironman gear, PvM, Quest Cape, and Raids progression chapters.
