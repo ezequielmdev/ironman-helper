@@ -1,8 +1,14 @@
+<p>
+  <img src="docs/images/logo.png" alt="Ironman Helper Logo" width="72" align="left" style="margin-right: 14px;" />
+</p>
+
 # RuneLite Ironman Helper plugin
 
 This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Quest Point Cape, and Raids (ToA, CoX & ToB)**.
 
 Developed by **CK8**.
+
+<br clear="left" />
 
 ---
 
