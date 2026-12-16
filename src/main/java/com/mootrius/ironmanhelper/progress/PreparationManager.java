@@ -115,7 +115,7 @@ public class PreparationManager
 						int curLvl = requirementEvaluator != null ? requirementEvaluator.getSkillLevel(reqSk.getKey()) : 0;
 						boolean met = curLvl >= reqSk.getValue();
 						String label = "Skill: " + reqSk.getValue() + " " + reqSk.getKey()
-							+ (curLvl > 0 ? " (seu: " + curLvl + ")" : "");
+							+ (curLvl > 0 ? " (you: " + curLvl + ")" : "");
 						summary.getNextQuestPrerequisites().add(label);
 						summary.getNextQuestPrerequisiteStatuses().add(
 							new PreparationSummary.PrerequisiteStatus(label, met, false));
@@ -135,7 +135,7 @@ public class PreparationManager
 						int inBank = bankFresh ? bankService.getObservedCount(reqI.getItemId()) : 0;
 						boolean metOnPlayer = onPlayer >= qty;
 						boolean metInBank = !metOnPlayer && bankFresh && (onPlayer + inBank) >= qty;
-						String label = "Item: " + qty + "x " + reqI.getName() + (metInBank ? " [Banco]" : "");
+						String label = "Item: " + qty + "x " + reqI.getName() + (metInBank ? " [Bank]" : "");
 						summary.getNextQuestPrerequisites().add(label);
 						summary.getNextQuestPrerequisiteStatuses().add(
 							new PreparationSummary.PrerequisiteStatus(label, metOnPlayer || metInBank, metInBank));

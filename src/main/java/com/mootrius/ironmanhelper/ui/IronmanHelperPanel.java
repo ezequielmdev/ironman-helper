@@ -82,6 +82,7 @@ import net.runelite.client.util.LinkBrowser;
 public class IronmanHelperPanel extends PluginPanel
 {
 	public static final String DISCORD_INVITE_URL = "https://discord.gg/Y7AAmYTDJY";
+	public static final String GITHUB_REPO_URL = "https://github.com/ezequielmdev/ironman-helper";
 	public static final String PLUGIN_VERSION = "v1.0.0";
 
 	private static final String VIEW_GUIDE = "GUIDE";
@@ -135,6 +136,7 @@ public class IronmanHelperPanel extends PluginPanel
 	private final JCheckBox compactToggle = new JCheckBox("Compact");
 	private final JButton headerConfigBtn = new JButton();
 	private final JButton headerDiscordBtn = new JButton();
+	private final JButton headerGithubBtn = new JButton();
 	private final Map<GuideLanguage, JButton> flagButtons = new EnumMap<>(GuideLanguage.class);
 	private final JProgressBar overallProgressBar = new JProgressBar(0, 100);
 	private final JButton tabGuideBtn = new JButton("Guia");
@@ -207,6 +209,7 @@ public class IronmanHelperPanel extends PluginPanel
 	private final JLabel aboutSupportTitleLabel = new JLabel();
 	private final JTextArea aboutSupportDescArea = createWrapTextArea(false, Color.LIGHT_GRAY);
 	private final JButton aboutDiscordBtn = createCompactButton("Abrir Discord de Suporte", COLOR_DISCORD);
+	private final JButton aboutGithubBtn = createCompactButton("Abrir no GitHub", COLOR_ICON_BTN_BG);
 	private final JButton aboutConfigBtn = createCompactButton("Configurações (Configure)", COLOR_ICON_BTN_BG);
 	private final JTextArea aboutLicenseArea = createWrapTextArea(false, Color.GRAY);
 
@@ -380,6 +383,7 @@ public class IronmanHelperPanel extends PluginPanel
 		compactToggle.setText(t("compact"));
 		headerConfigBtn.setToolTipText(t("btn.config.tip"));
 		headerDiscordBtn.setToolTipText(t("btn.discord.tip"));
+		headerGithubBtn.setToolTipText(t("btn.github.tip"));
 		tabGuideBtn.setText(t("tab.guide"));
 		tabPrepBtn.setText(t("tab.prep"));
 		tabSyncBtn.setText(t("tab.sync"));
@@ -413,6 +417,7 @@ public class IronmanHelperPanel extends PluginPanel
 		aboutSupportTitleLabel.setText(t("about.support_title"));
 		aboutSupportDescArea.setText(t("about.support_desc"));
 		aboutDiscordBtn.setText(t("about.btn_discord"));
+		aboutGithubBtn.setText(t("about.btn_github"));
 		aboutConfigBtn.setText(t("about.btn_config"));
 		aboutLicenseArea.setText(t("about.license"));
 		updateFlagButtonBorders();
@@ -484,8 +489,8 @@ public class IronmanHelperPanel extends PluginPanel
 		title.setForeground(COLOR_ACCENT);
 		titleRow.add(title, BorderLayout.WEST);
 
-		// Square dark icon buttons matching RuneLite style: [Configure Gear] [Discord]
-		JPanel headerActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+		// Square dark icon buttons matching RuneLite style: [Configure Gear] [Discord] [GitHub]
+		JPanel headerActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
 		headerActions.setBackground(COLOR_CARD_BG);
 		configureHeaderIconButton(headerConfigBtn, "/com/mootrius/ironmanhelper/config_icon.png", "⚙", COLOR_ICON_BTN_HOVER);
 		headerConfigBtn.addActionListener(e -> {
@@ -496,8 +501,11 @@ public class IronmanHelperPanel extends PluginPanel
 		});
 		configureHeaderIconButton(headerDiscordBtn, "/com/mootrius/ironmanhelper/discord_icon.png", "D", COLOR_DISCORD);
 		headerDiscordBtn.addActionListener(e -> LinkBrowser.browse(DISCORD_INVITE_URL));
+		configureHeaderIconButton(headerGithubBtn, "/com/mootrius/ironmanhelper/github_icon.png", "G", COLOR_ICON_BTN_HOVER);
+		headerGithubBtn.addActionListener(e -> LinkBrowser.browse(GITHUB_REPO_URL));
 		headerActions.add(headerConfigBtn);
 		headerActions.add(headerDiscordBtn);
+		headerActions.add(headerGithubBtn);
 		titleRow.add(headerActions, BorderLayout.EAST);
 		card.add(titleRow);
 
@@ -869,7 +877,7 @@ public class IronmanHelperPanel extends PluginPanel
 		heroCard.setBackground(COLOR_ACTIVE_STEP_BG);
 		heroCard.setBorder(new CompoundBorder(
 			new MatteBorder(1, 3, 1, 1, COLOR_ACCENT),
-			new EmptyBorder(8, 8, 8, 8)
+			new EmptyBorder(6, 7, 6, 7)
 		));
 
 		JPanel nameRow = new JPanel(new BorderLayout(4, 0));
@@ -937,6 +945,23 @@ public class IronmanHelperPanel extends PluginPanel
 		aboutDiscordBtn.setToolTipText(DISCORD_INVITE_URL);
 		aboutDiscordBtn.addActionListener(e -> LinkBrowser.browse(DISCORD_INVITE_URL));
 		supportCard.add(aboutDiscordBtn);
+
+		try
+		{
+			BufferedImage ghImg = ImageUtil.loadImageResource(
+				IronmanHelperPanel.class, "/com/mootrius/ironmanhelper/github_icon.png");
+			if (ghImg != null)
+			{
+				aboutGithubBtn.setIcon(new ImageIcon(ghImg));
+			}
+		}
+		catch (Exception ignored)
+		{
+		}
+		aboutGithubBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		aboutGithubBtn.setToolTipText(GITHUB_REPO_URL);
+		aboutGithubBtn.addActionListener(e -> LinkBrowser.browse(GITHUB_REPO_URL));
+		supportCard.add(aboutGithubBtn);
 
 		try
 		{
@@ -1653,7 +1678,10 @@ public class IronmanHelperPanel extends PluginPanel
 					{
 						String mark = pre.isMet() ? "✓ " : "✗ ";
 						Color preColor = pre.isMet() ? COLOR_COMPLETE : COLOR_UNMET;
-						card.add(createWrapTextAreaWithText(mark + pre.getLabel(), preColor));
+						String localizedLabel = pre.getLabel()
+							.replace("(you: ", "(" + t("you") + " ")
+							.replace("[Bank]", "[" + t("bank") + "]");
+						card.add(createWrapTextAreaWithText(mark + localizedLabel, preColor));
 					}
 				}
 			}

@@ -1,75 +1,66 @@
-# Ironman Helper — RuneLite Plugin
+# RuneLite Ironman Helper plugin
 
-**Developed by CK8**
+This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Quest Point Cape, and Raids (ToA, CoX & ToB)**.
 
-A step-by-step progression guide for **Old School RuneScape** Ironman accounts inside **RuneLite**, guiding your account seamlessly from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Quest Point Cape, and Raids (ToA, CoX & ToB)**.
-
-- **Support & Bug Reports (Discord):** https://discord.gg/Y7AAmYTDJY
-- **Repository:** https://github.com/ezequielmdev/ironman-helper
-
-> **Safety & Compliance Notice:** This plugin is **100% informational and guidance-only**. It performs zero automated in-game actions, clicks, movement, combat, packet manipulation, reflection into external plugins, or credential handling.
+Developed by **CK8**.
 
 ---
 
-## Key Features
+## Using Ironman Helper
 
-- **Complete 19-Chapter / 282-Step Progression Guide**:
-  - Covers Early Game, Combat Quests, Mid-Game Prep (*Graceful*, *Fighter torso*, *Dragon defender*, *Iban's Staff*, *Barrows Gloves*), *Morytania Hard*, *Kingdom of Miscellania*, *Void Knight*, *Royal Titans*, *Slayer Helmet (i)*, *83 Construction POH*, *Song of the Elves*, *Corrupted Gauntlet (Bowfa)*, *Slayer Bosses & Demonbane*, *Vorkath, Zulrah, God Wars Dungeon (including ACB) & Quest Point Cape*, and *Raids Entry (ToA, CoX, ToB)*.
-  - Packaged in a versioned, JAR-safe JSON dataset (`src/main/resources/guide/mootrius_guide.json`).
-- **Multilingual UI (`EN` / `ES` / `PT-BR`)**:
-  - Instant header flag selector (`US`, `ES`, `BR`) translates instructions, chapter titles, and UI labels while keeping all OSRS game terms (items, quests, skills, NPCs, locations) in official English.
-- **Quest Helper Integration (`QuestIntegrationService`)**:
-  - Maps all **112 Quests** and **34 Achievement Diaries** (146 total steps) for 1-click handoff.
-  - Emits the official `Zoinkwiz/quest-helper` **PR #2756** (`PluginMessage("questhelper", "start", ...)`) and listens for **PR #2846** (`selected`), with automatic **Assisted Handoff Mode** (copies exact helper name to clipboard, posts colored in-game chat guidance, suspends Ironman overlays, auto-detects completion via official RuneLite `Quest` / `Varbits` APIs, restores overlays & panel, and advances).
-  - See [docs/QUEST_HELPER_PR_2756_REPORT.md](docs/QUEST_HELPER_PR_2756_REPORT.md) for the technical report.
-- **Quest-Helper-Style Native Sidebar & In-Game HUD**:
-  - **Guide**, **Prep**, **Sync**, and **About** tabs + quick header icon buttons for **Configure** and **Discord Support**.
-  - Clicking any chapter immediately synchronizes both the side-panel Active Step Card and the movable in-game HUD overlay (`Alt+Drag`), with clickable Prev / Complete / Skip / Next / Quest Helper controls.
-  - Color-coded live status: **green** for completed/owned/banked items, skills, quests, and diaries; **red** for missing/unmet requirements, with automatic completion locking on verifiable goals.
-- **Smart Suspendable Overlays**:
-  - World highlights (destination tile, NPCs, objects/stalls/doors), minimap destination marker & directional arrow, World Map marker, and compact in-game HUD — customizable in color/alpha and automatically paused during Quest Helper handoff.
-- **Existing Account Sync & Per-Character Profiles**:
-  - Analyzes real skill levels, completed quests, diaries, and items to jump existing accounts to the right checkpoint without falsely marking unverified manual steps.
-  - Saves isolated local profiles per character under `~/.runelite/mootrius-ironman-helper/profiles/` with atomic writes, `.bak` corruption recovery, JSON export/import, and confirmation-gated reset.
+Firstly, install **Ironman Helper** from the RuneLite Plugin Hub (or run it in Developer Mode).
+
+You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 282-step progression checklist, switch languages (`EN` / `ES` / `PT-BR`), or jump directly to any chapter.
+
+<img src="docs/images/sidebar.png" alt="Ironman Helper Sidebar" width="240" />
+
+Once you select a chapter or step, both the sidebar card and the movable **in-game HUD** (`Alt + Drag`) update immediately to show your active goal, location, distance, and live requirements — **green** when met/owned (including your bank) and **red** when still missing. The world map, minimap, and in-game overlays highlight your next destination as seen below.
+
+![Ironman Helper In-Game HUD and Sidebar](docs/images/ingame_hud.jpg)
+
+At this stage, simply follow the steps — verifiable goals check themselves off and advance automatically!
 
 ---
 
-## Requirements
+## Preparation & Existing Account Sync
 
-- **Java**: JDK 11+ (compiles to `--release 11` bytecode for RuneLite & Plugin Hub compatibility).
-- **Gradle**: Included via Gradle Wrapper (`gradlew.bat` / `gradlew`, Gradle 8.14.2).
-- **RuneLite API**: `net.runelite:client:latest.release` (verified against `1.13.10`).
+Use the **Prep** tab to plan ahead across the next 1–25 steps, seeing upcoming **skill goals**, **items needed**, **items to keep**, and **upcoming quests & diaries** in one place so you save bank trips.
 
----
+<img src="docs/images/prep_tab.png" alt="Ironman Helper Preparation Tab" width="240" />
 
-## Building & Testing
-
-```powershell
-# Compile and run all 25 automated unit & integration tests
-.\gradlew.bat test
-
-# Build standard plugin JAR (Plugin Hub compatible)
-.\gradlew.bat jar
-
-# Launch RuneLite in Developer Mode
-.\gradlew.bat run
-```
+Already started your Ironman? Open the **Sync** tab and click **Analyze Logged-In Account (Sync)** to scan your real skill levels, completed quests, and Achievement Diaries and jump straight to the right checkpoint.
 
 ---
 
-## Multi-Account Developer Launchers (`CK8` & `Iron GyomeiH`)
+## Other plugins
 
-Per official RuneLite developer guidelines, local builds run in RuneLite Developer Mode and authenticate manually through RuneLite's official **Jagex Auth** sidebar panel:
+Ironman Helper works together with other plugins to give a unified progression experience.
 
-- `.\gradlew.bat runCk8` (or [`scripts/launch-ck8.bat`](scripts/launch-ck8.bat))
-- `.\gradlew.bat runIronGyomeiH` (or [`scripts/launch-iron-gyomeih.bat`](scripts/launch-iron-gyomeih.bat))
-- [`scripts/launch-both-accounts.bat`](scripts/launch-both-accounts.bat) to launch both windows simultaneously.
+### Quest Helper
 
-See [docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md](docs/TESTING_AND_MULTI_ACCOUNT_GUIDE.md) and [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for full documentation.
+All **112 Quests** and **34 Achievement Diaries** in the guide are linked to [**Quest Helper**](https://github.com/Zoinkwiz/quest-helper).
+
+- Clicking a quest or diary step suspends Ironman Helper overlays to avoid visual clutter, sends the Quest Helper start message (PR #2756) or activates **Assisted Mode** (copying the exact quest/diary name to your clipboard and showing guidance in game chat).
+- Tip: enable **Auto start quests** in Quest Helper's config so talking to the starting NPC launches the quest automatically.
+- As soon as you finish the quest or diary, Ironman Helper detects completion through RuneLite's official API, restores your overlays and panel, and advances to the next step automatically.
+
+---
+
+## Multi-language support
+
+Click the **US / ES / BR** flags in the plugin header at any time to switch the interface and instructions between **English**, **Español**, and **Português (BR)** — while keeping all OSRS item, quest, skill, NPC, and location names in official English.
+
+---
+
+## Help and discussion
+
+If you've experienced an issue with Ironman Helper, or have a suggestion on how to improve it, please [create an issue](https://github.com/ezequielmdev/ironman-helper/issues/new) with the relevant details.
+
+In addition, there's a [Discord](https://discord.gg/Y7AAmYTDJY) you can use for support, discussion, and bug reports.
 
 ---
 
 ## Attribution & License
 
-- **Plugin Code**: Developed by **CK8**, licensed under the **BSD 2-Clause License** (see [LICENSE](LICENSE)).
-- **Guide Foundation**: Early/mid-game routing adapted from the community **Mootrius Ironman Guide** (Old School RuneScape Wiki, revision `15433886`), used under **CC BY-NC-SA 3.0**, expanded with additional Ironman gear, PvM, Quest Cape, and Raids progression chapters.
+- **Plugin Code**: Developed by **CK8** and licensed under the [BSD 2-Clause License](LICENSE).
+- **Guide Foundation**: Early/mid-game routing adapted from the community *Mootrius Ironman Guide* (OSRS Wiki, CC BY-NC-SA 3.0), expanded through endgame PvM, Quest Point Cape, and Raids.
