@@ -1,32 +1,30 @@
 package com.mootrius.ironmanhelper.progress;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.mootrius.ironmanhelper.guide.GuideManager;
 import com.mootrius.ironmanhelper.model.AccountProgress;
 import com.mootrius.ironmanhelper.model.GuideStep;
 import com.mootrius.ironmanhelper.model.QuestHandoffState;
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
-import net.runelite.client.RuneLite;
+import net.runelite.client.util.Filepath;
 
 /**
- * Manages per-character local JSON persistence under ~/.runelite/mootrius-ironman-helper/profiles/.
+ * Manages per-character local JSON persistence under RuneLite's plugin data directory
+ * (~/.runelite/plugin-data/ironman-helper/profiles/) via {@link Filepath}.
  * Uses atomic writes (.tmp -> target) and rolling .bak backups to guard against file corruption.
  */
 @Slf4j
 @Singleton
 public class ProgressManager
 {
-	private final Path storageDir;
+	private Filepath storageDir;
 	private final Gson prettyGson;
 	private final GuideManager guideManager;
 	private final DataMigrationService migrationService;
@@ -36,16 +34,11 @@ public class ProgressManager
 	@Inject
 	public ProgressManager(Gson baseGson, GuideManager guideManager, DataMigrationService migrationService)
 	{
-		this(
-			RuneLite.RUNELITE_DIR.toPath().resolve("mootrius-ironman-helper").resolve("profiles"),
-			baseGson,
-			guideManager,
-			migrationService
-		);
+		this(null, baseGson, guideManager, migrationService);
 	}
 
 	public ProgressManager(
-		Path storageDir,
+		Filepath storageDir,
 		Gson baseGson,
 		GuideManager guideManager,
 		DataMigrationService migrationService)
@@ -56,17 +49,28 @@ public class ProgressManager
 		this.migrationService = migrationService;
 	}
 
+	public synchronized void setStorageDir(Filepath storageDir)
+	{
+		this.storageDir = storageDir;
+	}
+
 	public synchronized AccountProgress loadProfile(String profileKey, String characterName)
 	{
 		String safeKey = AccountProfileManager.sanitizeKey(profileKey);
-		Path file = getProfileFile(safeKey);
-		Path backup = getBackupFile(safeKey);
+		AccountProgress loaded = null;
+		Filepath file = null;
 
-		AccountProgress loaded = readProgressSafe(file);
-		if (loaded == null && Files.exists(backup))
+		if (storageDir != null)
 		{
-			log.warn("Primary progress file for '{}' was corrupted or missing; recovering from backup.", safeKey);
-			loaded = readProgressSafe(backup);
+			file = getProfileFile(safeKey);
+			Filepath backup = getBackupFile(safeKey);
+
+			loaded = readProgressSafe(file);
+			if (loaded == null && backup.exists())
+			{
+				log.warn("Primary progress file for '{}' was corrupted or missing; recovering from backup.", safeKey);
+				loaded = readProgressSafe(backup);
+			}
 		}
 
 		if (loaded == null)
@@ -82,7 +86,10 @@ public class ProgressManager
 			}
 			if (migrationService.migrateIfNeeded(loaded))
 			{
-				createPreMigrationBackup(file, safeKey);
+				if (file != null)
+				{
+					createPreMigrationBackup(file, safeKey);
+				}
 				saveProgress(loaded);
 			}
 		}
@@ -110,35 +117,35 @@ public class ProgressManager
 
 	public synchronized void saveProgress(AccountProgress progress)
 	{
-		if (progress == null || progress.getProfileKey() == null)
+		if (progress == null || progress.getProfileKey() == null || storageDir == null)
 		{
 			return;
 		}
 		try
 		{
-			Files.createDirectories(storageDir);
+			storageDir.createDirectories();
 			String safeKey = AccountProfileManager.sanitizeKey(progress.getProfileKey());
-			Path target = getProfileFile(safeKey);
-			Path backup = getBackupFile(safeKey);
-			Path temp = storageDir.resolve(safeKey + ".json.tmp");
+			Filepath target = getProfileFile(safeKey);
+			Filepath backup = getBackupFile(safeKey);
+			Filepath temp = storageDir.joinSegment(safeKey + ".json.tmp");
 
 			progress.setLastUpdatedEpochMs(System.currentTimeMillis());
 			String json = prettyGson.toJson(progress);
 
 			// Preserve existing valid file as .bak before replacing
-			if (Files.exists(target))
+			if (target.exists())
 			{
-				Files.copy(target, backup, StandardCopyOption.REPLACE_EXISTING);
+				target.copyTo(backup, StandardCopyOption.REPLACE_EXISTING);
 			}
 
-			Files.writeString(temp, json, StandardCharsets.UTF_8);
+			temp.write(json);
 			try
 			{
-				Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+				temp.moveTo(target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 			}
 			catch (AtomicMoveNotSupportedException ex)
 			{
-				Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+				temp.moveTo(target, StandardCopyOption.REPLACE_EXISTING);
 			}
 		}
 		catch (IOException ex)
@@ -147,20 +154,27 @@ public class ProgressManager
 		}
 	}
 
-	public synchronized void exportToFile(AccountProgress progress, Path destination) throws IOException
+	public synchronized void exportToFile(AccountProgress progress, Filepath destination) throws IOException
 	{
-		if (destination.getParent() != null)
+		if (!destination.isRoot())
 		{
-			Files.createDirectories(destination.getParent());
+			destination.getParent().createDirectories();
 		}
-		Files.writeString(destination, prettyGson.toJson(progress), StandardCharsets.UTF_8);
+		destination.write(prettyGson.toJson(progress));
 	}
 
-	public synchronized AccountProgress importFromFile(Path source, String targetProfileKey, String characterName)
+	public synchronized AccountProgress importFromFile(Filepath source, String targetProfileKey, String characterName)
 		throws IOException
 	{
-		String content = Files.readString(source, StandardCharsets.UTF_8);
-		AccountProgress imported = prettyGson.fromJson(content, AccountProgress.class);
+		AccountProgress imported;
+		try (BufferedReader reader = source.openBufferedReader())
+		{
+			imported = prettyGson.fromJson(reader, AccountProgress.class);
+		}
+		catch (JsonParseException ex)
+		{
+			throw new IOException("Imported progress file contains invalid JSON.", ex);
+		}
 		if (imported == null)
 		{
 			throw new IOException("Imported progress file was empty or invalid JSON.");
@@ -185,17 +199,17 @@ public class ProgressManager
 		return fresh;
 	}
 
-	public Path getProfileFile(String profileKey)
+	public Filepath getProfileFile(String profileKey)
 	{
-		return storageDir.resolve(AccountProfileManager.sanitizeKey(profileKey) + ".json");
+		return storageDir.joinSegment(AccountProfileManager.sanitizeKey(profileKey) + ".json");
 	}
 
-	public Path getBackupFile(String profileKey)
+	public Filepath getBackupFile(String profileKey)
 	{
-		return storageDir.resolve(AccountProfileManager.sanitizeKey(profileKey) + ".json.bak");
+		return storageDir.joinSegment(AccountProfileManager.sanitizeKey(profileKey) + ".json.bak");
 	}
 
-	public Path getStorageDir()
+	public Filepath getStorageDir()
 	{
 		return storageDir;
 	}
@@ -216,16 +230,15 @@ public class ProgressManager
 			.build();
 	}
 
-	private AccountProgress readProgressSafe(Path path)
+	private AccountProgress readProgressSafe(Filepath path)
 	{
-		if (!Files.exists(path))
+		if (path == null || !path.exists())
 		{
 			return null;
 		}
-		try
+		try (BufferedReader reader = path.openBufferedReader())
 		{
-			String json = Files.readString(path, StandardCharsets.UTF_8);
-			AccountProgress parsed = prettyGson.fromJson(json, AccountProgress.class);
+			AccountProgress parsed = prettyGson.fromJson(reader, AccountProgress.class);
 			if (parsed == null || parsed.getCurrentStepId() == null)
 			{
 				return null;
@@ -239,16 +252,17 @@ public class ProgressManager
 		}
 	}
 
-	private void createPreMigrationBackup(Path file, String safeKey)
+	private void createPreMigrationBackup(Filepath file, String safeKey)
 	{
-		if (!Files.exists(file))
+		if (file == null || !file.exists() || storageDir == null)
 		{
 			return;
 		}
 		try
 		{
-			Path migrationBackup = storageDir.resolve(safeKey + ".pre-migration-" + System.currentTimeMillis() + ".json");
-			Files.copy(file, migrationBackup, StandardCopyOption.REPLACE_EXISTING);
+			Filepath migrationBackup = storageDir.joinSegment(
+				safeKey + ".pre-migration-" + System.currentTimeMillis() + ".json");
+			file.copyTo(migrationBackup, StandardCopyOption.REPLACE_EXISTING);
 		}
 		catch (IOException ex)
 		{

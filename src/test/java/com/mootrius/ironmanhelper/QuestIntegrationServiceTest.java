@@ -26,6 +26,7 @@ import net.runelite.client.events.PluginMessage;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.plugins.PluginManager;
+import net.runelite.client.util.Filepath;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -70,7 +71,7 @@ public class QuestIntegrationServiceTest
 		guideManager.load();
 		stepManager = new StepManager(guideManager);
 		progressManager = new ProgressManager(
-			tempFolder.newFolder("qh_profiles").toPath(),
+			Filepath.Unchecked.getRooted(tempFolder.newFolder("qh_profiles").toPath()),
 			gson,
 			guideManager,
 			new DataMigrationService(guideManager)

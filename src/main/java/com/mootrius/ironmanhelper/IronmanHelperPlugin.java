@@ -26,7 +26,6 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.nio.file.Path;
 import javax.inject.Inject;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
@@ -62,6 +61,7 @@ import net.runelite.client.util.Text;
 @Slf4j
 @PluginDescriptor(
 	name = "Ironman Helper",
+	internalName = "ironman-helper",
 	description = "Interactive Ironman progression assistant by CK8, with Quest Helper integration, overlays, and per-account tracking.",
 	tags = {"ironman", "guide", "progression", "quest", "helper", "skilling", "ck8"}
 )
@@ -106,10 +106,11 @@ public class IronmanHelperPlugin extends Plugin
 	}
 
 	@Override
-	protected void startUp()
+	protected void startUp() throws IOException
 	{
 		guideManager.load();
 		profileManager.refreshActiveProfile();
+		progressManager.setStorageDir(getPluginDirectory().joinSegment("profiles"));
 		progressManager.loadProfile(profileManager.getActiveProfileKey(), profileManager.getActiveCharacterName());
 
 		panel = new IronmanHelperPanel(

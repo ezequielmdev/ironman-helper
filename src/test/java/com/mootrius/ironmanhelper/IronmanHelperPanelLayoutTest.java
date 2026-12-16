@@ -35,6 +35,7 @@ import net.runelite.api.Client;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.ui.PluginPanel;
+import net.runelite.client.util.Filepath;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -56,7 +57,7 @@ public class IronmanHelperPanelLayoutTest
 		guideManager.load();
 		StepManager stepManager = new StepManager(guideManager);
 		ProgressManager progressManager = new ProgressManager(
-			tempFolder.newFolder("ui_test").toPath(), gson, guideManager, new DataMigrationService(guideManager));
+			Filepath.Unchecked.getRooted(tempFolder.newFolder("ui_test").toPath()), gson, guideManager, new DataMigrationService(guideManager));
 		AccountProgress progress = progressManager.loadProfile("iron_gyomeih", "Iron GyomeiH");
 		// Mark step 1 completed and move to step 2 so both checked & active styles render
 		stepManager.markStepCompletedAndAdvance(progress, guideManager.getFirstStep().getId());
@@ -177,7 +178,7 @@ public class IronmanHelperPanelLayoutTest
 		guideManager.load();
 		StepManager stepManager = new StepManager(guideManager);
 		ProgressManager progressManager = new ProgressManager(
-			tempFolder.newFolder("hud_test").toPath(), gson, guideManager, new DataMigrationService(guideManager));
+			Filepath.Unchecked.getRooted(tempFolder.newFolder("hud_test").toPath()), gson, guideManager, new DataMigrationService(guideManager));
 		AccountProgress progress = progressManager.loadProfile("iron_gyomeih_hud", "Iron GyomeiH");
 		GuideStep rogueStep = guideManager.getStepById("ch01_s018").orElseThrow();
 		stepManager.moveToStep(progress, rogueStep.getId());

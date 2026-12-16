@@ -14,6 +14,7 @@ import com.mootrius.ironmanhelper.state.InventoryService;
 import com.mootrius.ironmanhelper.state.RequirementEvaluator;
 import com.mootrius.ironmanhelper.state.StepEvaluator;
 import net.runelite.api.Client;
+import net.runelite.client.util.Filepath;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -48,7 +49,7 @@ public class PerformanceAndMemoryTest
 		StepManager stepManager = new StepManager(guideManager);
 		PreparationManager prepManager = new PreparationManager(guideManager, inv, bank, reqEval);
 		ProgressManager progressManager = new ProgressManager(
-			tempFolder.newFolder("perf").toPath(), gson, guideManager, new DataMigrationService(guideManager));
+			Filepath.Unchecked.getRooted(tempFolder.newFolder("perf").toPath()), gson, guideManager, new DataMigrationService(guideManager));
 		AccountProgress progress = progressManager.loadProfile("perf_ck8", "CK8");
 
 		long evalStart = System.nanoTime();

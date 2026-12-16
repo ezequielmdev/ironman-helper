@@ -132,6 +132,15 @@ public class AccountProfileManager
 		{
 			return DEFAULT_OFFLINE_PROFILE;
 		}
-		return raw.trim().toLowerCase().replaceAll("[^a-z0-9._-]", "_");
+		String sanitized = raw.trim().toLowerCase().replaceAll("[^a-z0-9._-]", "_");
+		while (sanitized.endsWith("."))
+		{
+			sanitized = sanitized.substring(0, sanitized.length() - 1);
+		}
+		if (sanitized.isEmpty())
+		{
+			return DEFAULT_OFFLINE_PROFILE;
+		}
+		return sanitized;
 	}
 }

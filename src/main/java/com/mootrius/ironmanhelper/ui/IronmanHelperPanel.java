@@ -34,8 +34,6 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -52,7 +50,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -71,6 +68,7 @@ import net.runelite.client.ui.DynamicGridLayout;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.ui.components.IconTextField;
+import net.runelite.client.util.Filepath;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.LinkBrowser;
 
@@ -124,8 +122,8 @@ public class IronmanHelperPanel extends PluginPanel
 	private Runnable onCancelHandoff;
 	private Runnable onRunSyncAnalysis;
 	private BiConsumer<SyncRecommendation, Boolean> onApplySync;
-	private Consumer<Path> onExportProgress;
-	private Consumer<Path> onImportProgress;
+	private Consumer<Filepath> onExportProgress;
+	private Consumer<Filepath> onImportProgress;
 	private Runnable onResetProgress;
 	private Consumer<GuideLanguage> onLanguageSelected;
 	private Runnable onOpenSettings;
@@ -320,8 +318,8 @@ public class IronmanHelperPanel extends PluginPanel
 		Runnable onCancelHandoff,
 		Runnable onRunSyncAnalysis,
 		BiConsumer<SyncRecommendation, Boolean> onApplySync,
-		Consumer<Path> onExportProgress,
-		Consumer<Path> onImportProgress,
+		Consumer<Filepath> onExportProgress,
+		Consumer<Filepath> onImportProgress,
 		Runnable onResetProgress,
 		Consumer<GuideLanguage> onLanguageSelected,
 		Runnable onOpenSettings,
@@ -1917,20 +1915,32 @@ public class IronmanHelperPanel extends PluginPanel
 
 	private void chooseAndExport()
 	{
-		JFileChooser chooser = new JFileChooser();
-		chooser.setSelectedFile(new File("mootrius-progress-" + profileManager.getActiveProfileKey() + ".json"));
-		if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION && onExportProgress != null)
+		String safeKey = AccountProfileManager.sanitizeKey(profileManager.getActiveProfileKey());
+		List<Filepath> selected = new Filepath.Chooser()
+			.setIsSave()
+			.setAcceptsFiles()
+			.setDialogTitle("Export Ironman Helper Progress")
+			.addExtensionFilter("JSON files (*.json)", "json")
+			.setDefaultExtension("json")
+			.setFileName("mootrius-progress-" + safeKey + ".json")
+			.showDialog(this);
+		if (selected != null && !selected.isEmpty() && onExportProgress != null)
 		{
-			onExportProgress.accept(chooser.getSelectedFile().toPath());
+			onExportProgress.accept(selected.get(0));
 		}
 	}
 
 	private void chooseAndImport()
 	{
-		JFileChooser chooser = new JFileChooser();
-		if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION && onImportProgress != null)
+		List<Filepath> selected = new Filepath.Chooser()
+			.setIsOpen()
+			.setAcceptsFiles()
+			.setDialogTitle("Import Ironman Helper Progress")
+			.addExtensionFilter("JSON files (*.json)", "json")
+			.showDialog(this);
+		if (selected != null && !selected.isEmpty() && onImportProgress != null)
 		{
-			onImportProgress.accept(chooser.getSelectedFile().toPath());
+			onImportProgress.accept(selected.get(0));
 		}
 	}
 

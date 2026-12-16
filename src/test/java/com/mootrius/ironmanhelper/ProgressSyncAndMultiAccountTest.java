@@ -16,12 +16,10 @@ import com.mootrius.ironmanhelper.state.BankService;
 import com.mootrius.ironmanhelper.state.InventoryService;
 import com.mootrius.ironmanhelper.state.RequirementEvaluator;
 import com.mootrius.ironmanhelper.state.StepEvaluator;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import net.runelite.api.Client;
 import net.runelite.api.QuestState;
 import net.runelite.api.Skill;
+import net.runelite.client.util.Filepath;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -50,7 +48,9 @@ public class ProgressSyncAndMultiAccountTest
 		guideManager.load();
 		stepManager = new StepManager(guideManager);
 		migrationService = new DataMigrationService(guideManager);
-		progressManager = new ProgressManager(tempFolder.newFolder("profiles").toPath(), gson, guideManager, migrationService);
+		progressManager = new ProgressManager(
+			Filepath.Unchecked.getRooted(tempFolder.newFolder("profiles").toPath()),
+			gson, guideManager, migrationService);
 	}
 
 	@Test
@@ -99,16 +99,16 @@ public class ProgressSyncAndMultiAccountTest
 		progressManager.saveActiveProgress();
 
 		// Corrupt primary JSON file on disk
-		Path primary = progressManager.getProfileFile("ck8_backup_test");
-		Files.writeString(primary, "{ CORRUPTED JSON !!!", StandardCharsets.UTF_8);
+		Filepath primary = progressManager.getProfileFile("ck8_backup_test");
+		primary.write("{ CORRUPTED JSON !!!");
 
 		// Loading must recover automatically from .bak without crashing!
 		AccountProgress recovered = progressManager.loadProfile("ck8_backup_test", "CK8");
 		assertNotNull(recovered);
 		assertEquals(step5.getId(), recovered.getCurrentStepId());
 
-		// Export and import into another profile
-		Path exportPath = tempFolder.newFile("export.json").toPath();
+		// Export and import into another profile (using a rooted Filepath, matching Filepath.Chooser behavior)
+		Filepath exportPath = Filepath.Unchecked.getRooted(tempFolder.newFile("export.json").toPath());
 		progressManager.exportToFile(recovered, exportPath);
 		AccountProgress imported = progressManager.importFromFile(exportPath, "iron_gyomeih_import", "Iron GyomeiH");
 		assertEquals(step5.getId(), imported.getCurrentStepId());
