@@ -8,7 +8,7 @@
   "license": "CC BY-NC-SA 3.0 (Old School RuneScape Wiki content by Mootrius and wiki contributors)",
   "attribution": "Content adapted from Guide:Mootrius Ironman Guide on the Old School RuneScape Wiki (https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide), originally authored by Mootrius, licensed under CC BY-NC-SA 3.0.",
   "totalChapters": 19,
-  "totalSteps": 283,
+  "totalSteps": 285,
   "chapters": [
     {
       "id": "ch01",
@@ -542,22 +542,24 @@
     {
       "id": "ch18",
       "number": 18,
-      "title": "God Wars, Zulrah, Vorkath & Quest Cape",
-      "titleEs": "God Wars, Zulrah, Vorkath y Quest Cape",
-      "titlePt": "God Wars Dungeon, Zulrah, Vorkath e Quest Cape",
-      "summary": "Dragon Slayer II (Ava's assembler), Zulrah (Blowpipe & Magic fang), God Wars Dungeon (Bandos & Zammy Hasta), followed by claiming your Quest Point Cape.",
+      "title": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "titleEs": "God Wars, Zulrah, Hydra, Yama y Quest Cape",
+      "titlePt": "God Wars, Zulrah, Hydra, Yama e Quest Cape",
+      "summary": "Dragon Slayer II (Ava's assembler), Zulrah (Blowpipe & Magic fang), God Wars Dungeon (Bandos & Zammy Hasta), Alchemical Hydra (Dragon hunter lance), Yama (Oathplate armour & Soulflame horn), followed by claiming your Quest Point Cape.",
       "wikiUrl": "https://oldschool.runescape.wiki/w/God_Wars_Dungeon",
       "stepIds": [
         "ch18_ds2",
         "ch18_vorkath",
         "ch18_zulrah",
         "ch18_gwd",
+        "ch18_hydra_dhl",
+        "ch18_yama_oathplate",
         "ch18_quest_cape"
       ],
-      "titleDe": "God Wars, Zulrah, Vorkath & Quest Cape",
-      "titleFr": "God Wars, Zulrah, Vorkath & Quest Cape",
-      "titleNl": "God Wars, Zulrah, Vorkath & Quest Cape",
-      "titleJa": "God Wars・Zulrah・Vorkath & Quest Cape"
+      "titleDe": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "titleFr": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "titleNl": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "titleJa": "God Wars・Zulrah・Hydra・Yama & Quest Cape"
     },
     {
       "id": "ch19",
@@ -16116,7 +16118,7 @@
       "orderIndex": 275,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Vorkath & Quest Cape",
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
       "subsectionTitle": "Vorkath & Ava's Assembler",
       "title": "Complete Dragon Slayer II",
       "titlePt": "Complete a quest Dragon Slayer II.",
@@ -16175,7 +16177,7 @@
       "orderIndex": 276,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Vorkath & Quest Cape",
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
       "subsectionTitle": "Vorkath & Ava's Assembler",
       "title": "Defeat Vorkath for Vorkath's head & craft Ava's assembler",
       "titlePt": "Derrote Vorkath pela Vorkath's head e crie Ava's assembler.",
@@ -16240,7 +16242,7 @@
       "orderIndex": 277,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Vorkath & Quest Cape",
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
       "subsectionTitle": "Zulrah",
       "title": "Grind Zulrah for Toxic blowpipe, Magic fang & Serpentine helm",
       "titlePt": "Farme Zulrah para Toxic blowpipe, Magic fang e Serpentine helm.",
@@ -16325,7 +16327,7 @@
       "orderIndex": 278,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Vorkath & Quest Cape",
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
       "subsectionTitle": "God Wars Dungeon",
       "title": "Grind God Wars Dungeon (Bandos, BGS, Zammy hasta & ACB)",
       "titlePt": "Farme God Wars Dungeon (Bandos, BGS, Zamorakian hasta e ACB).",
@@ -16406,7 +16408,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_quest_cape",
+      "nextStepId": "ch18_hydra_dhl",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
       "titleDe": "Farme God Wars Dungeon (Bandos, BGS, Zamorakian hasta & ACB)",
@@ -16419,11 +16421,194 @@
       "descriptionJa": "General Graardor (Bandos chestplate・Bandos tassets・BGS)、K'ril Tsutsaroth (Zamorakian hasta)、Commander Zilyana (Armadyl crossbow - ACB) を討伐して揃える。"
     },
     {
-      "id": "ch18_quest_cape",
+      "id": "ch18_hydra_dhl",
       "orderIndex": 279,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Vorkath & Quest Cape",
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "subsectionTitle": "Alchemical Hydra (Dragon Hunter Lance)",
+      "title": "Train 95 Slayer, defeat Alchemical Hydra & craft Dragon hunter lance",
+      "titlePt": "Pegue 95 Slayer, derrote Alchemical Hydra e crie a Dragon hunter lance.",
+      "titleEs": "Sube a 95 Slayer, derrota a Alchemical Hydra y crea la Dragon hunter lance.",
+      "description": "Reach 95 Slayer, take Hydra tasks from Konar quo Maten, and kill the Alchemical Hydra in Karuulm Slayer Dungeon for a Hydra's claw. Combine it with your Zamorakian hasta to craft the Dragon hunter lance (BiS melee weapon for Chambers of Xeric Olm, Vorkath, and dragons).",
+      "descriptionPt": "Alcance 95 Slayer, pegue tasks de Hydra com Konar quo Maten e mate a Alchemical Hydra na Karuulm Slayer Dungeon para conseguir a Hydra's claw. Combine com sua Zamorakian hasta para criar a Dragon hunter lance (essencial para CoX Olm e dragões).",
+      "descriptionEs": "Alcanza 95 Slayer, toma tareas de Hydra con Konar quo Maten y mata a Alchemical Hydra en Karuulm Slayer Dungeon para obtener Hydra's claw y combinarla con tu Zamorakian hasta para crear la Dragon hunter lance.",
+      "objective": "Train 95 Slayer, defeat Alchemical Hydra & craft Dragon hunter lance",
+      "stepType": "BOSS_PVM",
+      "location": "Karuulm Slayer Dungeon (Alchemical Hydra)",
+      "coordinates": {
+        "x": 1355,
+        "y": 10258,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Dragon hunter lance",
+          "itemId": 22978,
+          "quantity": 1,
+          "preserveForLater": true
+        }
+      ],
+      "skillRequirements": {
+        "SLAYER": 95
+      },
+      "targetSkills": {
+        "SLAYER": 95
+      },
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_gwd"
+      ],
+      "subObjectives": [
+        {
+          "id": "hydra_95_slayer",
+          "description": "95 Slayer (Alchemical Hydra)",
+          "skill": "SLAYER",
+          "level": 95
+        },
+        {
+          "id": "hydra_dhl",
+          "description": "Dragon hunter lance (Hydra's claw + Zamorakian hasta)",
+          "itemId": 22978,
+          "quantity": 1
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_yama_oathplate",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_hunter_lance",
+      "notes": "",
+      "titleDe": "Erreiche 95 Slayer, besiege Alchemical Hydra & fertige Dragon hunter lance",
+      "descriptionDe": "Erreiche 95 Slayer, nimm Hydra-Tasks bei Konar quo Maten an und farme Alchemical Hydra im Karuulm Slayer Dungeon für Hydra's claw, um mit deiner Zamorakian hasta die Dragon hunter lance herzustellen.",
+      "titleFr": "Atteins 95 Slayer, bats Alchemical Hydra & crée la Dragon hunter lance",
+      "descriptionFr": "Atteins 95 Slayer, prends des tâches Hydra chez Konar quo Maten et tue Alchemical Hydra au Karuulm Slayer Dungeon pour obtenir Hydra's claw et forger la Dragon hunter lance avec ta Zamorakian hasta.",
+      "titleNl": "Train 95 Slayer, versla Alchemical Hydra & maak Dragon hunter lance",
+      "descriptionNl": "Bereik 95 Slayer, pak Hydra-tasks bij Konar quo Maten en versla Alchemical Hydra in Karuulm Slayer Dungeon voor Hydra's claw om met je Zamorakian hasta de Dragon hunter lance te maken.",
+      "titleJa": "Slayer 95 を達成し Alchemical Hydra を倒して Dragon hunter lance を作成する",
+      "descriptionJa": "Slayer 95 に到達後、Konar quo Maten から Hydra タスクを受けて Karuulm Slayer Dungeon の Alchemical Hydra から Hydra's claw を入手し、Zamorakian hasta と合成して Dragon hunter lance を作成する。"
+    },
+    {
+      "id": "ch18_yama_oathplate",
+      "orderIndex": 280,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "subsectionTitle": "Yama (Oathplate Armour & Soulflame Horn)",
+      "title": "Grind Yama for full Oathplate armour & Soulflame horn",
+      "titlePt": "Derrote Yama para completar o set Oathplate armour (helm, chest, legs) e Soulflame horn.",
+      "titleEs": "Derrota a Yama para completar Oathplate armour (helm, chest, legs) y Soulflame horn.",
+      "description": "Head to the Chasm of Fire (requires A Kingdom Divided) with your Demonbane weapons (Emberlight / Purging staff) to defeat Yama (solo or duo) until you complete the full Oathplate armour set (Oathplate helm, Oathplate chest, Oathplate legs) and Soulflame horn.",
+      "descriptionPt": "Vá ao Chasm of Fire (requer A Kingdom Divided) com suas armas Demonbane (Emberlight / Purging staff) para derrotar Yama (solo ou duo) até completar todo o set Oathplate armour (Oathplate helm, Oathplate chest, Oathplate legs) e o Soulflame horn.",
+      "descriptionEs": "Ve a Chasm of Fire (requiere A Kingdom Divided) con tus armas Demonbane para derrotar a Yama (solo o dúo) hasta completar el set Oathplate armour (helm, chest, legs) y el Soulflame horn.",
+      "objective": "Grind Yama for full Oathplate armour & Soulflame horn",
+      "stepType": "BOSS_PVM",
+      "location": "Chasm of Fire (Yama)",
+      "coordinates": {
+        "x": 1436,
+        "y": 3671,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Oathplate helm",
+          "itemId": 30750,
+          "quantity": 1,
+          "preserveForLater": true
+        },
+        {
+          "name": "Oathplate chest",
+          "itemId": 30753,
+          "quantity": 1,
+          "preserveForLater": true
+        },
+        {
+          "name": "Oathplate legs",
+          "itemId": 30756,
+          "quantity": 1,
+          "preserveForLater": true
+        },
+        {
+          "name": "Soulflame horn",
+          "itemId": 30759,
+          "quantity": 1,
+          "preserveForLater": true
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "A Kingdom Divided"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_hydra_dhl"
+      ],
+      "subObjectives": [
+        {
+          "id": "yama_oathplate_helm",
+          "description": "Oathplate helm",
+          "itemId": 30750,
+          "altItemIds": [
+            30777
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "yama_oathplate_chest",
+          "description": "Oathplate chest",
+          "itemId": 30753,
+          "altItemIds": [
+            30779
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "yama_oathplate_legs",
+          "description": "Oathplate legs",
+          "itemId": 30756,
+          "altItemIds": [
+            30781
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "yama_soulflame_horn",
+          "description": "Soulflame horn",
+          "itemId": 30759,
+          "quantity": 1
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_quest_cape",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Yama",
+      "notes": "",
+      "titleDe": "Farme Yama für komplettes Oathplate armour & Soulflame horn",
+      "descriptionDe": "Gehe nach A Kingdom Divided mit Demonbane-Waffen in die Chasm of Fire und besiege Yama für das komplette Oathplate armour Set (Helm, Chest, Legs) und Soulflame horn.",
+      "titleFr": "Farme Yama pour l'armure Oathplate complète & Soulflame horn",
+      "descriptionFr": "Rends-toi dans la Chasm of Fire (après A Kingdom Divided) avec tes armes Demonbane pour vaincre Yama et obtenir l'ensemble Oathplate armour (helm, chest, legs) ainsi que le Soulflame horn.",
+      "titleNl": "Farm Yama voor volledige Oathplate armour & Soulflame horn",
+      "descriptionNl": "Ga na A Kingdom Divided naar de Chasm of Fire met je Demonbane-wapens en versla Yama voor de complete Oathplate armour set (helm, chest, legs) en Soulflame horn.",
+      "titleJa": "Yama を周回して Oathplate armour 一式と Soulflame horn を揃える",
+      "descriptionJa": "A Kingdom Divided 完了後、Demonbane 武器を持って Chasm of Fire の Yama に挑戦し、Oathplate armour 一式 (helm・chest・legs) と Soulflame horn を入手する。"
+    },
+    {
+      "id": "ch18_quest_cape",
+      "orderIndex": 281,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
       "subsectionTitle": "Quest Point Cape",
       "title": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
       "titlePt": "Finalize as quests restantes (DT2, Beneath Cursed Sands, etc.) e pegue a Quest point cape.",
@@ -16458,7 +16643,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_gwd"
+        "ch18_yama_oathplate"
       ],
       "subObjectives": [
         {
@@ -16495,7 +16680,7 @@
     },
     {
       "id": "ch19_toa",
-      "orderIndex": 280,
+      "orderIndex": 282,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
@@ -16572,7 +16757,7 @@
     },
     {
       "id": "ch19_cox",
-      "orderIndex": 281,
+      "orderIndex": 283,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
@@ -16634,7 +16819,7 @@
     },
     {
       "id": "ch19_tob",
-      "orderIndex": 282,
+      "orderIndex": 284,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
@@ -16711,7 +16896,7 @@
     },
     {
       "id": "ch19_tfa",
-      "orderIndex": 283,
+      "orderIndex": 285,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",

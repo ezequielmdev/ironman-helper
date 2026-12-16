@@ -57,22 +57,22 @@ tasks.register('run', JavaExec) {
 
 tasks.register('runCk8', JavaExec) {
 	group = 'application'
-	description = 'Launch RuneLite in developer mode pre-configured with profile label CK8'
+	description = 'Launch RuneLite in developer mode pre-configured for character CK8'
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = pluginMainClass
 
 	jvmArgs "-ea", "-Dmootrius.launchAccount=CK8"
-	args "--developer-mode", "--debug"
+	args "--developer-mode", "--debug", "--character", "CK8"
 }
 
 tasks.register('runIronGyomeiH', JavaExec) {
 	group = 'application'
-	description = 'Launch RuneLite in developer mode pre-configured with profile label Iron GyomeiH'
+	description = 'Launch RuneLite in developer mode pre-configured for character Iron GyomeiH'
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = pluginMainClass
 
 	jvmArgs "-ea", "-Dmootrius.launchAccount=Iron GyomeiH"
-	args "--developer-mode", "--debug"
+	args "--developer-mode", "--debug", "--character", "Iron GyomeiH"
 }
 
 tasks.register('shadowJar', Jar) {

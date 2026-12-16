@@ -4,7 +4,7 @@
 
 # RuneLite Ironman Helper plugin
 
-This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Quest Point Cape, and Raids (ToA, CoX, ToB & TFA)**.
+This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Alchemical Hydra (DHL), Yama (Oathplate), Quest Point Cape, and Raids (ToA, CoX, ToB & TFA)**.
 
 Developed by **CK8**.
 
@@ -16,7 +16,7 @@ Developed by **CK8**.
 
 Firstly, install **Ironman Helper** from the RuneLite Plugin Hub (or run it in Developer Mode).
 
-You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 283-step progression checklist, switch between **7 languages** (`EN` / `ES` / `PT-BR` / `DE` / `FR` / `NL` / `JA`), or jump directly to any chapter.
+You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 285-step progression checklist, switch between **7 languages** (`EN` / `ES` / `PT-BR` / `DE` / `FR` / `NL` / `JA`), or jump directly to any chapter.
 
 <img src="docs/images/sidebar.png" alt="Ironman Helper Sidebar" width="240" />
 
