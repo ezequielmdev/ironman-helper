@@ -259,6 +259,10 @@ public class IronmanHelperPlugin extends Plugin
 		{
 			panel.setLanguage(config.language());
 		}
+		if ("hudScalePercent".equals(event.getKey()))
+		{
+			overlayCoordinator.getHudOverlay().clearLocalScaleOverride();
+		}
 		overlayCoordinator.refreshWorldMapMarker();
 		requestEvaluationRefresh();
 	}
@@ -522,13 +526,23 @@ public class IronmanHelperPlugin extends Plugin
 			evaluateAndRefreshUiOnClientThread();
 		});
 
-		// Bind identical actions to the in-game HUD overlay buttons too!
+		// Bind identical actions + HUD resize persistence to the in-game HUD overlay buttons too!
 		overlayCoordinator.getHudOverlay().bindActions(
 			actionPrev,
 			actionComplete,
 			actionSkip,
 			actionNext,
-			actionStartQh
+			actionStartQh,
+			newScalePct -> {
+				if (configManager != null)
+				{
+					configManager.setConfiguration("mootriusironmanhelper", "hudScalePercent", newScalePct);
+				}
+				if (panel != null)
+				{
+					panel.showStatusMessage("HUD: " + newScalePct + "%");
+				}
+			}
 		);
 
 		panel.bindActions(

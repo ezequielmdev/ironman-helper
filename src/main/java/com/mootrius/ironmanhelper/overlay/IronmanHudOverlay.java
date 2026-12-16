@@ -20,8 +20,10 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import net.runelite.api.Client;
@@ -78,8 +80,18 @@ public class IronmanHudOverlay extends Overlay
 	private Runnable onSkipStep;
 	private Runnable onNextStep;
 	private Runnable onStartQuestHelper;
+	private IntConsumer onScaleChanged;
 
-	// Button hitboxes in overlay-local coordinates (updated every render)
+	// Scale bounds (70% - 150%, step 10%)
+	public static final int MIN_SCALE_PERCENT = 70;
+	public static final int MAX_SCALE_PERCENT = 150;
+	public static final int SCALE_STEP_PERCENT = 10;
+	private volatile int lastRenderedScalePercent = 100;
+	private volatile int localScaleOverridePercent = -1;
+
+	// Button hitboxes in unscaled overlay-local coordinates (updated every render)
+	private volatile Rectangle scaleDownRect;
+	private volatile Rectangle scaleUpRect;
 	private volatile Rectangle qhRect;
 	private volatile Rectangle prevRect;
 	private volatile Rectangle completeRect;
@@ -154,11 +166,40 @@ public class IronmanHudOverlay extends Overlay
 		Runnable onNextStep,
 		Runnable onStartQuestHelper)
 	{
+		bindActions(onPrevStep, onCompleteStep, onSkipStep, onNextStep, onStartQuestHelper, null);
+	}
+
+	public void bindActions(
+		Runnable onPrevStep,
+		Runnable onCompleteStep,
+		Runnable onSkipStep,
+		Runnable onNextStep,
+		Runnable onStartQuestHelper,
+		IntConsumer onScaleChanged)
+	{
 		this.onPrevStep = onPrevStep;
 		this.onCompleteStep = onCompleteStep;
 		this.onSkipStep = onSkipStep;
 		this.onNextStep = onNextStep;
 		this.onStartQuestHelper = onStartQuestHelper;
+		this.onScaleChanged = onScaleChanged;
+	}
+
+	public int getEffectiveScalePercent()
+	{
+		int raw = localScaleOverridePercent > 0
+			? localScaleOverridePercent
+			: (config != null ? config.hudScalePercent() : 100);
+		if (raw <= 0)
+		{
+			raw = 100;
+		}
+		return Math.max(MIN_SCALE_PERCENT, Math.min(MAX_SCALE_PERCENT, raw));
+	}
+
+	public void clearLocalScaleOverride()
+	{
+		this.localScaleOverridePercent = -1;
 	}
 
 	public MouseListener getMouseListener()
@@ -204,8 +245,19 @@ public class IronmanHudOverlay extends Overlay
 		int totalSteps = guideManager.getAllSteps().size();
 		double pct = stepManager.getOverallCompletionPercent(progress);
 
+		int scalePct = getEffectiveScalePercent();
+		this.lastRenderedScalePercent = scalePct;
+		double scale = scalePct / 100.0;
+
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+
+		AffineTransform savedTransform = g.getTransform();
+		if (scalePct != 100)
+		{
+			g.scale(scale, scale);
+		}
 
 		Font smallFont = lang.usesNonLatinScript()
 			? new Font(Font.SANS_SERIF, Font.PLAIN, 11)
@@ -262,16 +314,33 @@ public class IronmanHudOverlay extends Overlay
 		g.setColor(ACCENT_CYAN);
 		g.fillRect(0, 0, 3, totalH);
 
-		// 1. Header row: "Cap. X • Passo N/249" + progress %
+		// 1. Header row: "Cap. X • Passo N/282" + progress % + compact [-] [+] HUD resize buttons
 		int curY = PAD_Y;
 		g.setFont(smallFont);
 		String meta = LanguageService.t(lang, "cap") + " " + step.getChapterNumber()
 			+ " • " + LanguageService.t(lang, "step") + " " + step.getOrderIndex() + "/" + totalSteps;
 		drawShadowString(g, meta, innerX, curY + smallFm.getAscent(), ACCENT_CYAN);
 
-		String pctStr = String.format("%.1f%%", pct);
+		int sizeBtnW = 14;
+		int sizeBtnH = 14;
+		int sizeBtnGap = 2;
+		int plusX = CARD_WIDTH - PAD_X - sizeBtnW;
+		int minusX = plusX - sizeBtnGap - sizeBtnW;
+		int sizeBtnY = curY;
+
+		scaleDownRect = new Rectangle(minusX, sizeBtnY, sizeBtnW, sizeBtnH);
+		drawButton(g, scaleDownRect, "-", smallFont,
+			"scale_down".equals(hoveredButtonId) ? BTN_DARK_HOVER : BTN_DARK,
+			scalePct > MIN_SCALE_PERCENT ? Color.WHITE : Color.GRAY);
+
+		scaleUpRect = new Rectangle(plusX, sizeBtnY, sizeBtnW, sizeBtnH);
+		drawButton(g, scaleUpRect, "+", smallFont,
+			"scale_up".equals(hoveredButtonId) ? BTN_DARK_HOVER : BTN_DARK,
+			scalePct < MAX_SCALE_PERCENT ? Color.WHITE : Color.GRAY);
+
+		String pctStr = String.format("%.0f%%", pct);
 		int pctW = smallFm.stringWidth(pctStr);
-		drawShadowString(g, pctStr, CARD_WIDTH - PAD_X - pctW, curY + smallFm.getAscent(), PROGRESS_GREEN);
+		drawShadowString(g, pctStr, minusX - 5 - pctW, curY + smallFm.getAscent(), PROGRESS_GREEN);
 
 		curY += headerH + 4;
 
@@ -342,7 +411,11 @@ public class IronmanHudOverlay extends Overlay
 		drawButton(g, nextRect, "►", smallFont,
 			"next".equals(hoveredButtonId) ? BTN_DARK_HOVER : BTN_DARK, Color.WHITE);
 
-		return new Dimension(CARD_WIDTH, totalH);
+		g.setTransform(savedTransform);
+		return new Dimension(
+			(int) Math.round(CARD_WIDTH * scale),
+			(int) Math.round(totalH * scale)
+		);
 	}
 
 	private String buildLocationText(GuideLanguage lang, GuideStep step)
@@ -353,7 +426,7 @@ public class IronmanHudOverlay extends Overlay
 		}
 		int dist = locationService != null ? locationService.distanceTo(step.getCoordinates()) : -1;
 		String base = LanguageService.t(lang, "location") + " " + step.getLocation();
-		return dist >= 0 ? base + " (" + dist + "t)" : base;
+		return base + LanguageService.formatDistanceSuffix(lang, dist, step.getCoordinates());
 	}
 
 	private Point toOverlayLocal(Point canvasPoint)
@@ -363,11 +436,16 @@ public class IronmanHudOverlay extends Overlay
 		{
 			return null;
 		}
-		return new Point(canvasPoint.x - bounds.x, canvasPoint.y - bounds.y);
+		double scale = Math.max(0.5, lastRenderedScalePercent / 100.0);
+		int lx = (int) Math.round((canvasPoint.x - bounds.x) / scale);
+		int ly = (int) Math.round((canvasPoint.y - bounds.y) / scale);
+		return new Point(lx, ly);
 	}
 
 	private String hitTestButton(Point local)
 	{
+		if (scaleDownRect != null && scaleDownRect.contains(local)) return "scale_down";
+		if (scaleUpRect != null && scaleUpRect.contains(local)) return "scale_up";
 		if (qhRect != null && qhRect.contains(local)) return "qh";
 		if (prevRect != null && prevRect.contains(local)) return "prev";
 		if (completeRect != null && completeRect.contains(local)) return "complete";
@@ -380,6 +458,12 @@ public class IronmanHudOverlay extends Overlay
 	{
 		switch (id)
 		{
+			case "scale_down":
+				adjustScale(-SCALE_STEP_PERCENT);
+				break;
+			case "scale_up":
+				adjustScale(SCALE_STEP_PERCENT);
+				break;
 			case "prev":
 				if (onPrevStep != null) onPrevStep.run();
 				break;
@@ -400,8 +484,25 @@ public class IronmanHudOverlay extends Overlay
 		}
 	}
 
+	private void adjustScale(int delta)
+	{
+		int current = getEffectiveScalePercent();
+		int updated = Math.max(MIN_SCALE_PERCENT, Math.min(MAX_SCALE_PERCENT, current + delta));
+		if (updated == current)
+		{
+			return;
+		}
+		this.localScaleOverridePercent = updated;
+		if (onScaleChanged != null)
+		{
+			onScaleChanged.accept(updated);
+		}
+	}
+
 	private void clearHitboxes()
 	{
+		scaleDownRect = null;
+		scaleUpRect = null;
 		qhRect = null;
 		prevRect = null;
 		completeRect = null;

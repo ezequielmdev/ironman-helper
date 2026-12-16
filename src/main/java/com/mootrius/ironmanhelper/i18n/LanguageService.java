@@ -1,5 +1,6 @@
 package com.mootrius.ironmanhelper.i18n;
 
+import com.mootrius.ironmanhelper.model.StepCoordinate;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
@@ -60,6 +61,9 @@ public final class LanguageService
 		en.put("cap", "Ch.");
 		en.put("step", "Step");
 		en.put("location", "Location:");
+		en.put("dist.tiles", "tiles");
+		en.put("dist.here", "Here");
+		en.put("dist.dungeon", "Dungeon");
 		en.put("tip", "Tip:");
 		en.put("objectives", "Objectives:");
 		en.put("requirements", "Requirements:");
@@ -141,6 +145,9 @@ public final class LanguageService
 		es.put("cap", "Cap.");
 		es.put("step", "Paso");
 		es.put("location", "Lugar:");
+		es.put("dist.tiles", "tiles");
+		es.put("dist.here", "Aquí");
+		es.put("dist.dungeon", "Mazmorra");
 		es.put("tip", "Consejo:");
 		es.put("objectives", "Objetivos:");
 		es.put("requirements", "Requisitos:");
@@ -222,6 +229,9 @@ public final class LanguageService
 		pt.put("cap", "Cap.");
 		pt.put("step", "Passo");
 		pt.put("location", "Local:");
+		pt.put("dist.tiles", "tiles");
+		pt.put("dist.here", "Aqui");
+		pt.put("dist.dungeon", "Subsolo");
 		pt.put("tip", "Dica:");
 		pt.put("objectives", "Objetivos:");
 		pt.put("requirements", "Requisitos:");
@@ -303,6 +313,9 @@ public final class LanguageService
 		de.put("cap", "Kap.");
 		de.put("step", "Schritt");
 		de.put("location", "Ort:");
+		de.put("dist.tiles", "Tiles");
+		de.put("dist.here", "Hier");
+		de.put("dist.dungeon", "Dungeon");
 		de.put("tip", "Tipp:");
 		de.put("objectives", "Ziele:");
 		de.put("requirements", "Anforderungen:");
@@ -384,6 +397,9 @@ public final class LanguageService
 		fr.put("cap", "Ch.");
 		fr.put("step", "Étape");
 		fr.put("location", "Lieu :");
+		fr.put("dist.tiles", "tiles");
+		fr.put("dist.here", "Ici");
+		fr.put("dist.dungeon", "Donjon");
 		fr.put("tip", "Astuce :");
 		fr.put("objectives", "Objectifs :");
 		fr.put("requirements", "Prérequis :");
@@ -465,6 +481,9 @@ public final class LanguageService
 		nl.put("cap", "Hfdst.");
 		nl.put("step", "Stap");
 		nl.put("location", "Locatie:");
+		nl.put("dist.tiles", "tiles");
+		nl.put("dist.here", "Hier");
+		nl.put("dist.dungeon", "Dungeon");
 		nl.put("tip", "Tip:");
 		nl.put("objectives", "Doelen:");
 		nl.put("requirements", "Vereisten:");
@@ -546,6 +565,9 @@ public final class LanguageService
 		ja.put("cap", "第");
 		ja.put("step", "ステップ");
 		ja.put("location", "場所:");
+		ja.put("dist.tiles", "マス");
+		ja.put("dist.here", "ここ");
+		ja.put("dist.dungeon", "ダンジョン");
 		ja.put("tip", "ヒント:");
 		ja.put("objectives", "目標:");
 		ja.put("requirements", "必要条件:");
@@ -591,5 +613,28 @@ public final class LanguageService
 		GuideLanguage resolved = lang != null ? lang : GuideLanguage.PT_BR;
 		Map<String, String> map = STRINGS.getOrDefault(resolved, STRINGS.get(GuideLanguage.EN));
 		return map.getOrDefault(key, STRINGS.get(GuideLanguage.EN).getOrDefault(key, key));
+	}
+
+	/**
+	 * Formats step distance in a clear, compact, player-friendly way:
+	 * - Underground / cross-map dungeons (>1200 tiles or Y>=6400 mismatch): " • Subsolo" / " • Dungeon"
+	 * - Very close (<=5 tiles): " • Aqui" / " • Here"
+	 * - Normal surface distance: " • 120 tiles"
+	 */
+	public static String formatDistanceSuffix(GuideLanguage lang, int distTiles, StepCoordinate targetCoord)
+	{
+		if (distTiles < 0)
+		{
+			return "";
+		}
+		if (distTiles > 1200 || (targetCoord != null && targetCoord.getY() >= 6400 && distTiles > 300))
+		{
+			return " • " + t(lang, "dist.dungeon");
+		}
+		if (distTiles <= 5)
+		{
+			return " • " + t(lang, "dist.here");
+		}
+		return " • " + distTiles + " " + t(lang, "dist.tiles");
 	}
 }

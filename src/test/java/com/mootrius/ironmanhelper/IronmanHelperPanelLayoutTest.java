@@ -186,6 +186,7 @@ public class IronmanHelperPanelLayoutTest
 		IronmanHelperConfig config = Mockito.mock(IronmanHelperConfig.class);
 		when(config.language()).thenReturn(GuideLanguage.PT_BR);
 		when(config.showHudOverlay()).thenReturn(true);
+		when(config.hudScalePercent()).thenReturn(100);
 
 		LocationService locService = Mockito.mock(LocationService.class);
 		when(locService.distanceTo(rogueStep.getCoordinates())).thenReturn(1551);
@@ -232,5 +233,17 @@ public class IronmanHelperPanelLayoutTest
 			10 + 165, 10 + dim.height - 15, 1, false, MouseEvent.BUTTON1);
 		hud.getMouseListener().mousePressed(clickSkip);
 		assertTrue("Clicking Skip on HUD overlay must trigger callback", skippedClicked.get());
+
+		// Simulate clicking the [-] button in top-right header to shrink HUD cleanly to 90%
+		MouseEvent clickMinus = new MouseEvent(
+			dummyCanvas, MouseEvent.MOUSE_PRESSED, System.currentTimeMillis(), 0,
+			10 + 204, 10 + 12, 1, false, MouseEvent.BUTTON1);
+		hud.getMouseListener().mousePressed(clickMinus);
+		assertEquals(90, hud.getEffectiveScalePercent());
+		BufferedImage scaledImg = new BufferedImage(260, 140, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D gScaled = scaledImg.createGraphics();
+		Dimension scaledDim = hud.renderCard(gScaled, progress, rogueStep);
+		gScaled.dispose();
+		assertEquals((int) Math.round(236 * 0.9), scaledDim.width);
 	}
 }

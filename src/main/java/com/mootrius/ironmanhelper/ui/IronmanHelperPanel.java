@@ -1419,7 +1419,7 @@ public class IronmanHelperPanel extends PluginPanel
 		}
 		if (latestDistanceTiles >= 0)
 		{
-			loc.append(" (").append(latestDistanceTiles).append("t)");
+			loc.append(LanguageService.formatDistanceSuffix(currentLanguage, latestDistanceTiles, current.getCoordinates()));
 		}
 		if (loc.length() > 0)
 		{

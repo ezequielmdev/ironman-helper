@@ -124,7 +124,7 @@ public interface IronmanHelperConfig extends Config
 	@ConfigItem(
 		keyName = "showHudOverlay",
 		name = "Show compact in-game HUD",
-		description = "Display a small in-game overlay box showing the active step objective and distance",
+		description = "Display a compact in-game overlay box showing the active step objective and distance",
 		section = overlaySection,
 		position = 3
 	)
@@ -133,13 +133,26 @@ public interface IronmanHelperConfig extends Config
 		return true;
 	}
 
+	@Range(min = 70, max = 150)
+	@ConfigItem(
+		keyName = "hudScalePercent",
+		name = "In-game HUD size (%)",
+		description = "Scale the in-game HUD overlay from 70% (smaller) to 150% (larger). You can also use the - / + buttons directly on the HUD.",
+		section = overlaySection,
+		position = 4
+	)
+	default int hudScalePercent()
+	{
+		return 100;
+	}
+
 	@Alpha
 	@ConfigItem(
 		keyName = "highlightColor",
 		name = "Primary highlight color",
 		description = "Color used for NPC, object, tile, and arrow highlights",
 		section = overlaySection,
-		position = 4
+		position = 5
 	)
 	default Color highlightColor()
 	{
@@ -152,7 +165,7 @@ public interface IronmanHelperConfig extends Config
 		name = "Tile/object fill color",
 		description = "Translucent fill color for highlighted tiles and objects",
 		section = overlaySection,
-		position = 5
+		position = 6
 	)
 	default Color fillColor()
 	{
@@ -165,7 +178,7 @@ public interface IronmanHelperConfig extends Config
 		name = "NPC highlight color",
 		description = "Color used to highlight relevant NPCs for the current step",
 		section = overlaySection,
-		position = 6
+		position = 7
 	)
 	default Color npcHighlightColor()
 	{
