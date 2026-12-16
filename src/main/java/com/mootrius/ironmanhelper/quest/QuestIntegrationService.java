@@ -217,6 +217,22 @@ public class QuestIntegrationService
 		{
 			return "Modo Asistido: '" + helperName + "' copiado (Ctrl+V). Abre Quest Helper (ícono azul) y pégalo en el buscador, o inicia la misión con Auto-Start. Al completarla, la guía volverá sola." + prereqWarning;
 		}
+		if (lang == GuideLanguage.DE)
+		{
+			return "Assistierter Modus: '" + helperName + "' kopiert (Strg+V). Öffne Quest Helper und füge es in die Suche ein, oder sprich den Start-NPC mit Auto-Start an. Danach geht der Guide automatisch weiter." + prereqWarning;
+		}
+		if (lang == GuideLanguage.FR)
+		{
+			return "Mode Assisté : '" + helperName + "' copié (Ctrl+V). Ouvre Quest Helper et colle-le dans la recherche, ou parle au PNJ avec Auto-Start. Le guide reprendra automatiquement à la fin." + prereqWarning;
+		}
+		if (lang == GuideLanguage.NL)
+		{
+			return "Assistentiemodus: '" + helperName + "' gekopieerd (Ctrl+V). Open Quest Helper en plak het in de zoekbalk, of start via Auto-Start. De gids gaat daarna automatisch verder." + prereqWarning;
+		}
+		if (lang == GuideLanguage.JA)
+		{
+			return "アシストモード: '" + helperName + "' をコピーしました (Ctrl+V)。Quest Helper を開いて検索欄に貼り付けるか、Auto-Start で開始してください。完了すると自動で戻ります。" + prereqWarning;
+		}
 		if (lang == GuideLanguage.EN)
 		{
 			return "Assisted Mode: '" + helperName + "' copied (Ctrl+V). Open Quest Helper (blue globe) and paste in search, or talk to the start NPC with Auto-Start enabled. Guide auto-resumes on completion." + prereqWarning;
@@ -236,8 +252,24 @@ public class QuestIntegrationService
 			msg = "<col=00b8cc>[Ironman Helper]</col> <col=ffdc64>" + helperName
 				+ "</col> copiado (Ctrl+V). Abre Quest Helper y pégalo en el buscador — al completarla, la guía volverá automáticamente.";
 		}
-		else if (lang == GuideLanguage.EN)
+		else if (lang == GuideLanguage.DE)
 		{
+			msg = "<col=00b8cc>[Ironman Helper]</col> <col=ffdc64>" + helperName
+				+ "</col> kopiert (Strg+V). Öffne Quest Helper und füge es ein — der Guide kehrt nach Abschluss automatisch zurück.";
+		}
+		else if (lang == GuideLanguage.FR)
+		{
+			msg = "<col=00b8cc>[Ironman Helper]</col> <col=ffdc64>" + helperName
+				+ "</col> copié (Ctrl+V). Ouvre Quest Helper et colle-le dans la recherche — le guide reprendra automatiquement.";
+		}
+		else if (lang == GuideLanguage.NL)
+		{
+			msg = "<col=00b8cc>[Ironman Helper]</col> <col=ffdc64>" + helperName
+				+ "</col> gekopieerd (Ctrl+V). Open Quest Helper en plak het in de zoekbalk — de gids keert automatisch terug.";
+		}
+		else if (lang == GuideLanguage.EN || lang == GuideLanguage.JA)
+		{
+			// Note: OSRS in-game chat box uses RuneScape's Latin bitmap font, so English keeps chat 100% readable for JA too
 			msg = "<col=00b8cc>[Ironman Helper]</col> Copied <col=ffdc64>" + helperName
 				+ "</col> (Ctrl+V). Open Quest Helper and paste in search — the guide will auto-resume upon completion.";
 		}

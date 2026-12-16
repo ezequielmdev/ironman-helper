@@ -214,7 +214,7 @@ public interface IronmanHelperConfig extends Config
 	@ConfigItem(
 		keyName = "language",
 		name = "Guide language",
-		description = "UI & instruction language (English, Español, Português BR). OSRS items, quests, skills, and locations remain in official English.",
+		description = "UI & instruction language (English, Español, Português BR, Deutsch, Français, Nederlands, 日本語). OSRS items, quests, skills, and locations remain in official English.",
 		section = progressionSection,
 		position = 3
 	)

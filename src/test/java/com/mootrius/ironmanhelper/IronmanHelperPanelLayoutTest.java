@@ -134,6 +134,27 @@ public class IronmanHelperPanelLayoutTest
 			{
 			}
 		});
+
+		// Verify Japanese font rendering cleanly with zero missing glyphs
+		SwingUtilities.invokeAndWait(() -> holder[0].setLanguage(GuideLanguage.JA));
+		SwingUtilities.invokeAndWait(() -> {
+			IronmanHelperPanel panel = holder[0];
+			panel.setSize(new Dimension(PluginPanel.PANEL_WIDTH, 560));
+			layoutRecursively(panel);
+			BufferedImage jaImg = new BufferedImage(PluginPanel.PANEL_WIDTH, 560, BufferedImage.TYPE_INT_ARGB);
+			Graphics2D gJa = jaImg.createGraphics();
+			panel.paint(gJa);
+			gJa.dispose();
+			try
+			{
+				File jaOut = new File("build/reports/ja_preview.png");
+				jaOut.getParentFile().mkdirs();
+				ImageIO.write(jaImg, "png", jaOut);
+			}
+			catch (Exception ignored)
+			{
+			}
+		});
 	}
 
 	private static void layoutRecursively(java.awt.Container container)

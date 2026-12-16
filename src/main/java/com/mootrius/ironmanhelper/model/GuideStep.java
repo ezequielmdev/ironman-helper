@@ -22,9 +22,17 @@ public class GuideStep
 	private String title;
 	private String titlePt;
 	private String titleEs;
+	private String titleDe;
+	private String titleFr;
+	private String titleNl;
+	private String titleJa;
 	private String description;
 	private String descriptionPt;
 	private String descriptionEs;
+	private String descriptionDe;
+	private String descriptionFr;
+	private String descriptionNl;
+	private String descriptionJa;
 	private String objective;
 	private StepType stepType;
 	private String location;
@@ -47,28 +55,57 @@ public class GuideStep
 
 	public String getLocalizedTitle(GuideLanguage language)
 	{
-		if (language == GuideLanguage.PT_BR && titlePt != null && !titlePt.isEmpty())
+		if (language == null)
 		{
-			return titlePt;
+			return title;
 		}
-		if (language == GuideLanguage.ES && titleEs != null && !titleEs.isEmpty())
+		switch (language)
 		{
-			return titleEs;
+			case PT_BR:
+				return nonEmpty(titlePt, title);
+			case ES:
+				return nonEmpty(titleEs, title);
+			case DE:
+				return nonEmpty(titleDe, title);
+			case FR:
+				return nonEmpty(titleFr, title);
+			case NL:
+				return nonEmpty(titleNl, title);
+			case JA:
+				return nonEmpty(titleJa, title);
+			default:
+				return title;
 		}
-		return title;
 	}
 
 	public String getLocalizedDescription(GuideLanguage language)
 	{
-		if (language == GuideLanguage.PT_BR && descriptionPt != null && !descriptionPt.isEmpty())
+		if (language == null)
 		{
-			return descriptionPt;
+			return description;
 		}
-		if (language == GuideLanguage.ES && descriptionEs != null && !descriptionEs.isEmpty())
+		switch (language)
 		{
-			return descriptionEs;
+			case PT_BR:
+				return nonEmpty(descriptionPt, description);
+			case ES:
+				return nonEmpty(descriptionEs, description);
+			case DE:
+				return nonEmpty(descriptionDe, description);
+			case FR:
+				return nonEmpty(descriptionFr, description);
+			case NL:
+				return nonEmpty(descriptionNl, description);
+			case JA:
+				return nonEmpty(descriptionJa, description);
+			default:
+				return description;
 		}
-		return description;
+	}
+
+	private static String nonEmpty(String value, String fallback)
+	{
+		return value != null && !value.isEmpty() ? value : fallback;
 	}
 
 	public boolean isQuestOrDiaryHelperStep()

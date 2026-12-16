@@ -207,8 +207,12 @@ public class IronmanHudOverlay extends Overlay
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		Font smallFont = FontManager.getRunescapeSmallFont();
-		Font boldFont = FontManager.getRunescapeBoldFont();
+		Font smallFont = lang.usesNonLatinScript()
+			? new Font(Font.SANS_SERIF, Font.PLAIN, 11)
+			: FontManager.getRunescapeSmallFont();
+		Font boldFont = lang.usesNonLatinScript()
+			? new Font(Font.SANS_SERIF, Font.BOLD, 12)
+			: FontManager.getRunescapeBoldFont();
 
 		int innerX = PAD_X + 2; // space after 3px left accent stripe
 		int innerW = CARD_WIDTH - innerX - PAD_X;

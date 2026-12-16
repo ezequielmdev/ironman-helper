@@ -24,6 +24,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -172,13 +173,16 @@ public class IronmanHelperPanel extends PluginPanel
 	private String activeView = VIEW_GUIDE;
 
 	// Guide view: Active Step Card + Collapsible Chapter Checklist
-	private final JPanel activeStepCard = new JPanel(new BorderLayout(0, 4));
+	private final JPanel activeStepCard = new JPanel(new BorderLayout(0, 0));
 	private final JLabel activeStepMetaLabel = new JLabel();
+	private final JLabel activeCardToggleLabel = new JLabel("▼");
 	private final JLabel activeStepTitleLabel = createHtmlLabel(true, COLOR_ACTIVE_TITLE);
 	private final JLabel activeStepLocationLabel = createHtmlLabel(false, new Color(165, 220, 255));
 	private final JLabel activeStepDescLabel = createHtmlLabel(false, new Color(225, 225, 225));
 	private final JLabel activeStepNotesLabel = createHtmlLabel(false, COLOR_BANK);
 	private final JPanel activeStepBodyStack = new JPanel();
+	private final JPanel activeStepActionsStack = new JPanel();
+	private boolean activeCardCollapsed = false;
 	private final JPanel subObjectivesPanel = new JPanel();
 	private final JPanel requirementsPanel = new JPanel();
 	private final JPanel itemsPanel = new JPanel();
@@ -378,48 +382,101 @@ public class IronmanHelperPanel extends PluginPanel
 		return LanguageService.t(currentLanguage, key);
 	}
 
+	private Font uiSmallFont()
+	{
+		return currentLanguage != null && currentLanguage.usesNonLatinScript()
+			? new Font(Font.SANS_SERIF, Font.PLAIN, 11)
+			: FontManager.getRunescapeSmallFont();
+	}
+
+	private Font uiBoldFont()
+	{
+		return currentLanguage != null && currentLanguage.usesNonLatinScript()
+			? new Font(Font.SANS_SERIF, Font.BOLD, 12)
+			: FontManager.getRunescapeBoldFont();
+	}
+
 	private void applyLanguageToStaticWidgets()
 	{
+		Font small = uiSmallFont();
+		Font bold = uiBoldFont();
+
+		compactToggle.setFont(small);
 		compactToggle.setText(t("compact"));
+		qhStatusLabel.setFont(small);
 		headerConfigBtn.setToolTipText(t("btn.config.tip"));
 		headerDiscordBtn.setToolTipText(t("btn.discord.tip"));
 		headerGithubBtn.setToolTipText(t("btn.github.tip"));
+		tabGuideBtn.setFont(small);
+		tabPrepBtn.setFont(small);
+		tabSyncBtn.setFont(small);
+		tabAboutBtn.setFont(small);
 		tabGuideBtn.setText(t("tab.guide"));
 		tabPrepBtn.setText(t("tab.prep"));
 		tabSyncBtn.setText(t("tab.sync"));
 		tabAboutBtn.setText(t("tab.about"));
+		handoffTitleArea.setFont(bold);
+		handoffMessageArea.setFont(small);
+		handoffCopyBtn.setFont(small);
+		handoffRetryBtn.setFont(small);
+		handoffCancelBtn.setFont(small);
 		handoffCopyBtn.setText(t("btn.copy"));
 		handoffRetryBtn.setText(t("btn.retry"));
 		handoffCancelBtn.setText(t("btn.resume"));
+		activeStepMetaLabel.setFont(small);
+		activeStepTitleLabel.setFont(bold);
+		activeStepLocationLabel.setFont(small);
+		activeStepDescLabel.setFont(small);
+		activeStepNotesLabel.setFont(small);
+		startQhButton.setFont(bold);
 		prevNavBtn.setToolTipText(t("btn.prev.tip"));
+		doneNavBtn.setFont(small);
 		doneNavBtn.setText(t("btn.complete"));
 		doneNavBtn.setToolTipText(t("btn.complete.tip"));
+		skipNavBtn.setFont(small);
 		skipNavBtn.setText(t("btn.skip"));
 		skipNavBtn.setToolTipText(t("btn.skip.tip"));
 		nextNavBtn.setToolTipText(t("btn.next.tip"));
 		searchField.setToolTipText(t("search.tip"));
+		filterLabel.setFont(small);
 		filterLabel.setText(t("show"));
 
 		int prevIdx = Math.max(0, filterCombo.getSelectedIndex());
+		filterCombo.setFont(small);
 		filterCombo.setModel(new DefaultComboBoxModel<>(new String[]{
 			t("filter.all"), t("filter.pending"), t("filter.done")
 		}));
 		filterCombo.setSelectedIndex(Math.min(prevIdx, 2));
 
+		analyzeSyncBtn.setFont(bold);
 		analyzeSyncBtn.setText(t("btn.analyze"));
+		exportSyncBtn.setFont(small);
 		exportSyncBtn.setText(t("btn.export"));
+		importSyncBtn.setFont(small);
 		importSyncBtn.setText(t("btn.import"));
+		resetSyncBtn.setFont(small);
 		resetSyncBtn.setText(t("btn.reset"));
+		syncAttributionArea.setFont(small);
 		syncAttributionArea.setText(t("sync.attribution"));
+		aboutDevLabel.setFont(small);
 		aboutDevLabel.setText(t("about.dev_label"));
+		aboutDescArea.setFont(small);
 		aboutDescArea.setText(t("about.desc"));
+		aboutStatsLabel.setFont(small);
 		aboutStatsLabel.setText(t("about.stats"));
+		aboutSupportTitleLabel.setFont(bold);
 		aboutSupportTitleLabel.setText(t("about.support_title"));
+		aboutSupportDescArea.setFont(small);
 		aboutSupportDescArea.setText(t("about.support_desc"));
+		aboutDiscordBtn.setFont(bold);
 		aboutDiscordBtn.setText(t("about.btn_discord"));
+		aboutGithubBtn.setFont(small);
 		aboutGithubBtn.setText(t("about.btn_github"));
+		aboutConfigBtn.setFont(small);
 		aboutConfigBtn.setText(t("about.btn_config"));
+		aboutLicenseArea.setFont(small);
 		aboutLicenseArea.setText(t("about.license"));
+		statusFeedbackArea.setFont(small);
 		updateFlagButtonBorders();
 	}
 
@@ -509,20 +566,34 @@ public class IronmanHelperPanel extends PluginPanel
 		titleRow.add(headerActions, BorderLayout.EAST);
 		card.add(titleRow);
 
-		// Language selector row with US / ES / BR flag icons (spaced clearly below gear/Discord)
-		JPanel langRow = new JPanel(new BorderLayout(4, 0));
-		langRow.setBackground(COLOR_CARD_BG);
-		langRow.setBorder(new EmptyBorder(2, 0, 2, 0));
+		// Row 2: Account name + Compact toggle
+		JPanel accountRow = new JPanel(new BorderLayout(4, 0));
+		accountRow.setBackground(COLOR_CARD_BG);
 		accountLabel.setFont(FontManager.getRunescapeSmallFont());
 		accountLabel.setForeground(Color.WHITE);
-		langRow.add(accountLabel, BorderLayout.CENTER);
+		accountRow.add(accountLabel, BorderLayout.WEST);
 
-		JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
+		compactToggle.setBackground(COLOR_CARD_BG);
+		compactToggle.setForeground(Color.LIGHT_GRAY);
+		compactToggle.setFont(FontManager.getRunescapeSmallFont());
+		compactToggle.setSelected(compactModeLocal);
+		compactToggle.setFocusPainted(false);
+		compactToggle.setBorder(null);
+		compactToggle.addActionListener(e -> {
+			compactModeLocal = compactToggle.isSelected();
+			refreshAllViews();
+		});
+		accountRow.add(compactToggle, BorderLayout.EAST);
+		card.add(accountRow);
+
+		// Row 3: Dedicated 7-flag language bar (EN / ES / PT-BR / DE / FR / NL / JA) with crisp spacing
+		JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
 		flagsPanel.setBackground(COLOR_CARD_BG);
+		flagsPanel.setBorder(new EmptyBorder(2, 0, 2, 0));
 		for (GuideLanguage lang : GuideLanguage.values())
 		{
 			JButton flagBtn = new JButton();
-			flagBtn.setPreferredSize(new Dimension(24, 18));
+			flagBtn.setPreferredSize(new Dimension(23, 17));
 			flagBtn.setFocusPainted(false);
 			flagBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 			flagBtn.setToolTipText(lang.getDisplayName());
@@ -555,26 +626,14 @@ public class IronmanHelperPanel extends PluginPanel
 			flagButtons.put(lang, flagBtn);
 			flagsPanel.add(flagBtn);
 		}
-		langRow.add(flagsPanel, BorderLayout.EAST);
-		card.add(langRow);
+		card.add(flagsPanel);
 
+		// Row 4: Quest Helper status badge
 		JPanel statusRow = new JPanel(new BorderLayout(4, 0));
 		statusRow.setBackground(COLOR_CARD_BG);
 		qhStatusLabel.setFont(FontManager.getRunescapeSmallFont());
 		qhStatusLabel.setForeground(COLOR_ACCENT);
 		statusRow.add(qhStatusLabel, BorderLayout.WEST);
-
-		compactToggle.setBackground(COLOR_CARD_BG);
-		compactToggle.setForeground(Color.LIGHT_GRAY);
-		compactToggle.setFont(FontManager.getRunescapeSmallFont());
-		compactToggle.setSelected(compactModeLocal);
-		compactToggle.setFocusPainted(false);
-		compactToggle.setBorder(null);
-		compactToggle.addActionListener(e -> {
-			compactModeLocal = compactToggle.isSelected();
-			refreshAllViews();
-		});
-		statusRow.add(compactToggle, BorderLayout.EAST);
 		card.add(statusRow);
 
 		overallProgressBar.setStringPainted(true);
@@ -705,17 +764,40 @@ public class IronmanHelperPanel extends PluginPanel
 			new EmptyBorder(6, 6, 6, 6)
 		));
 
-		// Top meta row: "Cap 1 • Passo 1/249"
+		// Top meta row: "Cap. 1 • Passo 18/282" + collapse/expand toggle (side panel ONLY — does not affect in-game HUD!)
 		JPanel topRow = new JPanel(new BorderLayout(4, 0));
 		topRow.setBackground(COLOR_ACTIVE_STEP_BG);
+		topRow.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		activeStepMetaLabel.setFont(FontManager.getRunescapeSmallFont());
 		activeStepMetaLabel.setForeground(COLOR_ACCENT);
-		topRow.add(activeStepMetaLabel, BorderLayout.WEST);
+		activeStepMetaLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		topRow.add(activeStepMetaLabel, BorderLayout.CENTER);
+
+		activeCardToggleLabel.setFont(FontManager.getRunescapeSmallFont());
+		activeCardToggleLabel.setForeground(COLOR_ACCENT);
+		activeCardToggleLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		topRow.add(activeCardToggleLabel, BorderLayout.EAST);
+
+		MouseAdapter toggleActiveCard = new MouseAdapter()
+		{
+			@Override
+			public void mousePressed(MouseEvent e)
+			{
+				if (SwingUtilities.isLeftMouseButton(e))
+				{
+					setActiveCardCollapsed(!activeCardCollapsed);
+				}
+			}
+		};
+		topRow.addMouseListener(toggleActiveCard);
+		activeStepMetaLabel.addMouseListener(toggleActiveCard);
+		activeCardToggleLabel.addMouseListener(toggleActiveCard);
 		activeStepCard.add(topRow, BorderLayout.NORTH);
 
 		// Center body stack (BoxLayout respects exact wrapped HTML JLabel heights and collapses hidden sections to 0px)
 		activeStepBodyStack.setLayout(new BoxLayout(activeStepBodyStack, BoxLayout.Y_AXIS));
 		activeStepBodyStack.setBackground(COLOR_ACTIVE_STEP_BG);
+		activeStepBodyStack.setBorder(new EmptyBorder(4, 0, 0, 0));
 		activeStepBodyStack.add(activeStepTitleLabel);
 		activeStepBodyStack.add(Box.createVerticalStrut(2));
 		activeStepBodyStack.add(activeStepLocationLabel);
@@ -741,9 +823,9 @@ public class IronmanHelperPanel extends PluginPanel
 		activeStepCard.add(activeStepBodyStack, BorderLayout.CENTER);
 
 		// Bottom action buttons (BoxLayout so hidden startQhButton takes 0px height)
-		JPanel actionsStack = new JPanel();
-		actionsStack.setLayout(new BoxLayout(actionsStack, BoxLayout.Y_AXIS));
-		actionsStack.setBackground(COLOR_ACTIVE_STEP_BG);
+		activeStepActionsStack.setLayout(new BoxLayout(activeStepActionsStack, BoxLayout.Y_AXIS));
+		activeStepActionsStack.setBackground(COLOR_ACTIVE_STEP_BG);
+		activeStepActionsStack.setBorder(new EmptyBorder(4, 0, 0, 0));
 
 		startQhButton.setFont(FontManager.getRunescapeBoldFont());
 		startQhButton.setBackground(new Color(0, 130, 150));
@@ -758,8 +840,8 @@ public class IronmanHelperPanel extends PluginPanel
 				onStartQuestHelper.run();
 			}
 		});
-		actionsStack.add(startQhButton);
-		actionsStack.add(Box.createVerticalStrut(3));
+		activeStepActionsStack.add(startQhButton);
+		activeStepActionsStack.add(Box.createVerticalStrut(3));
 
 		// Clean 4-button Quest-Helper-style nav bar that always fits inside 210px
 		JPanel navRow = new JPanel(new GridBagLayout());
@@ -783,10 +865,26 @@ public class IronmanHelperPanel extends PluginPanel
 		navRow.add(nextNavBtn, c);
 
 		navRow.setAlignmentX(LEFT_ALIGNMENT);
-		actionsStack.add(navRow);
-		activeStepCard.add(actionsStack, BorderLayout.SOUTH);
+		activeStepActionsStack.add(navRow);
+		activeStepCard.add(activeStepActionsStack, BorderLayout.SOUTH);
 
 		return activeStepCard;
+	}
+
+	/**
+	 * Minimizes or expands ONLY the Active Step Card inside the side panel to save space,
+	 * without affecting the in-game HUD overlay or any active step state.
+	 */
+	public void setActiveCardCollapsed(boolean collapsed)
+	{
+		this.activeCardCollapsed = collapsed;
+		activeStepBodyStack.setVisible(!collapsed);
+		activeStepActionsStack.setVisible(!collapsed);
+		activeCardToggleLabel.setText(collapsed ? "►" : "▼");
+		activeStepCard.revalidate();
+		activeStepCard.repaint();
+		viewContainer.revalidate();
+		viewContainer.repaint();
 	}
 
 	private JPanel buildSearchAndFilterPanel()
@@ -1426,7 +1524,7 @@ public class IronmanHelperPanel extends PluginPanel
 			String arrow = isExpanded ? "▼ " : "► ";
 			String chDisplayTitle = chapter.getLocalizedTitle(currentLanguage);
 			JLabel chTitleLbl = new JLabel(arrow + chapter.getNumber() + ". " + truncate(chDisplayTitle, 20));
-			chTitleLbl.setFont(FontManager.getRunescapeBoldFont());
+			chTitleLbl.setFont(uiBoldFont());
 			chTitleLbl.setForeground(chAllDone ? COLOR_COMPLETE : (isCurrentChapter ? COLOR_ACTIVE_TITLE : Color.WHITE));
 			chTitleLbl.setToolTipText(t("cap") + " " + chapter.getNumber() + ": " + chDisplayTitle);
 
@@ -1621,7 +1719,7 @@ public class IronmanHelperPanel extends PluginPanel
 			: "<html><body style='width:124px'>" + escapeHtml(text) + "</body></html>";
 
 		JLabel textLbl = new JLabel(html);
-		textLbl.setFont(FontManager.getRunescapeSmallFont());
+		textLbl.setFont(uiSmallFont());
 		textLbl.setForeground(textColor);
 		if (onRowClick != null)
 		{
@@ -1886,7 +1984,7 @@ public class IronmanHelperPanel extends PluginPanel
 
 	private void styleTabButton(JButton btn, boolean active)
 	{
-		btn.setFont(FontManager.getRunescapeSmallFont());
+		btn.setFont(uiSmallFont());
 		btn.setBackground(active ? COLOR_TAB_ACTIVE : COLOR_TAB_INACTIVE);
 		btn.setForeground(active ? Color.WHITE : Color.LIGHT_GRAY);
 		btn.setFocusPainted(false);
@@ -1907,7 +2005,7 @@ public class IronmanHelperPanel extends PluginPanel
 	private JLabel createSectionLabel(String text, Color color)
 	{
 		JLabel lbl = new JLabel(text);
-		lbl.setFont(FontManager.getRunescapeBoldFont());
+		lbl.setFont(uiBoldFont());
 		lbl.setForeground(color);
 		lbl.setAlignmentX(LEFT_ALIGNMENT);
 		return lbl;
@@ -1922,9 +2020,10 @@ public class IronmanHelperPanel extends PluginPanel
 		return lbl;
 	}
 
-	private static JLabel createHtmlLine(String text, Color fg, int widthPx)
+	private JLabel createHtmlLine(String text, Color fg, int widthPx)
 	{
 		JLabel lbl = createHtmlLabel(false, fg);
+		lbl.setFont(uiSmallFont());
 		lbl.setText(wrapHtml(text, widthPx));
 		return lbl;
 	}
@@ -1954,9 +2053,10 @@ public class IronmanHelperPanel extends PluginPanel
 		return area;
 	}
 
-	private static JTextArea createWrapTextAreaWithText(String text, Color fg)
+	private JTextArea createWrapTextAreaWithText(String text, Color fg)
 	{
 		JTextArea area = createWrapTextArea(false, fg);
+		area.setFont(uiSmallFont());
 		area.setText(text);
 		return area;
 	}

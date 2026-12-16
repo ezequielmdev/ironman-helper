@@ -10,7 +10,7 @@ Developed by **CK8**.
 
 Firstly, install **Ironman Helper** from the RuneLite Plugin Hub (or run it in Developer Mode).
 
-You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 282-step progression checklist, switch languages (`EN` / `ES` / `PT-BR`), or jump directly to any chapter.
+You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 282-step progression checklist, switch between **7 languages** (`EN` / `ES` / `PT-BR` / `DE` / `FR` / `NL` / `JA`), or jump directly to any chapter.
 
 <img src="docs/images/sidebar.png" alt="Ironman Helper Sidebar" width="240" />
 
@@ -48,7 +48,7 @@ All **112 Quests** and **34 Achievement Diaries** in the guide are linked to [**
 
 ## Multi-language support
 
-Click the **US / ES / BR** flags in the plugin header at any time to switch the interface and instructions between **English**, **Español**, and **Português (BR)** — while keeping all OSRS item, quest, skill, NPC, and location names in official English.
+Click any of the **7 country flags** in the plugin header (**English**, **Español**, **Português BR**, **Deutsch**, **Français**, **Nederlands**, **日本語**) to switch the interface and instructions on the fly — while keeping all OSRS item, quest, skill, NPC, and location names in official English.
 
 ---
 
