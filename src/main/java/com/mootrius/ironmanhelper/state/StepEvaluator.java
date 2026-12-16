@@ -17,19 +17,32 @@ import javax.inject.Singleton;
 @Singleton
 public class StepEvaluator
 {
+	private static final int BANK_LOCATION_RADIUS_TILES = 12;
+
 	private final RequirementEvaluator requirementEvaluator;
 	private final InventoryService inventoryService;
 	private final BankService bankService;
+	private final LocationService locationService;
 
-	@Inject
 	public StepEvaluator(
 		RequirementEvaluator requirementEvaluator,
 		InventoryService inventoryService,
 		BankService bankService)
 	{
+		this(requirementEvaluator, inventoryService, bankService, null);
+	}
+
+	@Inject
+	public StepEvaluator(
+		RequirementEvaluator requirementEvaluator,
+		InventoryService inventoryService,
+		BankService bankService,
+		LocationService locationService)
+	{
 		this.requirementEvaluator = requirementEvaluator;
 		this.inventoryService = inventoryService;
 		this.bankService = bankService;
+		this.locationService = locationService;
 	}
 
 	/**
@@ -72,6 +85,9 @@ public class StepEvaluator
 
 			case "SUB_OBJECTIVES":
 				return areAllSubObjectivesCompleted(step, progress);
+
+			case "EMPTY_AT_BANK":
+				return isEmptyAtTargetBank(step);
 
 			case "MANUAL":
 			default:
@@ -212,6 +228,17 @@ public class StepEvaluator
 			count += bankService.getObservedCount(itemId);
 		}
 		return count;
+	}
+
+	private boolean isEmptyAtTargetBank(GuideStep step)
+	{
+		if (locationService == null || step.getCoordinates() == null)
+		{
+			return false;
+		}
+		return bankService.hasObservedItems()
+			&& inventoryService.isInventoryAndEquipmentEmpty()
+			&& locationService.isAtPlaneWithinTiles(step.getCoordinates(), BANK_LOCATION_RADIUS_TILES);
 	}
 
 	private boolean areAllSubObjectivesCompleted(GuideStep step, AccountProgress progress)

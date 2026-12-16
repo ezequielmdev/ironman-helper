@@ -26,7 +26,7 @@ public final class LanguageService
 		en.put("btn.github.tip", "Open GitHub Repository");
 		en.put("about.dev_label", "Developed by");
 		en.put("about.desc", "Complete step-by-step Ironman progression guide with automatic skill, quest, diary, and item tracking, smart overlays, and Quest Helper integration.");
-		en.put("about.stats", "19 Ch. • 282 Steps • 7 Languages");
+		en.put("about.stats", "19 Ch. • 283 Steps • 7 Languages");
 		en.put("about.support_title", "Support & Bug Reports");
 		en.put("about.support_desc", "Need help, found a bug, or have a suggestion? Join the official Discord server!");
 		en.put("about.btn_discord", "Support Discord");
@@ -110,7 +110,7 @@ public final class LanguageService
 		es.put("btn.github.tip", "Abrir Repositorio en GitHub");
 		es.put("about.dev_label", "Desarrollado por");
 		es.put("about.desc", "Guía completa paso a paso de progresión Ironman con detección automática de skills, quests, diaries e ítems, overlays inteligentes e integración con Quest Helper.");
-		es.put("about.stats", "19 Cap. • 282 Pasos • 7 Idiomas");
+		es.put("about.stats", "19 Cap. • 283 Pasos • 7 Idiomas");
 		es.put("about.support_title", "Soporte y Reporte de Bugs");
 		es.put("about.support_desc", "¿Necesitas ayuda, encontraste un bug o quieres sugerir una mejora? ¡Únete al Discord oficial!");
 		es.put("about.btn_discord", "Discord (Soporte)");
@@ -194,7 +194,7 @@ public final class LanguageService
 		pt.put("btn.github.tip", "Abrir Repositório no GitHub");
 		pt.put("about.dev_label", "Desenvolvido por");
 		pt.put("about.desc", "Guia completo passo a passo de progressão Ironman com detecção automática de skills, quests, diaries e itens, overlays inteligentes e integração com Quest Helper.");
-		pt.put("about.stats", "19 Cap. • 282 Etapas • 7 Idiomas");
+		pt.put("about.stats", "19 Cap. • 283 Etapas • 7 Idiomas");
 		pt.put("about.support_title", "Suporte e Reporte de Bugs");
 		pt.put("about.support_desc", "Precisa de ajuda, encontrou algum bug ou tem sugestões? Entre no nosso servidor oficial do Discord!");
 		pt.put("about.btn_discord", "Discord (Suporte)");
@@ -278,7 +278,7 @@ public final class LanguageService
 		de.put("btn.github.tip", "GitHub-Repository öffnen");
 		de.put("about.dev_label", "Entwickelt von");
 		de.put("about.desc", "Schritt-für-Schritt-Ironman-Fortschrittsguide mit automatischer Erkennung von Skills, Quests, Diaries und Items sowie Quest-Helper-Integration.");
-		de.put("about.stats", "19 Kap. • 282 Schritte • 7 Sprachen");
+		de.put("about.stats", "19 Kap. • 283 Schritte • 7 Sprachen");
 		de.put("about.support_title", "Support & Fehlermeldungen");
 		de.put("about.support_desc", "Brauchst du Hilfe, hast einen Bug gefunden oder Ideen? Komm auf unseren Discord-Server!");
 		de.put("about.btn_discord", "Support-Discord");
@@ -362,7 +362,7 @@ public final class LanguageService
 		fr.put("btn.github.tip", "Ouvrir le dépôt GitHub");
 		fr.put("about.dev_label", "Développé par");
 		fr.put("about.desc", "Guide de progression Ironman étape par étape avec suivi automatique des skills, quests, diaries et items, overlays intelligents et intégration Quest Helper.");
-		fr.put("about.stats", "19 Chap. • 282 Étapes • 7 Langues");
+		fr.put("about.stats", "19 Chap. • 283 Étapes • 7 Langues");
 		fr.put("about.support_title", "Support & Signalement de Bugs");
 		fr.put("about.support_desc", "Besoin d'aide, un bug à signaler ou une suggestion ? Rejoins notre serveur Discord officiel !");
 		fr.put("about.btn_discord", "Discord (Support)");
@@ -446,7 +446,7 @@ public final class LanguageService
 		nl.put("btn.github.tip", "Open GitHub-repository");
 		nl.put("about.dev_label", "Ontwikkeld door");
 		nl.put("about.desc", "Stap-voor-stap Ironman progressiegids met automatische detectie van skills, quests, diaries en items, slimme overlays en Quest Helper-integratie.");
-		nl.put("about.stats", "19 Hfdst. • 282 Stappen • 7 Talen");
+		nl.put("about.stats", "19 Hfdst. • 283 Stappen • 7 Talen");
 		nl.put("about.support_title", "Support & Bugmeldingen");
 		nl.put("about.support_desc", "Hulp nodig, een bug gevonden of suggesties? Join onze officiële Discord-server!");
 		nl.put("about.btn_discord", "Support Discord");
@@ -530,7 +530,7 @@ public final class LanguageService
 		ja.put("btn.github.tip", "GitHub リポジトリを開く");
 		ja.put("about.dev_label", "開発者:");
 		ja.put("about.desc", "スキル・Quest・Diary・アイテムの自動判定、スマートオーバーレイ、Quest Helper 連携を備えた Ironman 進行ガイド。");
-		ja.put("about.stats", "全19章 • 282ステップ • 7言語");
+		ja.put("about.stats", "全19章 • 283ステップ • 7言語");
 		ja.put("about.support_title", "サポート・バグ報告");
 		ja.put("about.support_desc", "質問やバグ報告、改善提案があれば公式 Discord サーバーへどうぞ！");
 		ja.put("about.btn_discord", "サポート Discord");

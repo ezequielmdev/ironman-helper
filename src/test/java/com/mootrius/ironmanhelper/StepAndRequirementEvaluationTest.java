@@ -12,6 +12,7 @@ import com.mootrius.ironmanhelper.model.RequirementCheckResult;
 import com.mootrius.ironmanhelper.model.StepType;
 import com.mootrius.ironmanhelper.state.BankService;
 import com.mootrius.ironmanhelper.state.InventoryService;
+import com.mootrius.ironmanhelper.state.LocationService;
 import com.mootrius.ironmanhelper.state.RequirementEvaluator;
 import com.mootrius.ironmanhelper.state.StepEvaluator;
 import java.util.Collections;
@@ -19,8 +20,10 @@ import java.util.Map;
 import net.runelite.api.Client;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
+import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.Varbits;
+import net.runelite.api.coords.WorldPoint;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -33,6 +36,7 @@ public class StepAndRequirementEvaluationTest
 	private Client client;
 	private InventoryService inventoryService;
 	private BankService bankService;
+	private LocationService locationService;
 	private RequirementEvaluator requirementEvaluator;
 	private StepEvaluator stepEvaluator;
 
@@ -42,8 +46,9 @@ public class StepAndRequirementEvaluationTest
 		client = Mockito.mock(Client.class);
 		inventoryService = new InventoryService(client);
 		bankService = new BankService();
+		locationService = new LocationService(client);
 		requirementEvaluator = new RequirementEvaluator(client, inventoryService, bankService);
-		stepEvaluator = new StepEvaluator(requirementEvaluator, inventoryService, bankService);
+		stepEvaluator = new StepEvaluator(requirementEvaluator, inventoryService, bankService, locationService);
 	}
 
 	@Test
@@ -236,5 +241,50 @@ public class StepAndRequirementEvaluationTest
 		bankService.updateFromBankContainer(fullBank);
 		assertTrue("ToA must complete once ALL 3 items (inv + bank) are owned",
 			stepEvaluator.isStepProvablyComplete(toaStep, progress));
+	}
+
+	@Test
+	public void testLumbridgeBankStepAutoCompletesWhenEmptiedUpstairs()
+	{
+		GuideManager gm = new GuideManager(new GuideLoader(new Gson()));
+		gm.load();
+		GuideStep bankStep = gm.getStepById("ch01_s001").orElseThrow();
+		AccountProgress progress = new AccountProgress();
+
+		Player player = mock(Player.class);
+		when(client.getLocalPlayer()).thenReturn(player);
+
+		ItemContainer emptyInv = mock(ItemContainer.class);
+		when(emptyInv.getItems()).thenReturn(new Item[0]);
+		ItemContainer nonEmptyInv = mock(ItemContainer.class);
+		when(nonEmptyInv.getItems()).thenReturn(new Item[]{ new Item(1265, 1) }); // Bronze pickaxe
+		ItemContainer bankWithItems = mock(ItemContainer.class);
+		when(bankWithItems.getItems()).thenReturn(new Item[]{ new Item(1265, 1), new Item(995, 25) });
+
+		// 1. Not complete on ground floor (plane 0) even if empty + bank observed
+		when(player.getWorldLocation()).thenReturn(new WorldPoint(3208, 3220, 0));
+		locationService.refreshLocation();
+		inventoryService.updateInventoryContainer(emptyInv);
+		bankService.updateFromBankContainer(bankWithItems);
+		assertFalse("Must NOT complete on ground floor of Lumbridge Castle",
+			stepEvaluator.isStepProvablyComplete(bankStep, progress));
+
+		// 2. Upstairs on plane 2, but still carrying Tutorial Island item
+		when(player.getWorldLocation()).thenReturn(new WorldPoint(3208, 3220, 2));
+		locationService.refreshLocation();
+		inventoryService.updateInventoryContainer(nonEmptyInv);
+		assertFalse("Must NOT complete while still holding items in inventory",
+			stepEvaluator.isStepProvablyComplete(bankStep, progress));
+
+		// 3. Upstairs on plane 2, empty inventory & equipment, but bank not yet observed
+		bankService.invalidate();
+		inventoryService.updateInventoryContainer(emptyInv);
+		assertFalse("Must NOT complete before opening/observing the bank",
+			stepEvaluator.isStepProvablyComplete(bankStep, progress));
+
+		// 4. Upstairs on plane 2, bank observed with items, inventory & equipment empty -> auto-completes!
+		bankService.updateFromBankContainer(bankWithItems);
+		assertTrue("Must auto-complete when inventory & equipment are emptied at Lumbridge Castle 2nd floor bank",
+			stepEvaluator.isStepProvablyComplete(bankStep, progress));
 	}
 }

@@ -8,7 +8,7 @@
   "license": "CC BY-NC-SA 3.0 (Old School RuneScape Wiki content by Mootrius and wiki contributors)",
   "attribution": "Content adapted from Guide:Mootrius Ironman Guide on the Old School RuneScape Wiki (https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide), originally authored by Mootrius, licensed under CC BY-NC-SA 3.0.",
   "totalChapters": 19,
-  "totalSteps": 282,
+  "totalSteps": 283,
   "chapters": [
     {
       "id": "ch01",
@@ -562,20 +562,21 @@
     {
       "id": "ch19",
       "number": 19,
-      "title": "Raids Entry (ToA, CoX & ToB)",
-      "titleEs": "Entrada a Raids (ToA, CoX y ToB)",
-      "titlePt": "Entrada nas Raids (ToA, CoX e ToB)",
-      "summary": "Enter Old School RuneScape endgame Raids: Tombs of Amascut (Fang & Lightbearer), Chambers of Xeric (Rigour & Augury), and Theatre of Blood (Avernic defender).",
+      "title": "Raids Entry (ToA, CoX, ToB & TFA)",
+      "titleEs": "Entrada a Raids (ToA, CoX, ToB y TFA)",
+      "titlePt": "Entrada nas Raids (ToA, CoX, ToB e TFA)",
+      "summary": "Enter Old School RuneScape endgame Raids: Tombs of Amascut (Fang & Lightbearer), Chambers of Xeric (Rigour & Augury), Theatre of Blood (Avernic defender), and The Fractured Archive (Zeal, Ascension crossbows & Obligator).",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Raids",
       "stepIds": [
         "ch19_toa",
         "ch19_cox",
-        "ch19_tob"
+        "ch19_tob",
+        "ch19_tfa"
       ],
-      "titleDe": "Einstieg in Raids (ToA, CoX & ToB)",
-      "titleFr": "Entrée en Raids (ToA, CoX & ToB)",
-      "titleNl": "Raids Instap (ToA, CoX & ToB)",
-      "titleJa": "Raids 入門 (ToA・CoX・ToB)"
+      "titleDe": "Einstieg in Raids (ToA, CoX, ToB & TFA)",
+      "titleFr": "Entrée en Raids (ToA, CoX, ToB & TFA)",
+      "titleNl": "Raids Instap (ToA, CoX, ToB & TFA)",
+      "titleJa": "Raids 入門 (ToA・CoX・ToB・TFA)"
     }
   ],
   "steps": [
@@ -608,7 +609,7 @@
       "dependencies": [],
       "subObjectives": [],
       "completionCondition": {
-        "type": "MANUAL"
+        "type": "EMPTY_AT_BANK"
       },
       "nextStepId": "ch01_s002",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide#Solving_Money",
@@ -16497,7 +16498,7 @@
       "orderIndex": 280,
       "chapterId": "ch19",
       "chapterNumber": 19,
-      "chapterTitle": "Raids Entry (ToA, CoX & ToB)",
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Tombs of Amascut (ToA)",
       "title": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Osmumten's fang & Lightbearer",
       "titlePt": "Entre em Tombs of Amascut (ToA) por Thread of Elidinis, Osmumten's fang e Lightbearer.",
@@ -16574,7 +16575,7 @@
       "orderIndex": 281,
       "chapterId": "ch19",
       "chapterNumber": 19,
-      "chapterTitle": "Raids Entry (ToA, CoX & ToB)",
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Chambers of Xeric (CoX)",
       "title": "Enter Chambers of Xeric (CoX) for Rigour & Augury prayer scrolls",
       "titlePt": "Entre em Chambers of Xeric (CoX) pelos scrolls de Rigour e Augury.",
@@ -16636,7 +16637,7 @@
       "orderIndex": 282,
       "chapterId": "ch19",
       "chapterNumber": 19,
-      "chapterTitle": "Raids Entry (ToA, CoX & ToB)",
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Theatre of Blood (ToB)",
       "title": "Enter Theatre of Blood (ToB) for Avernic defender hilt & endgame gear",
       "titlePt": "Entre em Theatre of Blood (ToB) por Avernic defender hilt e gear endgame.",
@@ -16696,7 +16697,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": null,
+      "nextStepId": "ch19_tfa",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
       "titleDe": "Starte Theatre of Blood (ToB) für Avernic defender hilt & Endgame-Gear",
@@ -16707,6 +16708,94 @@
       "descriptionNl": "Doe Theatre of Blood in een team om Avernic defender hilt te halen en te jagen op Scythe of vitur / Sanguinesti staff.",
       "titleJa": "Theatre of Blood (ToB) で Avernic defender hilt & 終盤装備を狙う",
       "descriptionJa": "チームで Theatre of Blood に挑戦し、Avernic defender hilt や Scythe of vitur・Sanguinesti staff を目指す。"
+    },
+    {
+      "id": "ch19_tfa",
+      "orderIndex": 283,
+      "chapterId": "ch19",
+      "chapterNumber": 19,
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
+      "subsectionTitle": "The Fractured Archive (TFA)",
+      "title": "Enter The Fractured Archive (TFA) for Zeal, Ascension crossbows & Obligator",
+      "titlePt": "Entre em The Fractured Archive (TFA) por Zeal, Ascension crossbows e Obligator.",
+      "titleEs": "Entra a The Fractured Archive (TFA) por Zeal, Ascension crossbows y Obligator.",
+      "description": "After completing While Guthix Sleeps, head to the Chasm of Tears to challenge The Fractured Archive (Raids 4 — pure boss rush ending at Ocellus) for Horn of Bran (Zeal prayer), Ascension crossbows, Zorya's tome, Rondache, and The Obligator.",
+      "descriptionPt": "Após concluir While Guthix Sleeps, vá ao Chasm of Tears para enfrentar The Fractured Archive (Raid 4 — boss rush até Ocellus) em busca de Horn of Bran (oração Zeal), Ascension crossbows, Zorya's tome, Rondache e The Obligator.",
+      "descriptionEs": "Tras completar While Guthix Sleeps, ve al Chasm of Tears para desafiar The Fractured Archive (Raid 4 — boss rush hasta Ocellus) por Horn of Bran (oración Zeal), Ascension crossbows, Zorya's tome, Rondache y The Obligator.",
+      "objective": "Enter The Fractured Archive (TFA) for Zeal, Ascension crossbows & Obligator",
+      "stepType": "BOSS_PVM",
+      "location": "Chasm of Tears (The Fractured Archive)",
+      "coordinates": {
+        "x": 3257,
+        "y": 9517,
+        "plane": 2
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "While Guthix Sleeps"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch19_tob"
+      ],
+      "subObjectives": [
+        {
+          "id": "tfa_zeal",
+          "description": "Horn of Bran (Zeal prayer)",
+          "varbitId": 16578,
+          "minValue": 1
+        },
+        {
+          "id": "tfa_ascension",
+          "description": "Ascension crossbows",
+          "itemId": 34681,
+          "quantity": 1
+        },
+        {
+          "id": "tfa_obligator",
+          "description": "The Obligator",
+          "itemId": 34715,
+          "altItemIds": [
+            34717
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "tfa_zorya",
+          "description": "Zorya's tome",
+          "itemId": 34725,
+          "altItemIds": [
+            34727
+          ],
+          "quantity": 1
+        },
+        {
+          "id": "tfa_rondache",
+          "description": "Rondache",
+          "itemId": 34719,
+          "quantity": 1
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": null,
+      "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fractured_Archive",
+      "notes": "",
+      "titleDe": "Starte The Fractured Archive (TFA) für Zeal, Ascension crossbows & Obligator",
+      "descriptionDe": "Nach While Guthix Sleeps begib dich zum Chasm of Tears für The Fractured Archive (Raid 4) und jage Horn of Bran (Zeal), Ascension crossbows, Zorya's tome, Rondache und The Obligator.",
+      "titleFr": "Lance The Fractured Archive (TFA) pour Zeal, Ascension crossbows & Obligator",
+      "descriptionFr": "Après While Guthix Sleeps, rends-toi au Chasm of Tears pour The Fractured Archive (Raid 4) afin d'obtenir Horn of Bran (prière Zeal), Ascension crossbows, Zorya's tome, Rondache et The Obligator.",
+      "titleNl": "Start The Fractured Archive (TFA) voor Zeal, Ascension crossbows & Obligator",
+      "descriptionNl": "Ga na While Guthix Sleeps naar de Chasm of Tears voor The Fractured Archive (Raid 4) voor Horn of Bran (Zeal), Ascension crossbows, Zorya's tome, Rondache en The Obligator.",
+      "titleJa": "The Fractured Archive (TFA) で Zeal・Ascension crossbows・Obligator を狙う",
+      "descriptionJa": "While Guthix Sleeps 完了後、Chasm of Tears から The Fractured Archive (Raid 4) に挑戦し、Horn of Bran (Zeal)・Ascension crossbows・Zorya's tome・Rondache・The Obligator を入手する。"
     }
   ]
 }

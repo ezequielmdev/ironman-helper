@@ -19,6 +19,7 @@ public class InventoryService
 	private final Client client;
 	private volatile Map<Integer, Integer> inventoryCounts = new HashMap<>();
 	private volatile Map<Integer, Integer> equipmentCounts = new HashMap<>();
+	private volatile boolean inventoryObserved = false;
 
 	@Inject
 	public InventoryService(Client client)
@@ -39,12 +40,10 @@ public class InventoryService
 		if (inv != null)
 		{
 			inventoryCounts = countItems(inv);
+			inventoryObserved = true;
 		}
 		ItemContainer eq = client.getItemContainer(InventoryID.EQUIPMENT);
-		if (eq != null)
-		{
-			equipmentCounts = countItems(eq);
-		}
+		equipmentCounts = eq != null ? countItems(eq) : new HashMap<>();
 	}
 
 	public void updateInventoryContainer(ItemContainer container)
@@ -52,6 +51,7 @@ public class InventoryService
 		if (container != null)
 		{
 			inventoryCounts = countItems(container);
+			inventoryObserved = true;
 		}
 	}
 
@@ -67,6 +67,12 @@ public class InventoryService
 	{
 		inventoryCounts = new HashMap<>();
 		equipmentCounts = new HashMap<>();
+		inventoryObserved = false;
+	}
+
+	public boolean isInventoryAndEquipmentEmpty()
+	{
+		return inventoryObserved && inventoryCounts.isEmpty() && equipmentCounts.isEmpty();
 	}
 
 	public int getInventoryCount(int itemId)

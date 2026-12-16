@@ -66,4 +66,15 @@ public class LocationService
 		int dist = distanceTo(target);
 		return dist >= 0 && dist <= maxDistance;
 	}
+
+	public boolean isAtPlaneWithinTiles(StepCoordinate target, int maxDistance)
+	{
+		WorldPoint player = lastKnownLocation;
+		if (player == null || target == null)
+		{
+			return false;
+		}
+		WorldPoint dest = target.toWorldPoint();
+		return player.getPlane() == dest.getPlane() && player.distanceTo(dest) <= maxDistance;
+	}
 }

@@ -77,4 +77,9 @@ public class BankService
 		}
 		return observedBankCounts.getOrDefault(itemId, 0);
 	}
+
+	public boolean hasObservedItems()
+	{
+		return isBankFresh() && !observedBankCounts.isEmpty();
+	}
 }
