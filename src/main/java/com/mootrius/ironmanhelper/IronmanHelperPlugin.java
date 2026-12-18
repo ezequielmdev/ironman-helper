@@ -1,6 +1,7 @@
 package com.mootrius.ironmanhelper;
 
 import com.google.inject.Provides;
+import com.mootrius.ironmanhelper.gear.GearProgressionService;
 import com.mootrius.ironmanhelper.guide.GuideManager;
 import com.mootrius.ironmanhelper.guide.StepManager;
 import com.mootrius.ironmanhelper.model.AccountProgress;
@@ -62,8 +63,8 @@ import net.runelite.client.util.Text;
 @PluginDescriptor(
 	name = "Ironman Helper",
 	internalName = "ironman-helper",
-	description = "Interactive Ironman progression assistant by CK8, with Quest Helper integration, overlays, and per-account tracking.",
-	tags = {"ironman", "guide", "progression", "quest", "helper", "skilling", "ck8"}
+	description = "An interactive OSRS Ironman progression helper from start to endgame.",
+	tags = {"ironman", "guide", "progression", "gear", "quest", "helper", "skilling", "ck8"}
 )
 public class IronmanHelperPlugin extends Plugin
 {
@@ -90,6 +91,7 @@ public class IronmanHelperPlugin extends Plugin
 	@Inject private QuestCompatibilityService questCompatibilityService;
 	@Inject private QuestIntegrationService questIntegrationService;
 	@Inject private IronmanOverlayCoordinator overlayCoordinator;
+	@Inject private GearProgressionService gearProgressionService;
 
 	private IronmanHelperPanel panel;
 	private NavigationButton navButton;
@@ -112,6 +114,8 @@ public class IronmanHelperPlugin extends Plugin
 		profileManager.refreshActiveProfile();
 		progressManager.setStorageDir(getPluginDirectory().joinSegment("profiles"));
 		progressManager.loadProfile(profileManager.getActiveProfileKey(), profileManager.getActiveCharacterName());
+		gearProgressionService.getDataProvider().rebuildFromGuide();
+		gearProgressionService.refreshState();
 
 		panel = new IronmanHelperPanel(
 			guideManager,
@@ -119,7 +123,23 @@ public class IronmanHelperPlugin extends Plugin
 			progressManager,
 			profileManager,
 			questCompatibilityService,
-			config
+			config,
+			gearProgressionService
+		);
+		gearProgressionService.setCallbacks(
+			stepId -> {
+				openPluginPanel();
+				if (panel != null)
+				{
+					panel.inspectGuideStep(stepId);
+				}
+			},
+			msg -> {
+				if (panel != null)
+				{
+					panel.showStatusMessage(msg);
+				}
+			}
 		);
 		bindPanelActions();
 
@@ -156,6 +176,7 @@ public class IronmanHelperPlugin extends Plugin
 	protected void shutDown()
 	{
 		progressManager.saveActiveProgress();
+		gearProgressionService.shutDown();
 		overlayCoordinator.shutDown();
 		if (navButton != null)
 		{
@@ -264,6 +285,14 @@ public class IronmanHelperPlugin extends Plugin
 		{
 			overlayCoordinator.getHudOverlay().clearLocalScaleOverride();
 		}
+		if (event.getKey() != null && (event.getKey().startsWith("gear") || "language".equals(event.getKey())))
+		{
+			gearProgressionService.onLanguageOrConfigChanged(config.language());
+			if (panel != null)
+			{
+				panel.refreshGearView();
+			}
+		}
 		overlayCoordinator.refreshWorldMapMarker();
 		requestEvaluationRefresh();
 	}
@@ -328,6 +357,7 @@ public class IronmanHelperPlugin extends Plugin
 			progressManager.saveActiveProgress();
 			bankService.invalidate();
 			progressManager.loadProfile(profileManager.getActiveProfileKey(), profileManager.getActiveCharacterName());
+			gearProgressionService.refreshState();
 			overlayCoordinator.refreshWorldMapMarker();
 			log.info("Switched Ironman Helper profile to '{}' ({})",
 				profileManager.getActiveProfileKey(), profileManager.getActiveCharacterName());
@@ -429,6 +459,11 @@ public class IronmanHelperPlugin extends Plugin
 		RequirementCheckResult reqs = requirementEvaluator.evaluateStepRequirements(current);
 		PreparationSummary prep = preparationManager.buildPreparationSummary(progress, config.preparationLookaheadSteps());
 		int dist = current != null ? locationService.distanceTo(current.getCoordinates()) : -1;
+
+		if (config.gearAutoRefresh())
+		{
+			gearProgressionService.refreshState();
+		}
 
 		if (panel != null)
 		{
@@ -644,7 +679,9 @@ public class IronmanHelperPlugin extends Plugin
 				clientThread.invokeLater(() -> {
 					AccountProgress p = progressManager.getActiveProgress();
 					SyncRecommendation rec = guideSyncService.analyzeAccount(profileManager.getActiveCharacterName(), p);
+					gearProgressionService.refreshState();
 					panel.setSyncRecommendation(rec);
+					panel.refreshGearView();
 					panel.showStatusMessage("Sync analyzed " + rec.getTotalStepsAnalyzed()
 						+ " steps (" + rec.getVerifiedCompletedStepIds().size() + " verified).");
 				});
@@ -654,6 +691,7 @@ public class IronmanHelperPlugin extends Plugin
 				AccountProgress p = progressManager.getActiveProgress();
 				guideSyncService.applySync(p, rec, skipPotential);
 				progressManager.saveActiveProgress();
+				gearProgressionService.refreshState();
 				overlayCoordinator.refreshWorldMapMarker();
 				panel.showStatusMessage("Sync applied! Resuming at: " + rec.getRecommendedStartStepTitle());
 				requestEvaluationRefresh();
@@ -677,6 +715,7 @@ public class IronmanHelperPlugin extends Plugin
 					progressManager.importFromFile(path,
 						profileManager.getActiveProfileKey(),
 						profileManager.getActiveCharacterName());
+					gearProgressionService.refreshState();
 					overlayCoordinator.refreshWorldMapMarker();
 					panel.showStatusMessage("Imported progress from " + path.getFileName());
 					requestEvaluationRefresh();
@@ -689,6 +728,7 @@ public class IronmanHelperPlugin extends Plugin
 			// Reset progress
 			() -> {
 				progressManager.resetActiveProgress();
+				gearProgressionService.refreshState();
 				questIntegrationService.cancelHandoff("Progress reset");
 				overlayCoordinator.refreshWorldMapMarker();
 				panel.showStatusMessage("Progress reset for " + profileManager.getActiveCharacterName());
@@ -700,6 +740,7 @@ public class IronmanHelperPlugin extends Plugin
 				{
 					configManager.setConfiguration("mootriusironmanhelper", "language", lang.name());
 				}
+				gearProgressionService.onLanguageOrConfigChanged(lang);
 				panel.setLanguage(lang);
 				panel.showStatusMessage("Language: " + (lang != null ? lang.getDisplayName() : ""));
 			},

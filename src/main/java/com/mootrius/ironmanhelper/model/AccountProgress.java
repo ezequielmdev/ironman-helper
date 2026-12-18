@@ -37,6 +37,12 @@ public class AccountProgress
 	private Map<String, Set<String>> completedSubObjectives = new LinkedHashMap<>();
 
 	@Builder.Default
+	private Set<String> previouslyObtainedGearIds = new LinkedHashSet<>();
+
+	@Builder.Default
+	private Map<String, Long> gearObtainedEpochMs = new LinkedHashMap<>();
+
+	@Builder.Default
 	private QuestHandoffState questHandoffState = QuestHandoffState.inactive();
 
 	private boolean syncedInitially;
@@ -66,6 +72,24 @@ public class AccountProgress
 			completedSubObjectives = new LinkedHashMap<>();
 		}
 		return completedSubObjectives;
+	}
+
+	public Set<String> getPreviouslyObtainedGearIdsSafe()
+	{
+		if (previouslyObtainedGearIds == null)
+		{
+			previouslyObtainedGearIds = new LinkedHashSet<>();
+		}
+		return previouslyObtainedGearIds;
+	}
+
+	public Map<String, Long> getGearObtainedEpochMsSafe()
+	{
+		if (gearObtainedEpochMs == null)
+		{
+			gearObtainedEpochMs = new LinkedHashMap<>();
+		}
+		return gearObtainedEpochMs;
 	}
 
 	public QuestHandoffState getQuestHandoffStateSafe()

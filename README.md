@@ -4,7 +4,7 @@
 
 # RuneLite Ironman Helper plugin
 
-This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Alchemical Hydra (DHL), Yama (Oathplate), Quest Point Cape, and Raids (ToA, CoX, ToB & TFA)**.
+This plugin is designed to guide your **Old School RuneScape** Ironman account step by step — from **Tutorial Island** all the way through **Mage Training Arena (Master wand & Infinity boots), Song of the Elves, Corrupted Gauntlet, God Wars Dungeon, Araxxor (Rancour & Noxious halberd), Alchemical Hydra (DHL), Yama (Oathplate), Fortis Colosseum (Quiver), The Inferno (Infernal cape), Phantom Muspah (Venator bow), DT2 Bosses (Rings & Soulreaper axe), Nex (Torva & ZCB), and Raids (ToA, CoX, ToB & TFA)**.
 
 Developed by **CK8**.
 
@@ -16,7 +16,7 @@ Developed by **CK8**.
 
 Firstly, install **Ironman Helper** from the RuneLite Plugin Hub (or run it in Developer Mode).
 
-You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 285-step progression checklist, switch between **7 languages** (`EN` / `ES` / `PT-BR` / `DE` / `FR` / `NL` / `JA`), or jump directly to any chapter.
+You will see the **Ironman Helper** icon appear in the RuneLite sidebar. Click it to open your 19-chapter, 298-step progression checklist, switch between **7 languages** (`EN` / `ES` / `PT-BR` / `DE` / `FR` / `NL` / `JA`), or jump directly to any chapter.
 
 <img src="docs/images/sidebar.png" alt="Ironman Helper Sidebar" width="240" />
 
@@ -35,6 +35,16 @@ Use the **Prep** tab to plan ahead across the next 1–25 steps, seeing upcoming
 <img src="docs/images/prep_tab.png" alt="Ironman Helper Preparation Tab" width="240" />
 
 Already started your Ironman? Open the **Sync** tab and click **Analyze Logged-In Account (Sync)** to scan your real skill levels, completed quests, and Achievement Diaries and jump straight to the right checkpoint.
+
+---
+
+## Gear Progression Map
+
+Open the **Gear** tab (`Guide | Prep | Sync | Gear | About`) to track every equipment milestone in the guide from Early Game through End Game Raids in a single interactive serpentine roadmap:
+
+- **Live Per-Account Gear Tracking**: Uses your live inventory, worn equipment, scanned bank, skill levels, quests, and locally persisted acquisition history per character — distinguishing **Currently Owned**, **Previously Obtained**, **Not Obtained**, and **Unknown** (when the bank has not been opened yet).
+- **Interactive Full Map Window**: Click **Open Full Gear Map** (or click the sidebar preview) to explore the entire roadmap with cursor-centered zoom, drag pan, Fit All, stage/chapter jump, search, category/status filters, clickable upgrade chains, **Go to Guide Step** (without mutating your progress), and **View on OSRS Wiki**.
+- **High-Resolution PNG Export**: Click **Export Gear Map (PNG)** to export the entire roadmap as a single high-resolution PNG (`1x`–`4x`) in either **Generic** or **Personal** mode (character name is opt-in only) via RuneLite's `Filepath.Chooser`.
 
 ---
 

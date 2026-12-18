@@ -9,6 +9,8 @@ import java.awt.image.BufferedImage;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Point;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.input.MouseManager;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
@@ -126,14 +128,37 @@ public class IronmanOverlayCoordinator
 			return;
 		}
 
+		WorldPoint rawPoint = step.getCoordinates().toWorldPoint();
+		if (rawPoint == null)
+		{
+			return;
+		}
+		boolean isSurface = rawPoint.getY() < 6400;
+		WorldPoint mapPoint = isSurface
+			? new WorldPoint(rawPoint.getX(), rawPoint.getY(), 0)
+			: rawPoint;
+
+		String stepTitle = step.getTitle() != null && !step.getTitle().trim().isEmpty()
+			? step.getTitle().trim()
+			: "Next Step";
+		String markerName = "Ironman Helper";
+
 		activeWorldMapPoint = WorldMapPoint.builder()
-			.worldPoint(step.getCoordinates().toWorldPoint())
+			.worldPoint(mapPoint)
+			.target(isSurface ? mapPoint : null)
 			.image(mapMarkerIcon)
-			.tooltip("Mootrius Ironman: " + step.getTitle())
+			.imagePoint(new Point(mapMarkerIcon.getWidth() / 2, mapMarkerIcon.getHeight()))
+			.name(markerName)
+			.tooltip("Ironman Helper: " + stepTitle)
 			.snapToEdge(true)
-			.jumpOnClick(true)
+			.jumpOnClick(isSurface)
 			.build();
 		worldMapPointManager.add(activeWorldMapPoint);
+	}
+
+	public synchronized WorldMapPoint getActiveWorldMapPoint()
+	{
+		return activeWorldMapPoint;
 	}
 
 	private void clearWorldMapMarker()

@@ -22,6 +22,7 @@ public class GuideChapter
 	private String titleNl;
 	private String titleJa;
 	private String summary;
+	private String stage;
 	private String wikiUrl;
 	private List<String> stepIds;
 

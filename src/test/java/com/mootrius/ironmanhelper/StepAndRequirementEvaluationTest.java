@@ -233,13 +233,14 @@ public class StepAndRequirementEvaluationTest
 		inventoryService.updateInventoryContainer(partialInv);
 		assertFalse("ToA must NOT complete with only 2/3 items", stepEvaluator.isStepProvablyComplete(toaStep, progress));
 
-		// Obtaining the 3rd item (Divine rune pouch 27281 = altItemId of Thread of Elidinis) completes the step!
+		// Obtaining the remaining ToA entry items (Divine rune pouch 27281 + Keris partisan of the sun 27291) completes the step!
 		ItemContainer fullBank = mock(ItemContainer.class);
 		when(fullBank.getItems()).thenReturn(new Item[]{
-			new Item(27281, 1)  // Divine rune pouch in bank
+			new Item(27281, 1), // Divine rune pouch in bank
+			new Item(27291, 1)  // Keris partisan of the sun (satisfies Jewel of the sun 27289)
 		});
 		bankService.updateFromBankContainer(fullBank);
-		assertTrue("ToA must complete once ALL 3 items (inv + bank) are owned",
+		assertTrue("ToA must complete once ALL entry items (inv + bank) are owned",
 			stepEvaluator.isStepProvablyComplete(toaStep, progress));
 	}
 

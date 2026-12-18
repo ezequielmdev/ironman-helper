@@ -33,6 +33,14 @@ public interface IronmanHelperConfig extends Config
 	)
 	String progressionSection = "progressionSection";
 
+	@ConfigSection(
+		name = "Gear Progression Map",
+		description = "Customize colors, visibility, sprites, zoom, and PNG export for the Gear Progression Map",
+		position = 3,
+		closedByDefault = true
+	)
+	String gearSection = "gearSection";
+
 	// --- Quest Helper Integration ---
 
 	@ConfigItem(
@@ -234,5 +242,178 @@ public interface IronmanHelperConfig extends Config
 	default GuideLanguage language()
 	{
 		return GuideLanguage.PT_BR;
+	}
+
+	// --- Gear Progression Map ---
+
+	@ConfigItem(
+		keyName = "gearPathColor",
+		name = "Main path color",
+		description = "Color of the serpentine main progression path on the Gear Map",
+		section = gearSection,
+		position = 0
+	)
+	default Color gearPathColor()
+	{
+		return new Color(205, 36, 36);
+	}
+
+	@ConfigItem(
+		keyName = "gearObtainedColor",
+		name = "Obtained gear color",
+		description = "Highlight color for obtained equipment slots",
+		section = gearSection,
+		position = 1
+	)
+	default Color gearObtainedColor()
+	{
+		return new Color(76, 217, 100);
+	}
+
+	@ConfigItem(
+		keyName = "gearPendingColor",
+		name = "Pending gear color",
+		description = "Border color for pending equipment slots",
+		section = gearSection,
+		position = 2
+	)
+	default Color gearPendingColor()
+	{
+		return new Color(148, 154, 162);
+	}
+
+	@ConfigItem(
+		keyName = "gearNextUpgradeColor",
+		name = "Next upgrade color",
+		description = "Highlight color for recommended next gear upgrades",
+		section = gearSection,
+		position = 3
+	)
+	default Color gearNextUpgradeColor()
+	{
+		return new Color(245, 197, 66);
+	}
+
+	@ConfigItem(
+		keyName = "gearShowOptional",
+		name = "Show optional gear",
+		description = "Display optional gear branches on the Gear Progression Map",
+		section = gearSection,
+		position = 4
+	)
+	default boolean gearShowOptional()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "gearShowAlternatives",
+		name = "Show alternative gear",
+		description = "Display alternative (Either / Or) gear groups on the Gear Progression Map",
+		section = gearSection,
+		position = 5
+	)
+	default boolean gearShowAlternatives()
+	{
+		return true;
+	}
+
+	@Range(min = 24, max = 56)
+	@ConfigItem(
+		keyName = "gearSpriteSize",
+		name = "Gear sprite size (px)",
+		description = "Sprite size in pixels for equipment icons on the Gear Map (24-56)",
+		section = gearSection,
+		position = 6
+	)
+	default int gearSpriteSize()
+	{
+		return 36;
+	}
+
+	@ConfigItem(
+		keyName = "gearShowItemNames",
+		name = "Show item names on map",
+		description = "Display item names beneath icons on the Gear Progression Map",
+		section = gearSection,
+		position = 7
+	)
+	default boolean gearShowItemNames()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "gearShowChapters",
+		name = "Show chapter headers",
+		description = "Display chapter headers inside gear groups on the map",
+		section = gearSection,
+		position = 8
+	)
+	default boolean gearShowChapters()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "gearShowPercentages",
+		name = "Show gear percentage",
+		description = "Display gear completion count and percentage in the map header",
+		section = gearSection,
+		position = 9
+	)
+	default boolean gearShowPercentages()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "gearAutoRefresh",
+		name = "Auto-refresh gear states",
+		description = "Automatically refresh Gear Progression Map states when inventory, bank, skills, or quests change",
+		section = gearSection,
+		position = 10
+	)
+	default boolean gearAutoRefresh()
+	{
+		return true;
+	}
+
+	@Range(min = 30, max = 200)
+	@ConfigItem(
+		keyName = "gearInitialZoomPercent",
+		name = "Initial zoom (%)",
+		description = "Default zoom percentage when clicking Reset View in the Gear Map window",
+		section = gearSection,
+		position = 11
+	)
+	default int gearInitialZoomPercent()
+	{
+		return 100;
+	}
+
+	@Range(min = 1, max = 4)
+	@ConfigItem(
+		keyName = "gearDefaultExportScale",
+		name = "Default PNG export scale",
+		description = "Default resolution multiplier (1x to 4x) when exporting the Gear Map as PNG",
+		section = gearSection,
+		position = 12
+	)
+	default int gearDefaultExportScale()
+	{
+		return 2;
+	}
+
+	@ConfigItem(
+		keyName = "gearHighContrastMode",
+		name = "High contrast mode",
+		description = "Increase visual contrast on the Gear Progression Map for readability",
+		section = gearSection,
+		position = 13
+	)
+	default boolean gearHighContrastMode()
+	{
+		return false;
 	}
 }

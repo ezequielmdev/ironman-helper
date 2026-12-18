@@ -1,5 +1,6 @@
 package com.mootrius.ironmanhelper.state;
 
+import com.mootrius.ironmanhelper.gear.GearVariantRegistry;
 import com.mootrius.ironmanhelper.model.AccountProgress;
 import com.mootrius.ironmanhelper.model.CompletionCondition;
 import com.mootrius.ironmanhelper.model.GuideStep;
@@ -163,17 +164,22 @@ public class StepEvaluator
 		int qty = sub.getQuantity() != null ? Math.max(1, sub.getQuantity()) : 1;
 		if ((sub.getItemId() != null && sub.getItemId() > 0) || !sub.getAltItemIdsOrEmpty().isEmpty())
 		{
-			int total = 0;
+			java.util.Set<Integer> ids = new java.util.LinkedHashSet<>();
 			if (sub.getItemId() != null && sub.getItemId() > 0)
 			{
-				total += getFreshItemCount(sub.getItemId());
+				ids.addAll(GearVariantRegistry.getEquivalentItemIds(sub.getItemId()));
 			}
 			for (Integer altId : sub.getAltItemIdsOrEmpty())
 			{
 				if (altId != null && altId > 0)
 				{
-					total += getFreshItemCount(altId);
+					ids.addAll(GearVariantRegistry.getEquivalentItemIds(altId));
 				}
+			}
+			int total = 0;
+			for (Integer id : ids)
+			{
+				total += getFreshItemCount(id);
 			}
 			return total >= qty;
 		}
@@ -212,7 +218,12 @@ public class StepEvaluator
 				return false;
 			}
 			int qty = Math.max(1, item.getQuantity());
-			if (getFreshItemCount(item.getItemId()) < qty)
+			int total = 0;
+			for (Integer eqId : GearVariantRegistry.getEquivalentItemIds(item.getItemId()))
+			{
+				total += getFreshItemCount(eqId);
+			}
+			if (total < qty)
 			{
 				return false;
 			}

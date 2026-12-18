@@ -21,6 +21,11 @@ public class SubObjective
 	private Integer varbitId;
 	private Integer minValue;
 	private String quest;
+	private Integer displayItemId;
+	private boolean optional;
+	private String alternativeGroup;
+	private String badgeLabel;
+	private String gearCategory;
 
 	public boolean isAutoVerifiable()
 	{

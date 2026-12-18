@@ -8,7 +8,7 @@
   "license": "CC BY-NC-SA 3.0 (Old School RuneScape Wiki content by Mootrius and wiki contributors)",
   "attribution": "Content adapted from Guide:Mootrius Ironman Guide on the Old School RuneScape Wiki (https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide), originally authored by Mootrius, licensed under CC BY-NC-SA 3.0.",
   "totalChapters": 19,
-  "totalSteps": 285,
+  "totalSteps": 298,
   "chapters": [
     {
       "id": "ch01",
@@ -80,7 +80,8 @@
       "titleDe": "Account-Grundlagen (Gold, Prayer & Food)",
       "titleFr": "Bases du Compte (Gold, Prayer & Food)",
       "titleNl": "Account-basis (Gold, Prayer & Food)",
-      "titleJa": "序盤の基礎 (Gold・Prayer・Food)"
+      "titleJa": "序盤の基礎 (Gold・Prayer・Food)",
+      "stage": "EARLY"
     },
     {
       "id": "ch02",
@@ -112,7 +113,8 @@
       "titleDe": "Erste Combat-Quests",
       "titleFr": "Premières Quests de Combat",
       "titleNl": "Vroege Combat-quests",
-      "titleJa": "序盤の Combat Quest"
+      "titleJa": "序盤の Combat Quest",
+      "stage": "EARLY"
     },
     {
       "id": "ch03",
@@ -167,7 +169,8 @@
       "titleDe": "Mid-Game-Vorbereitung (Gear, Teleports & Farming)",
       "titleFr": "Préparation Mid-Game (Gear, Teleports & Farming)",
       "titleNl": "Mid-Game Voorbereiding (Gear, Teleports & Farming)",
-      "titleJa": "中盤準備 (装備・Teleport・Farming)"
+      "titleJa": "中盤準備 (装備・Teleport・Farming)",
+      "stage": "EARLY"
     },
     {
       "id": "ch04",
@@ -192,7 +195,8 @@
       "titleDe": "Auf dem Weg zu Barrows Gloves",
       "titleFr": "En Route vers les Barrows Gloves",
       "titleNl": "Op Weg naar Barrows Gloves",
-      "titleJa": "Barrows Gloves への道"
+      "titleJa": "Barrows Gloves への道",
+      "stage": "EARLY"
     },
     {
       "id": "ch05",
@@ -212,7 +216,8 @@
       "titleDe": "Freischaltung von Morytania Hard Diary",
       "titleFr": "Déblocage du Morytania Hard Diary",
       "titleNl": "Morytania Hard Diary Vrijspelen",
-      "titleJa": "Morytania Hard Diary 解放"
+      "titleJa": "Morytania Hard Diary 解放",
+      "stage": "EARLY"
     },
     {
       "id": "ch06",
@@ -262,7 +267,8 @@
       "titleDe": "Morytania-Fortschritt (Barrows & Slayer)",
       "titleFr": "Progression Morytania (Barrows & Slayer)",
       "titleNl": "Morytania-voortgang (Barrows & Slayer)",
-      "titleJa": "Morytania 進行 (Barrows & Slayer)"
+      "titleJa": "Morytania 進行 (Barrows & Slayer)",
+      "stage": "MID"
     },
     {
       "id": "ch07",
@@ -281,7 +287,8 @@
       "titleDe": "Zugang zu Prifddinas (Vorbereitung auf SotE)",
       "titleFr": "Accès à Prifddinas (Préparation SotE)",
       "titleNl": "Toegang tot Prifddinas (SotE-voorbereiding)",
-      "titleJa": "Prifddinas 解放準備 (SotE 前提)"
+      "titleJa": "Prifddinas 解放準備 (SotE 前提)",
+      "stage": "MID"
     },
     {
       "id": "ch08",
@@ -297,7 +304,8 @@
       "titleDe": "Abschluss von Song of the Elves",
       "titleFr": "Finir Song of the Elves",
       "titleNl": "Song of the Elves Voltooien",
-      "titleJa": "Song of the Elves 完了"
+      "titleJa": "Song of the Elves 完了",
+      "stage": "MID"
     },
     {
       "id": "ch09",
@@ -325,7 +333,8 @@
       "titleDe": "Wichtige Achievement Diaries",
       "titleFr": "Achievement Diaries Essentiels",
       "titleNl": "Belangrijke Achievement Diaries",
-      "titleJa": "主要 Achievement Diaries"
+      "titleJa": "主要 Achievement Diaries",
+      "stage": "MID"
     },
     {
       "id": "ch10",
@@ -366,7 +375,8 @@
       "titleDe": "Endgame-Ziele & Langzeit-Skilling",
       "titleFr": "Objectifs Endgame & Skilling Avancé",
       "titleNl": "Endgame-doelen & Langetermijn-skilling",
-      "titleJa": "終盤目標 & スキル育成"
+      "titleJa": "終盤目標 & スキル育成",
+      "stage": "MID"
     },
     {
       "id": "ch11",
@@ -395,7 +405,8 @@
       "titleDe": "Mid-Game Gear-Upgrades (Barrows & Moons)",
       "titleFr": "Améliorations Mid-Game (Barrows & Moons)",
       "titleNl": "Mid-Game Gear-upgrades (Barrows & Moons)",
-      "titleJa": "中盤装備強化 (Barrows & Moons)"
+      "titleJa": "中盤装備強化 (Barrows & Moons)",
+      "stage": "MID"
     },
     {
       "id": "ch12",
@@ -421,7 +432,8 @@
       "titleDe": "Mid-Game Bossing & Slayer-Freischaltungen",
       "titleFr": "Bossing Mid-Game & Déblocages Slayer",
       "titleNl": "Mid-Game Bossing & Slayer-unlocks",
-      "titleJa": "中盤ボス & Slayer 解放"
+      "titleJa": "中盤ボス & Slayer 解放",
+      "stage": "MID"
     },
     {
       "id": "ch13",
@@ -438,7 +450,8 @@
       "titleDe": "Fortgeschrittene Quests & Grandmasters",
       "titleFr": "Quests Avancées & Grandmasters",
       "titleNl": "Gevorderde Quests & Grandmasters",
-      "titleJa": "上級 & Grandmaster Quest"
+      "titleJa": "上級 & Grandmaster Quest",
+      "stage": "MID"
     },
     {
       "id": "ch14",
@@ -482,7 +495,8 @@
       "titleDe": "83 Construction POH & Crafting-Upgrades",
       "titleFr": "POH 83 Construction & Crafting",
       "titleNl": "83 Construction POH & Crafting-upgrades",
-      "titleJa": "83 Construction POH & Crafting 強化"
+      "titleJa": "83 Construction POH & Crafting 強化",
+      "stage": "LATE"
     },
     {
       "id": "ch15",
@@ -501,7 +515,8 @@
       "titleDe": "Vorbereitung auf Late-Game PvM",
       "titleFr": "Préparation au PvM Late-Game",
       "titleNl": "Voorbereiding op Late-Game PvM",
-      "titleJa": "終盤 PvM 準備"
+      "titleJa": "終盤 PvM 準備",
+      "stage": "LATE"
     },
     {
       "id": "ch16",
@@ -518,7 +533,8 @@
       "titleDe": "Corrupted Gauntlet (Bowfa & Crystal)",
       "titleFr": "Corrupted Gauntlet (Bowfa & Crystal)",
       "titleNl": "Corrupted Gauntlet (Bowfa & Crystal)",
-      "titleJa": "Corrupted Gauntlet (Bowfa & Crystal)"
+      "titleJa": "Corrupted Gauntlet (Bowfa & Crystal)",
+      "stage": "LATE"
     },
     {
       "id": "ch17",
@@ -537,29 +553,41 @@
       "titleDe": "Slayer-Bosse & Demonbane-Waffen",
       "titleFr": "Boss Slayer & Armes Demonbane",
       "titleNl": "Slayer-bazen & Demonbane-wapens",
-      "titleJa": "Slayer ボス & Demonbane 装備"
+      "titleJa": "Slayer ボス & Demonbane 装備",
+      "stage": "LATE"
     },
     {
       "id": "ch18",
       "number": 18,
-      "title": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
-      "titleEs": "God Wars, Zulrah, Hydra, Yama y Quest Cape",
-      "titlePt": "God Wars, Zulrah, Hydra, Yama e Quest Cape",
-      "summary": "Dragon Slayer II (Ava's assembler), Zulrah (Blowpipe & Magic fang), God Wars Dungeon (Bandos & Zammy Hasta), Alchemical Hydra (Dragon hunter lance), Yama (Oathplate armour & Soulflame horn), followed by claiming your Quest Point Cape.",
+      "title": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "titleEs": "Jefes Endgame (GWD, Wildy, Yama, Doom, DT2 y Nex)",
+      "titlePt": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 e Nex)",
+      "summary": "Dragon Slayer II (Ava's assembler), Zulrah, God Wars Dungeon, Araxxor (Rancour & Noxious halberd), Alchemical Hydra (Dragon hunter lance for CoX), Quest Point Cape, Wilderness Revenants (On Task & Skulled Rev weapons), Wilderness Bosses (Voidwaker), Yama (Oathplate), Fortis Colosseum (Quiver), The Inferno (Infernal cape), Phantom Muspah (Venator bow), DT2 Rings, Doom of Mokhaiotl (Avernic treads, Eye of ayak & Mokhaiotl cloth), Soulreaper axe & Virtus robes, and Nex (Torva & ZCB).",
       "wikiUrl": "https://oldschool.runescape.wiki/w/God_Wars_Dungeon",
       "stepIds": [
         "ch18_ds2",
         "ch18_vorkath",
         "ch18_zulrah",
         "ch18_gwd",
+        "ch18_araxxor",
         "ch18_hydra_dhl",
+        "ch18_quest_cape",
+        "ch18_wildy_revs",
+        "ch18_voidwaker",
         "ch18_yama_oathplate",
-        "ch18_quest_cape"
+        "ch18_colosseum",
+        "ch18_inferno",
+        "ch18_muspah",
+        "ch18_dt2_bosses",
+        "ch18_doom_mokhaiotl",
+        "ch18_dt2_virtus_axe",
+        "ch18_nex"
       ],
-      "titleDe": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
-      "titleFr": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
-      "titleNl": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
-      "titleJa": "God Wars・Zulrah・Hydra・Yama & Quest Cape"
+      "titleDe": "Endgame-Bosse (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "titleFr": "Boss Endgame (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "titleNl": "Endgame-bazen (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "titleJa": "終盤ボス (GWD・Wildy・Yama・Doom・DT2・Nex)",
+      "stage": "END"
     },
     {
       "id": "ch19",
@@ -567,18 +595,22 @@
       "title": "Raids Entry (ToA, CoX, ToB & TFA)",
       "titleEs": "Entrada a Raids (ToA, CoX, ToB y TFA)",
       "titlePt": "Entrada nas Raids (ToA, CoX, ToB e TFA)",
-      "summary": "Enter Old School RuneScape endgame Raids: Tombs of Amascut (Fang & Lightbearer), Chambers of Xeric (Rigour & Augury), Theatre of Blood (Avernic defender), and The Fractured Archive (Zeal, Ascension crossbows & Obligator).",
+      "summary": "Enter Old School RuneScape endgame Raids: Tombs of Amascut (Thread of Elidinis, Fang, Lightbearer, Jewel of the sun, Masori, Elidinis' ward & Tumeken's shadow), Chambers of Xeric (Rigour, Augury, Ancestral, Dragon claws, DHCB, Twisted buckler, Twisted bow, Elder maul & Kodai wand), Theatre of Blood (Avernic defender, Scythe of vitur & Sanguinesti staff), and The Fractured Archive (Zeal, Ascension crossbows & Obligator).",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Raids",
       "stepIds": [
         "ch19_toa",
+        "ch19_toa_purples",
         "ch19_cox",
+        "ch19_cox_purples",
+        "ch19_cox_megarares",
         "ch19_tob",
         "ch19_tfa"
       ],
       "titleDe": "Einstieg in Raids (ToA, CoX, ToB & TFA)",
       "titleFr": "Entrée en Raids (ToA, CoX, ToB & TFA)",
       "titleNl": "Raids Instap (ToA, CoX, ToB & TFA)",
-      "titleJa": "Raids 入門 (ToA・CoX・ToB・TFA)"
+      "titleJa": "Raids 入門 (ToA・CoX・ToB・TFA)",
+      "stage": "END"
     }
   ],
   "steps": [
@@ -3406,7 +3438,10 @@
           "name": "Fish barrel",
           "itemId": 25582,
           "quantity": 1,
-          "preserveForLater": true
+          "preserveForLater": true,
+          "optional": true,
+          "badgeLabel": "Optional",
+          "gearCategory": "SKILLING"
         }
       ],
       "skillRequirements": {},
@@ -6487,7 +6522,35 @@
         "Sparkling pool"
       ],
       "requiredItems": [],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Saradomin cape",
+          "itemId": 2412,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Guthix cape",
+          "itemId": 2413,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Zamorak cape",
+          "itemId": 2414,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -6831,7 +6894,19 @@
       "npcs": [],
       "objects": [],
       "requiredItems": [],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Warped sceptre",
+          "itemId": 28585,
+          "altItemIds": [
+            28583
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "badgeLabel": "Upgrade",
+          "gearCategory": "MAGIC"
+        }
+      ],
       "skillRequirements": {
         "SLAYER": 56,
         "THIEVING": 56,
@@ -7038,9 +7113,9 @@
       "chapterNumber": 3,
       "chapterTitle": "Mid-Game Combat Prep",
       "subsectionTitle": "Mage Training Arena",
-      "title": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "description": "Bring ~900 Law runes, ~2,500 Nature runes, and ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, and Infinity boots while training Magic toward 75.",
-      "objective": "Unlock Bones to Peaches, Rune pouch, and Infinity boots",
+      "title": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots & Master wand",
+      "description": "Bring ~900 Law runes, ~2,500 Nature runes, and ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, Infinity boots, and Master wand while training Magic toward 75.",
+      "objective": "Unlock Bones to Peaches, Rune pouch, Infinity boots, and Master wand",
       "stepType": "MINIGAME",
       "location": "Mage Training Arena",
       "coordinates": {
@@ -7080,6 +7155,16 @@
           "name": "Infinity boots",
           "itemId": 6920,
           "quantity": 1
+        },
+        {
+          "name": "Master wand",
+          "itemId": 6914,
+          "altItemIds": [
+            21006
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
         }
       ],
       "skillRequirements": {},
@@ -7093,7 +7178,11 @@
       "subObjectives": [
         {
           "id": "mta_b2p",
-          "description": "Unlock Bones to Peaches spell"
+          "description": "Bones to Peaches",
+          "varbitId": 1505,
+          "minValue": 1,
+          "displayItemId": 8015,
+          "gearCategory": "UTILITY"
         },
         {
           "id": "mta_pouch",
@@ -7106,38 +7195,36 @@
           "description": "Obtain Infinity boots",
           "itemId": 6920,
           "quantity": 1
+        },
+        {
+          "id": "mta_master_wand",
+          "description": "Obtain Master wand",
+          "itemId": 6914,
+          "altItemIds": [
+            21006
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
         }
       ],
       "completionCondition": {
-        "type": "ITEM_OWNED",
-        "items": [
-          {
-            "itemId": 12791,
-            "name": "Rune pouch",
-            "quantity": 1
-          },
-          {
-            "itemId": 6920,
-            "name": "Infinity boots",
-            "quantity": 1
-          }
-        ]
+        "type": "SUB_OBJECTIVES"
       },
       "nextStepId": "ch03_s108",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide#Mage_Training_Arena",
       "notes": "",
-      "titlePt": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionPt": "Bring ~900 Law runes, ~2,500 Nature runes, and ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, and Infinity boots while training Magic toward 75.",
-      "titleEs": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionEs": "Bring ~900 Law runes, ~2,500 Nature runes, and ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, and Infinity boots while training Magic toward 75.",
-      "titleDe": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionDe": "Bring ~900 Law runes, ~2,500 Nature runes, und ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, und Infinity boots while training Magic toward 75.",
-      "titleFr": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionFr": "Bring ~900 Law runes, ~2,500 Nature runes, et ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, et Infinity boots while training Magic toward 75.",
-      "titleNl": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionNl": "Bring ~900 Law runes, ~2,500 Nature runes, en ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, en Infinity boots while training Magic toward 75.",
-      "titleJa": "Mage Training Arena: Bones to Peaches, Rune pouch & Infinity boots",
-      "descriptionJa": "Bring ~900 Law runes, ~2,500 Nature runes, and ~1,000 Cosmic runes (plus elemental runes) to the Mage Training Arena. Unlock Bones to Peaches, Rune pouch, and Infinity boots while training Magic toward 75."
+      "titlePt": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots e Master wand",
+      "descriptionPt": "Leve ~900 Law runes, ~2.500 Nature runes e ~1.000 Cosmic runes (além de runas elementais) para a Mage Training Arena. Desbloqueie Bones to Peaches, Rune pouch, Infinity boots e Master wand enquanto treina Magic rumo ao 75.",
+      "titleEs": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots y Master wand",
+      "descriptionEs": "Lleva ~900 Law runes, ~2,500 Nature runes y ~1,000 Cosmic runes a Mage Training Arena. Desbloquea Bones to Peaches, Rune pouch, Infinity boots y Master wand mientras entrenas Magic hacia 75.",
+      "titleDe": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots & Master wand",
+      "descriptionDe": "Bringe ~900 Law runes, ~2.500 Nature runes und ~1.000 Cosmic runes zur Mage Training Arena. Schalte Bones to Peaches, Rune pouch, Infinity boots und Master wand frei, während du Magic Richtung 75 trainierst.",
+      "titleFr": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots & Master wand",
+      "descriptionFr": "Apporte ~900 Law runes, ~2 500 Nature runes et ~1 000 Cosmic runes à la Mage Training Arena. Débloque Bones to Peaches, Rune pouch, Infinity boots et Master wand tout en montant Magic vers 75.",
+      "titleNl": "Mage Training Arena: Bones to Peaches, Rune pouch, Infinity boots & Master wand",
+      "descriptionNl": "Neem ~900 Law runes, ~2.500 Nature runes en ~1.000 Cosmic runes mee naar de Mage Training Arena. Ontgrendel Bones to Peaches, Rune pouch, Infinity boots en Master wand terwijl je Magic traint richting 75.",
+      "titleJa": "Mage Training Arena: Bones to Peaches・Rune pouch・Infinity boots・Master wand",
+      "descriptionJa": "Law rune・Nature rune・Cosmic rune を持って Mage Training Arena へ行き、Magic 75 を目指しながら Bones to Peaches・Rune pouch・Infinity boots・Master wand を入手する。"
     },
     {
       "id": "ch03_s108",
@@ -9904,7 +9991,36 @@
       "npcs": [],
       "objects": [],
       "requiredItems": [],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Bonecrusher",
+          "itemId": 13116,
+          "altItemIds": [
+            22986
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "UTILITY"
+        },
+        {
+          "name": "Ash sanctifier",
+          "itemId": 25781,
+          "quantity": 1,
+          "preserveForLater": true,
+          "optional": true,
+          "badgeLabel": "Optional",
+          "gearCategory": "UTILITY"
+        },
+        {
+          "name": "Soul bearer",
+          "itemId": 19634,
+          "quantity": 1,
+          "preserveForLater": true,
+          "optional": true,
+          "badgeLabel": "Optional",
+          "gearCategory": "UTILITY"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -10235,7 +10351,98 @@
           "preserveForLater": true
         }
       ],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Torag's platebody",
+          "itemId": 4749,
+          "altItemIds": [
+            4964,
+            4965,
+            4966,
+            4967
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_body",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Dharok's platebody",
+          "itemId": 4720,
+          "altItemIds": [
+            4892,
+            4893,
+            4894,
+            4895
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_body",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Guthan's platebody",
+          "itemId": 4728,
+          "altItemIds": [
+            4916,
+            4917,
+            4918,
+            4919
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_body",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Torag's platelegs",
+          "itemId": 4751,
+          "altItemIds": [
+            4970,
+            4971,
+            4972,
+            4973
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_legs",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Dharok's platelegs",
+          "itemId": 4722,
+          "altItemIds": [
+            4898,
+            4899,
+            4900,
+            4901
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_legs",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Verac's plateskirt",
+          "itemId": 4759,
+          "altItemIds": [
+            4994,
+            4995,
+            4996,
+            4997
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "barrows_tank_legs",
+          "badgeLabel": "Alternative",
+          "gearCategory": "MELEE"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -12033,7 +12240,35 @@
           "preserveForLater": false
         }
       ],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Imbued saradomin cape",
+          "itemId": 21791,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "imbued_god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Imbued guthix cape",
+          "itemId": 21793,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "imbued_god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Imbued zamorak cape",
+          "itemId": 21795,
+          "quantity": 1,
+          "preserveForLater": true,
+          "alternativeGroup": "imbued_god_cape",
+          "badgeLabel": "Either / Or",
+          "gearCategory": "MAGIC"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -13170,7 +13405,10 @@
           "id": "rt_deadeye",
           "description": "Unlock Deadeye prayer scroll",
           "varbitId": 16097,
-          "minValue": 1
+          "minValue": 1,
+          "displayItemId": 30626,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
         },
         {
           "id": "rt_vigour",
@@ -13640,7 +13878,9 @@
         {
           "name": "Black mask",
           "itemId": 8901,
-          "quantity": 1
+          "quantity": 1,
+          "badgeLabel": "On Task",
+          "gearCategory": "SLAYER"
         }
       ],
       "skillRequirements": {},
@@ -13707,7 +13947,9 @@
           "name": "Slayer helmet (i)",
           "itemId": 11865,
           "quantity": 1,
-          "preserveForLater": true
+          "preserveForLater": true,
+          "badgeLabel": "On Task",
+          "gearCategory": "SLAYER"
         }
       ],
       "skillRequirements": {
@@ -13776,7 +14018,19 @@
           "preserveForLater": true
         }
       ],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Belle's folly",
+          "itemId": 31248,
+          "altItemIds": [
+            31245
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "badgeLabel": "On Task",
+          "gearCategory": "MELEE"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -13882,7 +14136,101 @@
           "preserveForLater": true
         }
       ],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Eclipse atlatl",
+          "itemId": 29000,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Eclipse moon helm",
+          "itemId": 29010,
+          "altItemIds": [
+            29035
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Eclipse moon chestplate",
+          "itemId": 29004,
+          "altItemIds": [
+            29031
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Eclipse moon tassets",
+          "itemId": 29007,
+          "altItemIds": [
+            29033
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Blue moon spear",
+          "itemId": 28988,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Blue moon helm",
+          "itemId": 29019,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Blue moon chestplate",
+          "itemId": 29013,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Blue moon tassets",
+          "itemId": 29016,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Dual macuahuitl",
+          "itemId": 28997,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Blood moon helm",
+          "itemId": 29028,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Blood moon chestplate",
+          "itemId": 29022,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Blood moon tassets",
+          "itemId": 29025,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [],
@@ -15962,7 +16310,20 @@
       "npcs": [],
       "objects": [],
       "requiredItems": [],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Trident of the seas",
+          "itemId": 11907,
+          "altItemIds": [
+            11905,
+            11908
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "badgeLabel": "On Task",
+          "gearCategory": "MAGIC"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {
         "SLAYER": 87
@@ -16073,7 +16434,17 @@
       "npcs": [],
       "objects": [],
       "requiredItems": [],
-      "targetItems": [],
+      "targetItems": [
+        {
+          "name": "Burning claws",
+          "itemId": 29577,
+          "quantity": 1,
+          "preserveForLater": true,
+          "optional": true,
+          "badgeLabel": "Optional",
+          "gearCategory": "MELEE"
+        }
+      ],
       "skillRequirements": {},
       "targetSkills": {},
       "questRequirements": [
@@ -16118,7 +16489,7 @@
       "orderIndex": 275,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "Vorkath & Ava's Assembler",
       "title": "Complete Dragon Slayer II",
       "titlePt": "Complete a quest Dragon Slayer II.",
@@ -16177,7 +16548,7 @@
       "orderIndex": 276,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "Vorkath & Ava's Assembler",
       "title": "Defeat Vorkath for Vorkath's head & craft Ava's assembler",
       "titlePt": "Derrote Vorkath pela Vorkath's head e crie Ava's assembler.",
@@ -16242,7 +16613,7 @@
       "orderIndex": 277,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "Zulrah",
       "title": "Grind Zulrah for Toxic blowpipe, Magic fang & Serpentine helm",
       "titlePt": "Farme Zulrah para Toxic blowpipe, Magic fang e Serpentine helm.",
@@ -16327,7 +16698,7 @@
       "orderIndex": 278,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "God Wars Dungeon",
       "title": "Grind God Wars Dungeon (Bandos, BGS, Zammy hasta & ACB)",
       "titlePt": "Farme God Wars Dungeon (Bandos, BGS, Zamorakian hasta e ACB).",
@@ -16408,7 +16779,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_hydra_dhl",
+      "nextStepId": "ch18_araxxor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
       "titleDe": "Farme God Wars Dungeon (Bandos, BGS, Zamorakian hasta & ACB)",
@@ -16421,11 +16792,117 @@
       "descriptionJa": "General Graardor (Bandos chestplate・Bandos tassets・BGS)、K'ril Tsutsaroth (Zamorakian hasta)、Commander Zilyana (Armadyl crossbow - ACB) を討伐して揃える。"
     },
     {
-      "id": "ch18_hydra_dhl",
+      "id": "ch18_araxxor",
       "orderIndex": 279,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Araxxor (Amulet of Rancour & Noxious Halberd)",
+      "title": "Train 92 Slayer, defeat Araxxor for Amulet of rancour & Noxious halberd",
+      "titlePt": "Pegue 92 Slayer, derrote Araxxor para Amulet of rancour e Noxious halberd.",
+      "titleEs": "Sube a 92 Slayer, derrota a Araxxor por Amulet of rancour y Noxious halberd.",
+      "titleDe": "Erreiche 92 Slayer, besiege Araxxor für Amulet of rancour & Noxious halberd",
+      "titleFr": "Atteins 92 Slayer, bats Araxxor pour Amulet of rancour & Noxious halberd",
+      "titleNl": "Train 92 Slayer, versla Araxxor voor Amulet of rancour & Noxious halberd",
+      "titleJa": "Slayer 92 に到達し Araxxor から Amulet of rancour と Noxious halberd を入手する",
+      "description": "Reach 92 Slayer, take Araxyte Slayer tasks, and kill Araxxor in the Araxyte Lair beneath Darkmeyer. Combine the Araxyte fang with your Amulet of torture (86 Crafting) to forge the BiS melee Amulet of rancour, and assemble the 3 noxious pieces into the Noxious halberd.",
+      "descriptionPt": "Alcance 92 Slayer, pegue tasks de Araxyte e derrote Araxxor no Araxyte Lair abaixo de Darkmeyer. Combine a Araxyte fang com seu Amulet of torture (86 Crafting) para forjar o Amulet of rancour (BiS melee), e monte as 3 peças para criar a Noxious halberd.",
+      "descriptionEs": "Alcanza 92 Slayer, toma tareas de Araxyte y derrota a Araxxor en el Araxyte Lair bajo Darkmeyer. Combina Araxyte fang con tu Amulet of torture (86 Crafting) para crear el Amulet of rancour y arma la Noxious halberd.",
+      "descriptionDe": "Erreiche 92 Slayer, nimm Araxyte-Tasks an und besiege Araxxor im Araxyte Lair unter Darkmeyer für Araxyte fang (kombiniere mit Amulet of torture bei 86 Crafting für Amulet of rancour) sowie alle 3 Teile der Noxious halberd.",
+      "descriptionFr": "Atteins 92 Slayer, prends des tâches Araxyte et vaincs Araxxor dans l'Araxyte Lair sous Darkmeyer pour forger l'Amulet of rancour (Araxyte fang + Amulet of torture, 86 Crafting) et assembler la Noxious halberd.",
+      "descriptionNl": "Bereik 92 Slayer, pak Araxyte-tasks en versla Araxxor in de Araxyte Lair onder Darkmeyer voor Amulet of rancour (Araxyte fang + Amulet of torture bij 86 Crafting) en de Noxious halberd.",
+      "descriptionJa": "Slayer 92 に到達後、Araxyte タスクを受けて Darkmeyer 地下の Araxyte Lair で Araxxor を討伐し、Araxyte fang と Amulet of torture (Crafting 86) で Amulet of rancour を作成、さらに Noxious halberd を完成させる。",
+      "objective": "Train 92 Slayer, defeat Araxxor for Amulet of rancour & Noxious halberd",
+      "stepType": "BOSS_PVM",
+      "location": "Araxyte Lair (Araxxor)",
+      "coordinates": {
+        "x": 3658,
+        "y": 9816,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Amulet of rancour",
+          "itemId": 29801,
+          "altItemIds": [
+            29804
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "name": "Noxious halberd",
+          "itemId": 29796,
+          "altItemIds": [
+            33178
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        }
+      ],
+      "skillRequirements": {
+        "SLAYER": 92,
+        "CRAFTING": 86
+      },
+      "targetSkills": {
+        "SLAYER": 92
+      },
+      "questRequirements": [
+        "Priest in Peril"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_gwd"
+      ],
+      "subObjectives": [
+        {
+          "id": "araxxor_92_slayer",
+          "description": "92 Slayer (Araxxor)",
+          "skill": "SLAYER",
+          "level": 92
+        },
+        {
+          "id": "araxxor_rancour",
+          "description": "Amulet of rancour (Araxyte fang + Amulet of torture)",
+          "itemId": 29801,
+          "altItemIds": [
+            29804
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "id": "araxxor_nox_hally",
+          "description": "Noxious halberd",
+          "itemId": 29796,
+          "altItemIds": [
+            33178
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_hydra_dhl",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Araxxor",
+      "notes": "Requires an Araxyte Slayer task to kill Araxxor. Creating Amulet of rancour requires 86 Crafting (boostable)."
+    },
+    {
+      "id": "ch18_hydra_dhl",
+      "orderIndex": 280,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "Alchemical Hydra (Dragon Hunter Lance)",
       "title": "Train 95 Slayer, defeat Alchemical Hydra & craft Dragon hunter lance",
       "titlePt": "Pegue 95 Slayer, derrote Alchemical Hydra e crie a Dragon hunter lance.",
@@ -16462,7 +16939,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_gwd"
+        "ch18_araxxor"
       ],
       "subObjectives": [
         {
@@ -16481,7 +16958,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_yama_oathplate",
+      "nextStepId": "ch18_quest_cape",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_hunter_lance",
       "notes": "",
       "titleDe": "Erreiche 95 Slayer, besiege Alchemical Hydra & fertige Dragon hunter lance",
@@ -16494,11 +16971,364 @@
       "descriptionJa": "Slayer 95 に到達後、Konar quo Maten から Hydra タスクを受けて Karuulm Slayer Dungeon の Alchemical Hydra から Hydra's claw を入手し、Zamorakian hasta と合成して Dragon hunter lance を作成する。"
     },
     {
-      "id": "ch18_yama_oathplate",
-      "orderIndex": 280,
+      "id": "ch18_quest_cape",
+      "orderIndex": 281,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Quest Point Cape",
+      "title": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
+      "titlePt": "Finalize as quests restantes (DT2, Beneath Cursed Sands, etc.) e pegue a Quest point cape.",
+      "titleEs": "Termina las misiones restantes (DT2, Beneath Cursed Sands, etc.) y reclama Quest point cape.",
+      "description": "With your Bowfa, Zulrah, and God Wars upgrades ready, knock out the remaining Grandmaster & Master quests (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) and buy the Quest point cape from the Wise Old Man in Draynor Village (best Fairy Ring teleport in OSRS!).",
+      "descriptionPt": "Agora já equipado com Bowfa, Zulrah e God Wars Dungeon, conclua as últimas quests Grandmaster/Master (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) e compre sua Quest point cape no Wise Old Man em Draynor Village!",
+      "descriptionEs": "Ya equipado con Bowfa, Zulrah y God Wars, completa las misiones restantes (Desert Treasure II, Beneath Cursed Sands, etc.) y compra Quest point cape con el Wise Old Man en Draynor Village.",
+      "objective": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
+      "stepType": "ITEM_ACQUISITION",
+      "location": "Draynor Village (Wise Old Man)",
+      "coordinates": {
+        "x": 3088,
+        "y": 3254,
+        "plane": 0
+      },
+      "npcs": [
+        "Wise Old Man"
+      ],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Quest point cape",
+          "itemId": 9813,
+          "quantity": 1,
+          "preserveForLater": true
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_hydra_dhl"
+      ],
+      "subObjectives": [
+        {
+          "id": "qpc_bcs",
+          "description": "Complete Beneath Cursed Sands",
+          "quest": "BENEATH_CURSED_SANDS"
+        },
+        {
+          "id": "qpc_dt2",
+          "description": "Complete Desert Treasure II - The Fallen Empire",
+          "quest": "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+        },
+        {
+          "id": "qpc_cape",
+          "description": "Quest point cape (Wise Old Man)",
+          "itemId": 9813,
+          "quantity": 1
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_wildy_revs",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
+      "notes": "Also completes the Lumbridge & Draynor Elite Diary Quest Cape emote task (permanent no-staff Fairy Rings!).",
+      "titleDe": "Beende übrige Quests & hole dir die Quest point cape",
+      "descriptionDe": "Schließe nach Bowfa, Zulrah und God Wars die restlichen Grandmaster-Quests ab (Desert Treasure II, Beneath Cursed Sands usw.) und kaufe die Quest point cape beim Wise Old Man in Draynor Village.",
+      "titleFr": "Termine les dernières quests et récupère la Quest point cape",
+      "descriptionFr": "Avec Bowfa, Zulrah et God Wars en main, finis les dernières quests Grandmaster (Desert Treasure II, Beneath Cursed Sands, etc.) et achète la Quest point cape au Wise Old Man à Draynor Village.",
+      "titleNl": "Voltooi resterende quests en haal je Quest point cape",
+      "descriptionNl": "Rond na Bowfa, Zulrah en God Wars de laatste Grandmaster-quests af (Desert Treasure II, Beneath Cursed Sands, enz.) en koop de Quest point cape bij de Wise Old Man in Draynor Village.",
+      "titleJa": "残りの Quest を完了して Quest point cape を入手する",
+      "descriptionJa": "Bowfa・Zulrah・God Wars 装備を揃えたら、残りの Grandmaster Quest (Desert Treasure II・Beneath Cursed Sands 等) を完了し、Draynor Village の Wise Old Man から Quest point cape を購入する。"
+    },
+    {
+      "id": "ch18_wildy_revs",
+      "orderIndex": 282,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Revenant Caves (Skulled & On Slayer Task)",
+      "title": "Wilderness Slayer: Lure Revenant Knight (Skulled & On Task) for all 3 Rev weapons",
+      "titlePt": "Wilderness Slayer: lure o Revenant Knight (skulado e em task apenas) para pegar as 3 armas de Revenants.",
+      "titleEs": "Wilderness Slayer: atrae al Revenant Knight (skulled y solo en task) por las 3 armas de Revenants.",
+      "titleDe": "Wilderness Slayer: Lure Revenant Knight (Skulled & On Task) für alle 3 Rev-Waffen",
+      "titleFr": "Wilderness Slayer : attire le Revenant Knight (Skulled & On Task) pour les 3 armes Rev",
+      "titleNl": "Wilderness Slayer: lure de Revenant Knight (Skulled & On Task) voor alle 3 Rev-wapens",
+      "titleJa": "Wilderness Slayer: スカル＆タスク中限定で Revenant Knight を誘い出し 3 種の Rev 武器を集める",
+      "description": "Take Revenant tasks from Krystilia and ALWAYS kill Revenants SKULLED and ON SLAYER TASK (5x unique drop rate!) by safespot-luring the Revenant Knight in the northwest Revenant Caves until you obtain all 3 Wilderness weapons: Craw's bow (Webweaver), Viggora's chainmace (Ursine), and Thammaron's sceptre (Accursed).",
+      "descriptionPt": "Pegue tasks de Revenants na Krystilia e mate SEMPRE SKULADO e EM TASK DE SLAYER (drop rate 5x maior!) lurando o Revenant Knight no safespot da Revenant Caves até conquistar as 3 armas: Craw's bow (Webweaver), Viggora's chainmace (Ursine) e Thammaron's sceptre (Accursed).",
+      "descriptionEs": "Toma tareas de Revenants con Krystilia y mata SIEMPRE SKULLED y EN TASK atrayendo al Revenant Knight al safespot para conseguir Craw's bow, Viggora's chainmace y Thammaron's sceptre.",
+      "descriptionDe": "Nimm Revenant-Tasks bei Krystilia an und kille den Revenant Knight im Safespot IMMER SKULLED & ON TASK (5x Dropchance) für Craw's bow, Viggora's chainmace und Thammaron's sceptre.",
+      "descriptionFr": "Prends des tâches Revenants chez Krystilia et tue le Revenant Knight au safespot TOUJOURS SKULLED & ON TASK pour obtenir Craw's bow, Viggora's chainmace et Thammaron's sceptre.",
+      "descriptionNl": "Pak Revenant-tasks bij Krystilia en lure de Revenant Knight ALTIJD SKULLED & ON TASK voor Craw's bow, Viggora's chainmace en Thammaron's sceptre.",
+      "descriptionJa": "Krystilia から Revenant タスクを受け、必ずスカル状態＆タスク中のみで Revenant Knight を安全地帯に誘い出し、Craw's bow・Viggora's chainmace・Thammaron's sceptre の 3 武器を狙う。",
+      "objective": "Wilderness Slayer: Lure Revenant Knight (Skulled & On Task) for all 3 Rev weapons",
+      "stepType": "BOSS_PVM",
+      "location": "Revenant Caves (Revenant Knight)",
+      "coordinates": {
+        "x": 3180,
+        "y": 10220,
+        "plane": 0
+      },
+      "npcs": [
+        "Revenant knight"
+      ],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Craw's bow",
+          "itemId": 22550,
+          "altItemIds": [
+            22547,
+            27652,
+            27655
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED",
+          "badgeLabel": "On Task"
+        },
+        {
+          "name": "Viggora's chainmace",
+          "itemId": 22545,
+          "altItemIds": [
+            22542,
+            27657,
+            27660
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "On Task"
+        },
+        {
+          "name": "Thammaron's sceptre",
+          "itemId": 22555,
+          "altItemIds": [
+            22552,
+            27785,
+            27788,
+            27662,
+            27665,
+            27676,
+            27679
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "On Task"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_quest_cape"
+      ],
+      "subObjectives": [
+        {
+          "id": "rev_craws_bow",
+          "description": "Craw's bow / Webweaver bow (Skulled & On Task)",
+          "itemId": 22550,
+          "altItemIds": [
+            22547,
+            27652,
+            27655
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED",
+          "badgeLabel": "On Task"
+        },
+        {
+          "id": "rev_viggoras",
+          "description": "Viggora's chainmace / Ursine chainmace (Skulled & On Task)",
+          "itemId": 22545,
+          "altItemIds": [
+            22542,
+            27657,
+            27660
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "On Task"
+        },
+        {
+          "id": "rev_thammarons",
+          "description": "Thammaron's sceptre / Accursed sceptre (Skulled & On Task)",
+          "itemId": 22555,
+          "altItemIds": [
+            22552,
+            27785,
+            27788,
+            27662,
+            27665,
+            27676,
+            27679
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "On Task"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_voidwaker",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Revenant_knight",
+      "notes": "ALWAYS stay skulled (Avarice or Emblem Trader) and on a Krystilia Revenant Slayer task for the boosted unique table. Upgraded Webweaver/Ursine/Accursed variants are automatically recognized."
+    },
+    {
+      "id": "ch18_voidwaker",
+      "orderIndex": 283,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Wilderness Bosses (Voidwaker)",
+      "title": "Grind Wilderness Bosses for all 3 Voidwaker pieces & forge Voidwaker",
+      "titlePt": "Derrote os Wilderness Bosses para pegar todas as 3 partes da Voidwaker e montar a Voidwaker.",
+      "titleEs": "Derrota a los Wilderness Bosses por las 3 piezas de Voidwaker y forja la Voidwaker.",
+      "titleDe": "Farme Wilderness-Bosse für alle 3 Voidwaker-Teile & schmiede die Voidwaker",
+      "titleFr": "Farme les boss Wilderness pour les 3 pièces de Voidwaker & forge la Voidwaker",
+      "titleNl": "Farm Wilderness-bazen voor alle 3 Voidwaker-delen & smeed de Voidwaker",
+      "titleJa": "Wilderness ボスから Voidwaker の 3 パーツを集めて Voidwaker を完成させる",
+      "description": "Use your Revenant weapons against Calvar'ion / Vet'ion (Voidwaker blade), Spindel / Venenatis (Voidwaker gem), and Artio / Callisto (Voidwaker hilt), then bring all 3 pieces to Korasi at Ferox Enclave (500k gp) to forge the Voidwaker — BiS PvM special attack weapon.",
+      "descriptionPt": "Use suas armas de Revenants contra Calvar'ion / Vet'ion (Voidwaker blade), Spindel / Venenatis (Voidwaker gem) e Artio / Callisto (Voidwaker hilt), depois leve as 3 peças à Korasi em Ferox Enclave para forjar a Voidwaker.",
+      "descriptionEs": "Derrota a Calvar'ion/Vet'ion (Voidwaker blade), Spindel/Venenatis (Voidwaker gem) y Artio/Callisto (Voidwaker hilt) y combina las 3 piezas con Korasi en Ferox Enclave para forjar la Voidwaker.",
+      "descriptionDe": "Besiege Calvar'ion/Vet'ion (Voidwaker blade), Spindel/Venenatis (Voidwaker gem) und Artio/Callisto (Voidwaker hilt) und schmiede bei Korasi in der Ferox Enclave die Voidwaker.",
+      "descriptionFr": "Vaincs Calvar'ion/Vet'ion (Voidwaker blade), Spindel/Venenatis (Voidwaker gem) et Artio/Callisto (Voidwaker hilt), puis assemble la Voidwaker auprès de Korasi à Ferox Enclave.",
+      "descriptionNl": "Versla Calvar'ion/Vet'ion (Voidwaker blade), Spindel/Venenatis (Voidwaker gem) en Artio/Callisto (Voidwaker hilt) en smeed de Voidwaker bij Korasi in Ferox Enclave.",
+      "descriptionJa": "Calvar'ion/Vet'ion (blade)・Spindel/Venenatis (gem)・Artio/Callisto (hilt) から 3 パーツを集め、Ferox Enclave の Korasi で Voidwaker を作成する。",
+      "objective": "Grind Wilderness Bosses for all 3 Voidwaker pieces & forge Voidwaker",
+      "stepType": "BOSS_PVM",
+      "location": "Wilderness Bosses (Voidwaker)",
+      "coordinates": {
+        "x": 3134,
+        "y": 3628,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Voidwaker blade",
+          "itemId": 27684,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Voidwaker gem",
+          "itemId": 27687,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Voidwaker hilt",
+          "itemId": 27681,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Voidwaker",
+          "itemId": 27690,
+          "altItemIds": [
+            29607
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_wildy_revs"
+      ],
+      "subObjectives": [
+        {
+          "id": "vw_blade",
+          "description": "Voidwaker blade (Calvar'ion / Vet'ion)",
+          "itemId": 27684,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "vw_gem",
+          "description": "Voidwaker gem (Spindel / Venenatis)",
+          "itemId": 27687,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "vw_hilt",
+          "description": "Voidwaker hilt (Artio / Callisto)",
+          "itemId": 27681,
+          "altItemIds": [
+            27690,
+            29607
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "vw_complete",
+          "description": "Voidwaker (forged at Ferox Enclave)",
+          "itemId": 27690,
+          "altItemIds": [
+            29607
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_yama_oathplate",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Voidwaker",
+      "notes": "Owning the completed Voidwaker (or Deadman kit) automatically marks all 3 consumed pieces as obtained."
+    },
+    {
+      "id": "ch18_yama_oathplate",
+      "orderIndex": 284,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
       "subsectionTitle": "Yama (Oathplate Armour & Soulflame Horn)",
       "title": "Grind Yama for full Oathplate armour & Soulflame horn",
       "titlePt": "Derrote Yama para completar o set Oathplate armour (helm, chest, legs) e Soulflame horn.",
@@ -16551,7 +17381,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_hydra_dhl"
+        "ch18_voidwaker"
       ],
       "subObjectives": [
         {
@@ -16591,7 +17421,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_quest_cape",
+      "nextStepId": "ch18_colosseum",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Yama",
       "notes": "",
       "titleDe": "Farme Yama für komplettes Oathplate armour & Soulflame horn",
@@ -16604,37 +17434,137 @@
       "descriptionJa": "A Kingdom Divided 完了後、Demonbane 武器を持って Chasm of Fire の Yama に挑戦し、Oathplate armour 一式 (helm・chest・legs) と Soulflame horn を入手する。"
     },
     {
-      "id": "ch18_quest_cape",
-      "orderIndex": 281,
+      "id": "ch18_colosseum",
+      "orderIndex": 285,
       "chapterId": "ch18",
       "chapterNumber": 18,
-      "chapterTitle": "God Wars, Zulrah, Hydra, Yama & Quest Cape",
-      "subsectionTitle": "Quest Point Cape",
-      "title": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
-      "titlePt": "Finalize as quests restantes (DT2, Beneath Cursed Sands, etc.) e pegue a Quest point cape.",
-      "titleEs": "Termina las misiones restantes (DT2, Beneath Cursed Sands, etc.) y reclama Quest point cape.",
-      "description": "With your Bowfa, Zulrah, and God Wars upgrades ready, knock out the remaining Grandmaster & Master quests (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) and buy the Quest point cape from the Wise Old Man in Draynor Village (best Fairy Ring teleport in OSRS!).",
-      "descriptionPt": "Agora já equipado com Bowfa, Zulrah e God Wars Dungeon, conclua as últimas quests Grandmaster/Master (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) e compre sua Quest point cape no Wise Old Man em Draynor Village!",
-      "descriptionEs": "Ya equipado con Bowfa, Zulrah y God Wars, completa las misiones restantes (Desert Treasure II, Beneath Cursed Sands, etc.) y compra Quest point cape con el Wise Old Man en Draynor Village.",
-      "objective": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
-      "stepType": "ITEM_ACQUISITION",
-      "location": "Draynor Village (Wise Old Man)",
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Fortis Colosseum (Dizana's Quiver)",
+      "title": "Conquer Fortis Colosseum (Sol Heredit) for Dizana's quiver",
+      "titlePt": "Vença o Fortis Colosseum (Sol Heredit) para conquistar a Dizana's quiver.",
+      "titleEs": "Conquista el Fortis Colosseum (Sol Heredit) para obtener Dizana's quiver.",
+      "titleDe": "Meistere das Fortis Colosseum (Sol Heredit) für Dizana's quiver",
+      "titleFr": "Triomphe du Fortis Colosseum (Sol Heredit) pour Dizana's quiver",
+      "titleNl": "Versla het Fortis Colosseum (Sol Heredit) voor Dizana's quiver",
+      "titleJa": "Fortis Colosseum (Sol Heredit) を制覇して Dizana's quiver を獲得する",
+      "description": "Challenge the 12 waves of the Fortis Colosseum in Civitas illa Fortis (Varlamore) and defeat Sol Heredit to claim Dizana's quiver — the permanent Best-in-Slot Ranged cape slot upgrade over Ava's assembler (bless with 150,000 Sunfire splinters for infinite charges).",
+      "descriptionPt": "Enfrente as 12 waves do Fortis Colosseum em Civitas illa Fortis (Varlamore) e derrote Sol Heredit para conquistar a Dizana's quiver — o upgrade BiS permanente de Ranged acima do Ava's assembler.",
+      "descriptionEs": "Supera las 12 oleadas del Fortis Colosseum en Civitas illa Fortis y derrota a Sol Heredit para conseguir Dizana's quiver, la capa BiS de Ranged sobre Ava's assembler.",
+      "descriptionDe": "Bestehe alle 12 Wellen im Fortis Colosseum in Civitas illa Fortis und besiege Sol Heredit für Dizana's quiver — das Best-in-Slot Ranged-Upgrade über Ava's assembler.",
+      "descriptionFr": "Surmonte les 12 vagues du Fortis Colosseum à Civitas illa Fortis et vaincs Sol Heredit pour obtenir Dizana's quiver, l'amélioration BiS Ranged au-dessus de l'Ava's assembler.",
+      "descriptionNl": "Overwin de 12 golven van het Fortis Colosseum in Civitas illa Fortis en versla Sol Heredit voor Dizana's quiver — de BiS Ranged-upgrade boven Ava's assembler.",
+      "descriptionJa": "Varlamore の Civitas illa Fortis にある Fortis Colosseum 全 12 ウェーブと Sol Heredit を制覇し、Ava's assembler の上位となる Ranged BiS の Dizana's quiver を獲得する。",
+      "objective": "Conquer Fortis Colosseum (Sol Heredit) for Dizana's quiver",
+      "stepType": "BOSS_PVM",
+      "location": "Civitas illa Fortis (Fortis Colosseum)",
       "coordinates": {
-        "x": 3088,
-        "y": 3254,
+        "x": 1800,
+        "y": 3106,
         "plane": 0
       },
-      "npcs": [
-        "Wise Old Man"
-      ],
+      "npcs": [],
       "objects": [],
       "requiredItems": [],
       "targetItems": [
         {
-          "name": "Quest point cape",
-          "itemId": 9813,
+          "name": "Dizana's quiver",
+          "itemId": 28951,
+          "altItemIds": [
+            28947,
+            28949,
+            28953,
+            28955,
+            28957,
+            28902,
+            28906
+          ],
           "quantity": 1,
-          "preserveForLater": true
+          "preserveForLater": true,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "Children of the Sun"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_yama_oathplate"
+      ],
+      "subObjectives": [
+        {
+          "id": "colosseum_quiver",
+          "description": "Dizana's quiver (Sol Heredit)",
+          "itemId": 28951,
+          "altItemIds": [
+            28947,
+            28949,
+            28953,
+            28955,
+            28957,
+            28902,
+            28906
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_inferno",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Fortis_Colosseum",
+      "notes": "Blessed Dizana's quiver and Dizana's max cape variants are automatically recognized."
+    },
+    {
+      "id": "ch18_inferno",
+      "orderIndex": 286,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "The Inferno (Infernal Cape)",
+      "title": "Conquer The Inferno (TzKal-Zuk) for Infernal cape",
+      "titlePt": "Vença The Inferno (TzKal-Zuk) para conquistar a Infernal cape.",
+      "titleEs": "Conquista The Inferno (TzKal-Zuk) para obtener la Infernal cape.",
+      "titleDe": "Meistere The Inferno (TzKal-Zuk) für das Infernal cape",
+      "titleFr": "Triomphe de The Inferno (TzKal-Zuk) pour l'Infernal cape",
+      "titleNl": "Versla The Inferno (TzKal-Zuk) voor de Infernal cape",
+      "titleJa": "The Inferno (TzKal-Zuk) を制覇して Infernal cape を獲得する",
+      "description": "Sacrifice a spare Fire cape to enter Mor Ul Rek's Inferno, master all 69 waves (including Triple Jads), and defeat TzKal-Zuk to earn the iconic Infernal cape — the ultimate Best-in-Slot Melee cape in Old School RuneScape.",
+      "descriptionPt": "Sacrifique uma Fire cape extra para entrar no Inferno em Mor Ul Rek, domine as 69 waves (incluindo Triple Jads) e derrote TzKal-Zuk para conquistar a icônica Infernal cape — a capa BiS definitiva de Melee do OSRS.",
+      "descriptionEs": "Sacrifica una Fire cape extra para entrar a The Inferno en Mor Ul Rek, supera las 69 oleadas y derrota a TzKal-Zuk para conseguir la Infernal cape, la capa BiS definitiva de Melee.",
+      "descriptionDe": "Opfere ein extra Fire cape in Mor Ul Rek, meistere alle 69 Wellen (inkl. Triple Jads) und besiege TzKal-Zuk für das legendäre Infernal cape — das Best-in-Slot Melee-Cape.",
+      "descriptionFr": "Sacrifie une Fire cape supplémentaire à Mor Ul Rek, surmonte les 69 vagues et vaincs TzKal-Zuk pour remporter l'Infernal cape, la cape BiS ultime de Melee.",
+      "descriptionNl": "Offer een extra Fire cape in Mor Ul Rek, doorsta alle 69 golven en versla TzKal-Zuk voor de iconische Infernal cape — de ultieme BiS Melee-cape.",
+      "descriptionJa": "余分の Fire cape を捧げて Mor Ul Rek の The Inferno に挑み、全 69 ウェーブと TzKal-Zuk を突破して Melee 最強の Infernal cape を手に入れる。",
+      "objective": "Conquer The Inferno (TzKal-Zuk) for Infernal cape",
+      "stepType": "BOSS_PVM",
+      "location": "Mor Ul Rek (The Inferno)",
+      "coordinates": {
+        "x": 2495,
+        "y": 5110,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Infernal cape",
+          "itemId": 21295,
+          "altItemIds": [
+            24224,
+            21285,
+            24133
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
         }
       ],
       "skillRequirements": {},
@@ -16643,57 +17573,658 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_yama_oathplate"
+        "ch18_colosseum"
       ],
       "subObjectives": [
         {
-          "id": "qpc_bcs",
-          "description": "Complete Beneath Cursed Sands",
-          "quest": "BENEATH_CURSED_SANDS"
+          "id": "inferno_cape",
+          "description": "Infernal cape (TzKal-Zuk)",
+          "itemId": 21295,
+          "altItemIds": [
+            24224,
+            21285,
+            24133
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_muspah",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/The_Inferno",
+      "notes": "Trouver-locked (l) and Infernal max cape variants are automatically recognized."
+    },
+    {
+      "id": "ch18_muspah",
+      "orderIndex": 287,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Phantom Muspah (Venator Bow)",
+      "title": "Grind Phantom Muspah for 5 Venator shards & craft Venator bow",
+      "titlePt": "Derrote Phantom Muspah para conseguir 5 Venator shards e criar o Venator bow.",
+      "titleEs": "Derrota a Phantom Muspah para conseguir 5 Venator shards y crear el Venator bow.",
+      "titleDe": "Farme Phantom Muspah für 5 Venator shards & fertige den Venator bow",
+      "titleFr": "Farme Phantom Muspah pour 5 Venator shards & fabrique le Venator bow",
+      "titleNl": "Farm Phantom Muspah voor 5 Venator shards & maak de Venator bow",
+      "titleJa": "Phantom Muspah から Venator shard を 5 個集めて Venator bow を作成する",
+      "description": "After completing Secrets of the North (prerequisite for Desert Treasure II), grind Phantom Muspah beneath Ghorrock Dungeon for 5 Venator shards and combine them to craft the Venator bow — BiS multi-target Ranged weapon for Slayer, Whisperer/Colosseum, and AFK barraging alternatives.",
+      "descriptionPt": "Após concluir Secrets of the North (pré-requisito da Desert Treasure II), derrote Phantom Muspah em Ghorrock Dungeon para conseguir 5 Venator shards e montar o Venator bow — arco BiS multi-alvo para Slayer, Whisperer e Colosseum.",
+      "descriptionEs": "Tras completar Secrets of the North, derrota a Phantom Muspah para obtener 5 Venator shards y crear el Venator bow (arco BiS multiobjetivo para Slayer, Whisperer y Colosseum).",
+      "descriptionDe": "Nach Secrets of the North farme Phantom Muspah im Ghorrock Dungeon für 5 Venator shards und kombiniere sie zum Venator bow (BiS Multi-Target Bogen für Slayer, Whisperer & Colosseum).",
+      "descriptionFr": "Après Secrets of the North, farme Phantom Muspah dans le Ghorrock Dungeon pour 5 Venator shards et assemble le Venator bow (arc BiS multi-cibles pour Slayer, Whisperer et Colosseum).",
+      "descriptionNl": "Farm na Secrets of the North Phantom Muspah in de Ghorrock Dungeon voor 5 Venator shards om de Venator bow te maken (BiS multi-target boog voor Slayer, Whisperer en Colosseum).",
+      "descriptionJa": "Secrets of the North 完了後、Ghorrock Dungeon 地下の Phantom Muspah から Venator shard を 5 個集めて Slayer・Whisperer・Colosseum で大活躍する Venator bow を作成する。",
+      "objective": "Grind Phantom Muspah for 5 Venator shards & craft Venator bow",
+      "stepType": "BOSS_PVM",
+      "location": "Ghorrock Dungeon (Phantom Muspah)",
+      "coordinates": {
+        "x": 2912,
+        "y": 10332,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Venator bow",
+          "itemId": 27610,
+          "altItemIds": [
+            27612
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "Secrets of the North"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_quest_cape"
+      ],
+      "subObjectives": [
+        {
+          "id": "muspah_venator_bow",
+          "description": "Venator bow (5 Venator shards — Phantom Muspah)",
+          "itemId": 27610,
+          "altItemIds": [
+            27612
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_dt2_bosses",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Venator_bow",
+      "notes": "Both charged and uncharged Venator bow variants are automatically recognized."
+    },
+    {
+      "id": "ch18_dt2_bosses",
+      "orderIndex": 288,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Desert Treasure II Bosses (DT2 Rings)",
+      "title": "Grind DT2 Bosses for Ultor, Bellator, Magus & Venator rings",
+      "titlePt": "Derrote os bosses da DT2 para os 4 anéis (Ultor, Bellator, Magus e Venator).",
+      "titleEs": "Derrota a los jefes de DT2 por los 4 anillos (Ultor, Bellator, Magus y Venator).",
+      "titleDe": "Farme DT2-Bosse für Ultor, Bellator, Magus & Venator Ringe",
+      "titleFr": "Farme les boss DT2 pour les 4 anneaux (Ultor, Bellator, Magus & Venator)",
+      "titleNl": "Farm DT2-bazen voor Ultor, Bellator, Magus & Venator ringen",
+      "titleJa": "DT2 ボスを周回して 4 種リング (Ultor・Bellator・Magus・Venator) を作成する",
+      "description": "After completing Desert Treasure II, farm all four Forgotten Four bosses — Vardorvis (Ultor vestige & Executioner's axe head), The Whisperer (Bellator vestige & Siren's staff), Duke Sucellus (Magus vestige & Eye of the duke), and The Leviathan (Venator vestige & Leviathan's lure) — to craft all four BiS DT2 rings and assemble the Soulreaper axe.",
+      "descriptionPt": "Após concluir Desert Treasure II, derrote os quatro bosses — Vardorvis (Ultor ring), The Whisperer (Bellator ring), Duke Sucellus (Magus ring) e The Leviathan (Venator ring) — para forjar os 4 anéis BiS da DT2 e juntar as 4 peças do Soulreaper axe.",
+      "descriptionEs": "Tras completar Desert Treasure II, derrota a Vardorvis (Ultor ring), The Whisperer (Bellator ring), Duke Sucellus (Magus ring) y The Leviathan (Venator ring) para forjar los 4 anillos BiS y ensamblar el Soulreaper axe.",
+      "descriptionDe": "Nach Desert Treasure II farme Vardorvis (Ultor ring), The Whisperer (Bellator ring), Duke Sucellus (Magus ring) und The Leviathan (Venator ring) für alle vier BiS-Ringe und die vier Teile der Soulreaper axe.",
+      "descriptionFr": "Après Desert Treasure II, farme Vardorvis (Ultor ring), The Whisperer (Bellator ring), Duke Sucellus (Magus ring) et The Leviathan (Venator ring) pour forger les 4 anneaux BiS et assembler la Soulreaper axe.",
+      "descriptionNl": "Farm na Desert Treasure II Vardorvis (Ultor ring), The Whisperer (Bellator ring), Duke Sucellus (Magus ring) en The Leviathan (Venator ring) voor de 4 BiS-ringen en de Soulreaper axe.",
+      "descriptionJa": "Desert Treasure II 完了後、Vardorvis・The Whisperer・Duke Sucellus・The Leviathan を周回し、Ultor・Bellator・Magus・Venator の 4 リングと Soulreaper axe を完成させる。",
+      "objective": "Grind DT2 Bosses for Ultor, Bellator, Magus & Venator rings",
+      "stepType": "BOSS_PVM",
+      "location": "Forgotten Four (DT2 Bosses)",
+      "coordinates": {
+        "x": 2915,
+        "y": 3934,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Ultor ring",
+          "itemId": 28307,
+          "altItemIds": [
+            25485
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
         },
         {
-          "id": "qpc_dt2",
-          "description": "Complete Desert Treasure II - The Fallen Empire",
-          "quest": "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+          "name": "Bellator ring",
+          "itemId": 28316,
+          "altItemIds": [
+            25488
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
         },
         {
-          "id": "qpc_cape",
-          "description": "Quest point cape (Wise Old Man)",
-          "itemId": 9813,
-          "quantity": 1
+          "name": "Magus ring",
+          "itemId": 28313,
+          "altItemIds": [
+            25486
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Venator ring",
+          "itemId": 28310,
+          "altItemIds": [
+            25487
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "skillRequirements": {
+        "CRAFTING": 80,
+        "MAGIC": 80
+      },
+      "targetSkills": {},
+      "questRequirements": [
+        "Desert Treasure II - The Fallen Empire"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_muspah"
+      ],
+      "subObjectives": [
+        {
+          "id": "dt2_ultor",
+          "description": "Ultor ring (Vardorvis)",
+          "itemId": 28307,
+          "altItemIds": [
+            25485
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "id": "dt2_bellator",
+          "description": "Bellator ring (The Whisperer)",
+          "itemId": 28316,
+          "altItemIds": [
+            25488
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "dt2_magus",
+          "description": "Magus ring (Duke Sucellus)",
+          "itemId": 28313,
+          "altItemIds": [
+            25486
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "dt2_venator",
+          "description": "Venator ring (The Leviathan)",
+          "itemId": 28310,
+          "altItemIds": [
+            25487
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_doom_mokhaiotl",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_II_-_The_Fallen_Empire",
+      "notes": "Crafting DT2 rings consumes the corresponding Dagannoth Kings icon + 3 Chromium ingots."
+    },
+    {
+      "id": "ch18_doom_mokhaiotl",
+      "orderIndex": 289,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Doom of Mokhaiotl (Full Log — No Pet)",
+      "title": "Complete Doom of Mokhaiotl log (no pet): Avernic treads, Eye of ayak & Mokhaiotl cloth",
+      "titlePt": "Complete o log do Doom of Mokhaiotl (sem pet): Avernic treads, Eye of ayak e Mokhaiotl cloth.",
+      "titleEs": "Completa el log de Doom of Mokhaiotl (sin pet): Avernic treads, Eye of ayak y Mokhaiotl cloth.",
+      "titleDe": "Vervollständige Doom of Mokhaiotl Log (ohne Pet): Avernic treads, Eye of ayak & Mokhaiotl cloth",
+      "titleFr": "Complète le log Doom of Mokhaiotl (sans pet) : Avernic treads, Eye of ayak & Mokhaiotl cloth",
+      "titleNl": "Voltooi Doom of Mokhaiotl log (geen pet): Avernic treads, Eye of ayak & Mokhaiotl cloth",
+      "titleJa": "Doom of Mokhaiotl のログ（ペット除く）を完了する: Avernic treads・Eye of ayak・Mokhaiotl cloth",
+      "description": "Delve against the Doom of Mokhaiotl (Tlati Rainforest, Varlamore) until you obtain all 3 unique drops (excluding pet): Avernic treads (upgradeable with Primordial/Pegasian/Eternal boots into BiS Avernic treads (max)), Eye of ayak (3-tick Magic weapon), and Mokhaiotl cloth (combine with Tormented bracelet to craft BiS Confliction gauntlets).",
+      "descriptionPt": "Enfrente o Doom of Mokhaiotl em Varlamore até completar os 3 uniques do collection log (sem pet): Avernic treads (botas BiS combináveis com Primordial/Pegasian/Eternal), Eye of ayak e Mokhaiotl cloth (combine com Tormented bracelet para criar as Confliction gauntlets).",
+      "descriptionEs": "Derrota a Doom of Mokhaiotl hasta conseguir los 3 únicos del log (sin pet): Avernic treads, Eye of ayak y Mokhaiotl cloth (para crear Confliction gauntlets con Tormented bracelet).",
+      "descriptionDe": "Besiege Doom of Mokhaiotl für alle 3 Uniques (ohne Pet): Avernic treads, Eye of ayak und Mokhaiotl cloth (kombiniere mit Tormented bracelet für Confliction gauntlets).",
+      "descriptionFr": "Affronte Doom of Mokhaiotl pour obtenir les 3 uniques (sans pet) : Avernic treads, Eye of ayak et Mokhaiotl cloth (pour forger les Confliction gauntlets avec Tormented bracelet).",
+      "descriptionNl": "Versla Doom of Mokhaiotl voor alle 3 uniques (geen pet): Avernic treads, Eye of ayak en Mokhaiotl cloth (combineer met Tormented bracelet voor Confliction gauntlets).",
+      "descriptionJa": "Doom of Mokhaiotl に挑戦し、ペットを除く全ユニーク 3 種（Avernic treads・Eye of ayak・Mokhaiotl cloth → Confliction gauntlets）を入手する。",
+      "objective": "Complete Doom of Mokhaiotl log (no pet): Avernic treads, Eye of ayak & Mokhaiotl cloth",
+      "stepType": "BOSS_PVM",
+      "location": "Tlati Rainforest (Doom of Mokhaiotl)",
+      "coordinates": {
+        "x": 1312,
+        "y": 3120,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Avernic treads",
+          "itemId": 31088,
+          "altItemIds": [
+            31091,
+            31092,
+            31093,
+            31094,
+            31095,
+            31096,
+            31097
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "name": "Eye of ayak",
+          "itemId": 31113,
+          "altItemIds": [
+            31115
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Mokhaiotl cloth",
+          "itemId": 31109,
+          "altItemIds": [
+            31106
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_dt2_bosses"
+      ],
+      "subObjectives": [
+        {
+          "id": "doom_avernic_treads",
+          "description": "Avernic treads (or crystal-infused / max)",
+          "itemId": 31088,
+          "altItemIds": [
+            31091,
+            31092,
+            31093,
+            31094,
+            31095,
+            31096,
+            31097
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "id": "doom_eye_of_ayak",
+          "description": "Eye of ayak",
+          "itemId": 31113,
+          "altItemIds": [
+            31115
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "doom_mokhaiotl_cloth",
+          "description": "Mokhaiotl cloth / Confliction gauntlets",
+          "itemId": 31109,
+          "altItemIds": [
+            31106
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_dt2_virtus_axe",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl",
+      "notes": "Upgraded Avernic treads (max) and crafted Confliction gauntlets automatically satisfy these goals."
+    },
+    {
+      "id": "ch18_dt2_virtus_axe",
+      "orderIndex": 290,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "DT2 Bosses (Soulreaper Axe & Full Virtus Robes)",
+      "title": "Complete Soulreaper axe & full Virtus robes from DT2 Bosses",
+      "titlePt": "Complete o Soulreaper axe e o set completo de Virtus robes nos bosses da DT2.",
+      "titleEs": "Completa el Soulreaper axe y el set completo de Virtus robes en los jefes de DT2.",
+      "titleDe": "Vervollständige Soulreaper axe & komplettes Virtus-Set bei DT2-Bossen",
+      "titleFr": "Complète la Soulreaper axe & l'ensemble Virtus robes sur les boss DT2",
+      "titleNl": "Voltooi Soulreaper axe & volledige Virtus robes bij DT2-bazen",
+      "titleJa": "DT2 ボスから Soulreaper axe と Virtus 防具一式を揃える",
+      "description": "Finish assembling all 4 Soulreaper axe pieces from Vardorvis, The Whisperer, Duke Sucellus, and The Leviathan, and complete the full Virtus robes set (Virtus mask, Virtus robe top, Virtus robe bottom — BiS for Ancient Magicks & Inferno).",
+      "descriptionPt": "Finalize as 4 peças do Soulreaper axe nos bosses da DT2 e complete todo o set de Virtus robes (Virtus mask, Virtus robe top e Virtus robe bottom — BiS para Ancient Magicks e Inferno).",
+      "descriptionEs": "Ensambla las 4 piezas del Soulreaper axe y completa todo el set de Virtus robes (Virtus mask, Virtus robe top y Virtus robe bottom) en los jefes de DT2.",
+      "descriptionDe": "Sammle alle 4 Teile der Soulreaper axe und das komplette Virtus-Robenset (Virtus mask, Virtus robe top, Virtus robe bottom) bei den DT2-Bossen.",
+      "descriptionFr": "Assemble les 4 pièces de la Soulreaper axe et complète l'armure Virtus (Virtus mask, Virtus robe top, Virtus robe bottom) sur les boss DT2.",
+      "descriptionNl": "Verzamel alle 4 delen van de Soulreaper axe en de volledige Virtus robes set (Virtus mask, Virtus robe top, Virtus robe bottom) bij de DT2-bazen.",
+      "descriptionJa": "DT2 ボス 4 体から Soulreaper axe の全パーツと Virtus 一式 (mask・robe top・robe bottom) を揃える。",
+      "objective": "Complete Soulreaper axe & full Virtus robes from DT2 Bosses",
+      "stepType": "BOSS_PVM",
+      "location": "Forgotten Four (Soulreaper & Virtus)",
+      "coordinates": {
+        "x": 2915,
+        "y": 3934,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Soulreaper axe",
+          "itemId": 28338,
+          "altItemIds": [
+            25484,
+            33335
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Virtus mask",
+          "itemId": 26241,
+          "altItemIds": [
+            30437
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Virtus robe top",
+          "itemId": 26243,
+          "altItemIds": [
+            30439
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Virtus robe bottom",
+          "itemId": 26245,
+          "altItemIds": [
+            30441
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "Desert Treasure II - The Fallen Empire"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_doom_mokhaiotl"
+      ],
+      "subObjectives": [
+        {
+          "id": "dt2_soulreaper",
+          "description": "Soulreaper axe",
+          "itemId": 28338,
+          "altItemIds": [
+            25484,
+            33335
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "dt2_virtus_mask",
+          "description": "Virtus mask",
+          "itemId": 26241,
+          "altItemIds": [
+            30437
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "dt2_virtus_top",
+          "description": "Virtus robe top",
+          "itemId": 26243,
+          "altItemIds": [
+            30439
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "dt2_virtus_bottom",
+          "description": "Virtus robe bottom",
+          "itemId": 26245,
+          "altItemIds": [
+            30441
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_nex",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Virtus_robes",
+      "notes": "Echo Virtus and Soulreaper axe (or) ornament variants are automatically recognized."
+    },
+    {
+      "id": "ch18_nex",
+      "orderIndex": 291,
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
+      "subsectionTitle": "Nex (Torva Armour & Zaryte Crossbow)",
+      "title": "Grind Nex for full Torva armour & Zaryte crossbow (ZCB)",
+      "titlePt": "Derrote Nex para completar a armadura Torva e a Zaryte crossbow (ZCB).",
+      "titleEs": "Derrota a Nex para conseguir la armadura Torva completa y Zaryte crossbow (ZCB).",
+      "titleDe": "Farme Nex für komplettes Torva armour & Zaryte crossbow (ZCB)",
+      "titleFr": "Farme Nex pour l'armure Torva complète & Zaryte crossbow (ZCB)",
+      "titleNl": "Farm Nex voor volledige Torva armour & Zaryte crossbow (ZCB)",
+      "titleJa": "Nex を周回して Torva 防具一式と Zaryte crossbow (ZCB) を揃える",
+      "description": "Complete The Frozen Door miniquest to unlock the Ancient Prison in God Wars Dungeon and team up in small teams (duo/trio/5-man) to defeat Nex for Nihil horn (combined with Armadyl crossbow for Zaryte crossbow) and damaged Torva pieces (repaired with Bandosian components into Torva full helm, Torva platebody, and Torva platelegs).",
+      "descriptionPt": "Complete a miniquest The Frozen Door para liberar a Ancient Prison em God Wars Dungeon e faça Nex em times pequenos para conseguir o Nihil horn (combinar com Armadyl crossbow para criar a Zaryte crossbow) e reparar o set completo de Torva (Torva full helm, Torva platebody e Torva platelegs).",
+      "descriptionEs": "Completa The Frozen Door para desbloquear la Ancient Prison y derrota a Nex en equipos pequeños para obtener Zaryte crossbow (Nihil horn + ACB) y la armadura Torva completa (helm, platebody, platelegs).",
+      "descriptionDe": "Schließe The Frozen Door ab, um das Ancient Prison freizuschalten, und farme Nex im kleinen Team für Zaryte crossbow (Nihil horn + ACB) sowie komplettes Torva armour (Full helm, Platebody, Platelegs).",
+      "descriptionFr": "Termine The Frozen Door pour accéder à l'Ancient Prison et farme Nex en petite équipe pour forger la Zaryte crossbow (Nihil horn + ACB) et l'armure Torva complète (full helm, platebody, platelegs).",
+      "descriptionNl": "Voltooi The Frozen Door voor toegang tot de Ancient Prison en farm Nex in een klein team voor de Zaryte crossbow (Nihil horn + ACB) en de volledige Torva armour set (full helm, platebody, platelegs).",
+      "descriptionJa": "The Frozen Door を完了して Ancient Prison を解放し、少人数チームで Nex を討伐して Zaryte crossbow (Nihil horn + ACB) と Torva 一式 (full helm・platebody・platelegs) を揃える。",
+      "objective": "Grind Nex for full Torva armour & Zaryte crossbow (ZCB)",
+      "stepType": "BOSS_PVM",
+      "location": "Ancient Prison (Nex)",
+      "coordinates": {
+        "x": 2904,
+        "y": 5203,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Torva full helm",
+          "itemId": 26382,
+          "altItemIds": [
+            28254,
+            30302
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Torva platebody",
+          "itemId": 26384,
+          "altItemIds": [
+            28256,
+            30303
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "name": "Torva platelegs",
+          "itemId": 26386,
+          "altItemIds": [
+            28258,
+            30304
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "name": "Zaryte crossbow",
+          "itemId": 26374,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {
+        "SMITHING": 90
+      },
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch18_dt2_virtus_axe"
+      ],
+      "subObjectives": [
+        {
+          "id": "nex_torva_helm",
+          "description": "Torva full helm",
+          "itemId": 26382,
+          "altItemIds": [
+            28254,
+            30302
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "nex_torva_body",
+          "description": "Torva platebody",
+          "itemId": 26384,
+          "altItemIds": [
+            28256,
+            30303
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "id": "nex_torva_legs",
+          "description": "Torva platelegs",
+          "itemId": 26386,
+          "altItemIds": [
+            28258,
+            30304
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
+        },
+        {
+          "id": "nex_zcb",
+          "description": "Zaryte crossbow (ZCB — Nihil horn + ACB)",
+          "itemId": 26374,
+          "quantity": 1,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
         }
       ],
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
       "nextStepId": "ch19_toa",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
-      "notes": "Also completes the Lumbridge & Draynor Elite Diary Quest Cape emote task (permanent no-staff Fairy Rings!).",
-      "titleDe": "Beende übrige Quests & hole dir die Quest point cape",
-      "descriptionDe": "Schließe nach Bowfa, Zulrah und God Wars die restlichen Grandmaster-Quests ab (Desert Treasure II, Beneath Cursed Sands usw.) und kaufe die Quest point cape beim Wise Old Man in Draynor Village.",
-      "titleFr": "Termine les dernières quests et récupère la Quest point cape",
-      "descriptionFr": "Avec Bowfa, Zulrah et God Wars en main, finis les dernières quests Grandmaster (Desert Treasure II, Beneath Cursed Sands, etc.) et achète la Quest point cape au Wise Old Man à Draynor Village.",
-      "titleNl": "Voltooi resterende quests en haal je Quest point cape",
-      "descriptionNl": "Rond na Bowfa, Zulrah en God Wars de laatste Grandmaster-quests af (Desert Treasure II, Beneath Cursed Sands, enz.) en koop de Quest point cape bij de Wise Old Man in Draynor Village.",
-      "titleJa": "残りの Quest を完了して Quest point cape を入手する",
-      "descriptionJa": "Bowfa・Zulrah・God Wars 装備を揃えたら、残りの Grandmaster Quest (Desert Treasure II・Beneath Cursed Sands 等) を完了し、Draynor Village の Wise Old Man から Quest point cape を購入する。"
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Nex",
+      "notes": "Repairing damaged Torva armour requires Bandosian components from Bandos armour and 90 Smithing (boostable)."
     },
     {
       "id": "ch19_toa",
-      "orderIndex": 282,
+      "orderIndex": 292,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Tombs of Amascut (ToA)",
-      "title": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Osmumten's fang & Lightbearer",
-      "titlePt": "Entre em Tombs of Amascut (ToA) por Thread of Elidinis, Osmumten's fang e Lightbearer.",
-      "titleEs": "Entra a Tombs of Amascut (ToA) por Thread of Elidinis, Osmumten's fang y Lightbearer.",
+      "title": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Fang, Lightbearer & Jewel of the sun",
+      "titlePt": "Entre em Tombs of Amascut (ToA) por Thread of Elidinis, Fang, Lightbearer e Jewel of the sun.",
+      "titleEs": "Entra a Tombs of Amascut (ToA) por Thread of Elidinis, Fang, Lightbearer y Jewel of the sun.",
       "description": "With Zamorakian hasta, Bowfa, Trident of the swamp, and BGS, start running Tombs of Amascut (150 -> 300+ invocation) for Thread of Elidinis (4-slot Divine rune pouch!), Osmumten's fang, and Lightbearer.",
       "descriptionPt": "Com Zamorakian hasta, Bowfa, Trident of the swamp e BGS, comece Tombs of Amascut (150 -> 300+ invocation) para pegar Thread of Elidinis (Divine rune pouch de 4 slots!), Osmumten's fang e Lightbearer.",
       "descriptionEs": "Con Zamorakian hasta, Bowfa, Trident of the swamp y BGS, haz Tombs of Amascut por Thread of Elidinis, Osmumten's fang y Lightbearer.",
-      "objective": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Osmumten's fang & Lightbearer",
+      "objective": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Fang, Lightbearer & Jewel of the sun",
       "stepType": "BOSS_PVM",
-      "location": "Necropolis (Tombs of Amascut)",
+      "location": "Necropolis (ToA Entry)",
       "coordinates": {
         "x": 3358,
         "y": 9120,
@@ -16738,26 +18269,191 @@
           "description": "Lightbearer",
           "itemId": 25975,
           "quantity": 1
+        },
+        {
+          "id": "toa_sun_jewel",
+          "description": "Jewel of the sun / Keris partisan of the sun",
+          "itemId": 27289,
+          "altItemIds": [
+            27291
+          ],
+          "quantity": 1,
+          "gearCategory": "UTILITY"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch19_toa_purples",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
+      "notes": "",
+      "titleDe": "Starte Tombs of Amascut (ToA) für Thread, Fang, Lightbearer & Jewel of the sun",
+      "descriptionDe": "Spiele Tombs of Amascut (150 -> 300+ Invocation) mit Zamorakian hasta, Bowfa, Trident of the swamp und BGS für Thread of Elidinis, Osmumten's fang und Lightbearer.",
+      "titleFr": "Lance Tombs of Amascut (ToA) pour Thread, Fang, Lightbearer & Jewel of the sun",
+      "descriptionFr": "Fais Tombs of Amascut (150 -> 300+ invocation) avec Zamorakian hasta, Bowfa, Trident of the swamp et BGS pour Thread of Elidinis, Osmumten's fang et Lightbearer.",
+      "titleNl": "Start Tombs of Amascut (ToA) voor Thread, Fang, Lightbearer & Jewel of the sun",
+      "descriptionNl": "Doe Tombs of Amascut (150 -> 300+ invocation) met Zamorakian hasta, Bowfa, Trident of the swamp en BGS voor Thread of Elidinis, Osmumten's fang en Lightbearer.",
+      "titleJa": "Tombs of Amascut (ToA) で Thread・Fang・Lightbearer・Jewel of the sun を入手する",
+      "descriptionJa": "Zamorakian hasta・Bowfa・Trident of the swamp・BGS を持って Tombs of Amascut (150 -> 300+) に挑戦し、Thread of Elidinis・Osmumten's fang・Lightbearer を獲得する。"
+    },
+    {
+      "id": "ch19_toa_purples",
+      "orderIndex": 293,
+      "chapterId": "ch19",
+      "chapterNumber": 19,
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
+      "subsectionTitle": "Tombs of Amascut (Masori, Elidinis' Ward & Tumeken's Shadow)",
+      "title": "Grind ToA Experts for full Masori armour, Elidinis' ward & Tumeken's shadow",
+      "titlePt": "Farme ToA Expert para Masori completa, Elidinis' ward e Tumeken's shadow.",
+      "titleEs": "Farmea ToA Expert por Masori completa, Elidinis' ward y Tumeken's shadow.",
+      "titleDe": "Farme ToA Experts für komplettes Masori, Elidinis' ward & Tumeken's shadow",
+      "titleFr": "Farme ToA Expert pour Masori complet, Elidinis' ward & Tumeken's shadow",
+      "titleNl": "Farm ToA Experts voor volledige Masori, Elidinis' ward & Tumeken's shadow",
+      "titleJa": "ToA Expert で Masori 一式・Elidinis' ward・Tumeken's shadow を狙う",
+      "description": "Push Expert-mode Tombs of Amascut (300–400+ invocation) with Osmumten's fang, Lightbearer, and Keris partisan of the sun to complete full Masori armour (Masori mask, Masori body, Masori chaps — fortify with Armadyl components), Elidinis' ward, and Tumeken's shadow.",
+      "descriptionPt": "Avance para Tombs of Amascut Expert (300–400+ invocation) com Osmumten's fang, Lightbearer e Keris partisan of the sun para completar toda a armadura Masori (mask, body, chaps), Elidinis' ward e Tumeken's shadow.",
+      "descriptionEs": "Haz Tombs of Amascut Expert (300–400+) para conseguir Masori completa (mask, body, chaps), Elidinis' ward y Tumeken's shadow.",
+      "descriptionDe": "Spiele Expert-ToA (300–400+ Invocation) für komplettes Masori (Mask, Body, Chaps), Elidinis' ward und Tumeken's shadow.",
+      "descriptionFr": "Enchaîne ToA Expert (300–400+) pour compléter l'armure Masori (mask, body, chaps), Elidinis' ward et Tumeken's shadow.",
+      "descriptionNl": "Doe Expert ToA (300–400+ invocation) voor volledige Masori (mask, body, chaps), Elidinis' ward en Tumeken's shadow.",
+      "descriptionJa": "Expert モードの ToA (300–400+) を周回し、Masori 防具一式・Elidinis' ward・Tumeken's shadow を獲得する。",
+      "objective": "Grind ToA Experts for full Masori armour, Elidinis' ward & Tumeken's shadow",
+      "stepType": "BOSS_PVM",
+      "location": "Necropolis (ToA Purples)",
+      "coordinates": {
+        "x": 3358,
+        "y": 9120,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Masori mask",
+          "itemId": 27226,
+          "altItemIds": [
+            27235
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Masori body",
+          "itemId": 27229,
+          "altItemIds": [
+            27238
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Masori chaps",
+          "itemId": 27232,
+          "altItemIds": [
+            27241
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Elidinis' ward",
+          "itemId": 25985,
+          "altItemIds": [
+            27251,
+            27253
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Tumeken's shadow",
+          "itemId": 27275,
+          "altItemIds": [
+            27277
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "Beneath Cursed Sands"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch19_toa"
+      ],
+      "subObjectives": [
+        {
+          "id": "toa_masori_mask",
+          "description": "Masori mask",
+          "itemId": 27226,
+          "altItemIds": [
+            27235
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        },
+        {
+          "id": "toa_masori_body",
+          "description": "Masori body",
+          "itemId": 27229,
+          "altItemIds": [
+            27238
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        },
+        {
+          "id": "toa_masori_chaps",
+          "description": "Masori chaps",
+          "itemId": 27232,
+          "altItemIds": [
+            27241
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        },
+        {
+          "id": "toa_ward",
+          "description": "Elidinis' ward",
+          "itemId": 25985,
+          "altItemIds": [
+            27251,
+            27253
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "toa_shadow",
+          "description": "Tumeken's shadow",
+          "itemId": 27275,
+          "altItemIds": [
+            27277
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
         }
       ],
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
       "nextStepId": "ch19_cox",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
-      "notes": "",
-      "titleDe": "Starte Tombs of Amascut (ToA) für Thread, Fang & Lightbearer",
-      "descriptionDe": "Spiele Tombs of Amascut (150 -> 300+ Invocation) mit Zamorakian hasta, Bowfa, Trident of the swamp und BGS für Thread of Elidinis, Osmumten's fang und Lightbearer.",
-      "titleFr": "Lance Tombs of Amascut (ToA) pour Thread, Fang & Lightbearer",
-      "descriptionFr": "Fais Tombs of Amascut (150 -> 300+ invocation) avec Zamorakian hasta, Bowfa, Trident of the swamp et BGS pour Thread of Elidinis, Osmumten's fang et Lightbearer.",
-      "titleNl": "Start Tombs of Amascut (ToA) voor Thread, Fang & Lightbearer",
-      "descriptionNl": "Doe Tombs of Amascut (150 -> 300+ invocation) met Zamorakian hasta, Bowfa, Trident of the swamp en BGS voor Thread of Elidinis, Osmumten's fang en Lightbearer.",
-      "titleJa": "Tombs of Amascut (ToA) で Thread・Fang・Lightbearer を入手する",
-      "descriptionJa": "Zamorakian hasta・Bowfa・Trident of the swamp・BGS を持って Tombs of Amascut (150 -> 300+) に挑戦し、Thread of Elidinis・Osmumten's fang・Lightbearer を獲得する。"
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Tombs_of_Amascut",
+      "notes": "Fortified Masori (f), Elidinis' ward (f)/(or), and uncharged Tumeken's shadow are automatically recognized."
     },
     {
       "id": "ch19_cox",
-      "orderIndex": 283,
+      "orderIndex": 294,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
@@ -16770,7 +18466,7 @@
       "descriptionEs": "Haz Chambers of Xeric para Dexterous prayer scroll (Rigour), Arcane prayer scroll (Augury) y equipo endgame.",
       "objective": "Enter Chambers of Xeric (CoX) for Rigour & Augury prayer scrolls",
       "stepType": "BOSS_PVM",
-      "location": "Mount Quidamortem (Chambers of Xeric)",
+      "location": "Mount Quidamortem (CoX Prayers)",
       "coordinates": {
         "x": 1254,
         "y": 3558,
@@ -16786,26 +18482,32 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch19_toa"
+        "ch19_toa_purples"
       ],
       "subObjectives": [
         {
           "id": "cox_rigour",
           "description": "Dexterous prayer scroll (Rigour)",
           "varbitId": 5451,
-          "minValue": 1
+          "minValue": 1,
+          "displayItemId": 21034,
+          "gearCategory": "RANGED",
+          "badgeLabel": "Upgrade"
         },
         {
           "id": "cox_augury",
           "description": "Arcane prayer scroll (Augury)",
           "varbitId": 5452,
-          "minValue": 1
+          "minValue": 1,
+          "displayItemId": 21079,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "Upgrade"
         }
       ],
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch19_tob",
+      "nextStepId": "ch19_cox_purples",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
       "titleDe": "Starte Chambers of Xeric (CoX) für Rigour & Augury",
@@ -16818,19 +18520,295 @@
       "descriptionJa": "Chambers of Xeric (ソロまたはチーム) を周回し、Dexterous prayer scroll (Rigour) と Arcane prayer scroll (Augury) を入手する。"
     },
     {
+      "id": "ch19_cox_purples",
+      "orderIndex": 295,
+      "chapterId": "ch19",
+      "chapterNumber": 19,
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
+      "subsectionTitle": "Chambers of Xeric (Ancestral, D Claws & DHCB)",
+      "title": "Grind Chambers of Xeric (CoX) for Ancestral, Dragon claws, DHCB & Twisted buckler",
+      "titlePt": "Farme Chambers of Xeric (CoX) para Ancestral, Dragon claws, DHCB e Twisted buckler.",
+      "titleEs": "Farmea Chambers of Xeric (CoX) por Ancestral, Dragon claws, DHCB y Twisted buckler.",
+      "titleDe": "Farme Chambers of Xeric (CoX) für Ancestral, Dragon claws, DHCB & Twisted buckler",
+      "titleFr": "Farme Chambers of Xeric (CoX) pour Ancestral, Dragon claws, DHCB & Twisted buckler",
+      "titleNl": "Farm Chambers of Xeric (CoX) voor Ancestral, Dragon claws, DHCB & Twisted buckler",
+      "titleJa": "Chambers of Xeric (CoX) で Ancestral・Dragon claws・DHCB・Twisted buckler を集める",
+      "description": "Continue grinding Chambers of Xeric (and Challenge Mode for Twisted kits) to complete full Ancestral robes (Ancestral hat, Ancestral robe top, Ancestral robe bottom), Dragon claws, and Dragon hunter crossbow (DHCB).",
+      "descriptionPt": "Continue farmando Chambers of Xeric para completar o set completo de Ancestral robes (Ancestral hat, Ancestral robe top e Ancestral robe bottom), Dragon claws e Dragon hunter crossbow (DHCB).",
+      "descriptionEs": "Continúa haciendo Chambers of Xeric para conseguir el set completo de Ancestral robes, Dragon claws y Dragon hunter crossbow (DHCB).",
+      "descriptionDe": "Farme weiter Chambers of Xeric für das komplette Ancestral-Set (Hat, Top, Bottom), Dragon claws und Dragon hunter crossbow (DHCB).",
+      "descriptionFr": "Continue Chambers of Xeric pour compléter l'armure Ancestral (hat, top, bottom), Dragon claws et Dragon hunter crossbow (DHCB).",
+      "descriptionNl": "Blijf Chambers of Xeric doen voor volledige Ancestral robes (hat, top, bottom), Dragon claws en Dragon hunter crossbow (DHCB).",
+      "descriptionJa": "Chambers of Xeric を周回し、Ancestral 防具一式 (hat・robe top・robe bottom)・Dragon claws・Dragon hunter crossbow (DHCB) を獲得する。",
+      "objective": "Grind Chambers of Xeric (CoX) for Ancestral, Dragon claws, DHCB & Twisted buckler",
+      "stepType": "BOSS_PVM",
+      "location": "Mount Quidamortem (CoX Purples)",
+      "coordinates": {
+        "x": 1254,
+        "y": 3558,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Ancestral hat",
+          "itemId": 21018,
+          "altItemIds": [
+            24664
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Ancestral robe top",
+          "itemId": 21021,
+          "altItemIds": [
+            24666
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Ancestral robe bottom",
+          "itemId": 21024,
+          "altItemIds": [
+            24668
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "name": "Dragon claws",
+          "itemId": 13652,
+          "altItemIds": [
+            26708,
+            28039
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Dragon hunter crossbow",
+          "itemId": 21012,
+          "altItemIds": [
+            25916,
+            25918
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Twisted buckler",
+          "itemId": 21000,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch19_cox"
+      ],
+      "subObjectives": [
+        {
+          "id": "cox_ancestral_hat",
+          "description": "Ancestral hat",
+          "itemId": 21018,
+          "altItemIds": [
+            24664
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "cox_ancestral_top",
+          "description": "Ancestral robe top",
+          "itemId": 21021,
+          "altItemIds": [
+            24666
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "cox_ancestral_bottom",
+          "description": "Ancestral robe bottom",
+          "itemId": 21024,
+          "altItemIds": [
+            24668
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
+        },
+        {
+          "id": "cox_dclaws",
+          "description": "Dragon claws",
+          "itemId": 13652,
+          "altItemIds": [
+            26708,
+            28039
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "cox_dhcb",
+          "description": "Dragon hunter crossbow (DHCB)",
+          "itemId": 21012,
+          "altItemIds": [
+            25916,
+            25918
+          ],
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        },
+        {
+          "id": "cox_buckler",
+          "description": "Twisted buckler",
+          "itemId": 21000,
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch19_cox_megarares",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Chambers_of_Xeric",
+      "notes": "Twisted Ancestral kits, DHCB (t)/(b), and Dragon claws (or) are automatically recognized."
+    },
+    {
+      "id": "ch19_cox_megarares",
+      "orderIndex": 296,
+      "chapterId": "ch19",
+      "chapterNumber": 19,
+      "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
+      "subsectionTitle": "Chambers of Xeric (Mega-rares: TBow, Elder Maul & Kodai)",
+      "title": "Chase CoX Mega-rares: Twisted bow, Elder maul & Kodai wand",
+      "titlePt": "Conquiste os Mega-rares de CoX: Twisted bow, Elder maul e Kodai wand.",
+      "titleEs": "Consigue los Mega-raros de CoX: Twisted bow, Elder maul y Kodai wand.",
+      "titleDe": "Jage CoX Mega-rares: Twisted bow, Elder maul & Kodai wand",
+      "titleFr": "Chasse les Mega-rares de CoX : Twisted bow, Elder maul & Kodai wand",
+      "titleNl": "Jaag op CoX Mega-rares: Twisted bow, Elder maul & Kodai wand",
+      "titleJa": "CoX メガレア (Twisted bow・Elder maul・Kodai wand) を獲得する",
+      "description": "Complete the iconic Chambers of Xeric Mega-rare table: Twisted bow (BiS Ranged against high-Magic bosses), Elder maul (35% Defence-draining spec weapon), and Kodai wand (combine Kodai insignia with your Master wand).",
+      "descriptionPt": "Complete a tabela de Mega-rares de Chambers of Xeric: Twisted bow (BiS Ranged contra bosses de Magic alto), Elder maul (spec de -35% Defence) e Kodai wand (combine Kodai insignia com sua Master wand).",
+      "descriptionEs": "Completa los Mega-raros de Chambers of Xeric: Twisted bow, Elder maul y Kodai wand (Kodai insignia + Master wand).",
+      "descriptionDe": "Vervollständige die CoX Mega-rares: Twisted bow, Elder maul und Kodai wand (Kodai insignia + Master wand).",
+      "descriptionFr": "Complète les Mega-rares de Chambers of Xeric : Twisted bow, Elder maul et Kodai wand (Kodai insignia + Master wand).",
+      "descriptionNl": "Voltooi de CoX Mega-rares: Twisted bow, Elder maul en Kodai wand (Kodai insignia + Master wand).",
+      "descriptionJa": "Chambers of Xeric のメガレア枠 Twisted bow・Elder maul・Kodai wand (Master wand + Kodai insignia) を揃える。",
+      "objective": "Chase CoX Mega-rares: Twisted bow, Elder maul & Kodai wand",
+      "stepType": "BOSS_PVM",
+      "location": "Mount Quidamortem (CoX Mega-rares)",
+      "coordinates": {
+        "x": 1254,
+        "y": 3558,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Twisted bow",
+          "itemId": 20997,
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "RANGED"
+        },
+        {
+          "name": "Elder maul",
+          "itemId": 21003,
+          "altItemIds": [
+            27100
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MELEE"
+        },
+        {
+          "name": "Kodai wand",
+          "itemId": 21006,
+          "altItemIds": [
+            23626
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch19_cox_purples"
+      ],
+      "subObjectives": [
+        {
+          "id": "cox_tbow",
+          "description": "Twisted bow",
+          "itemId": 20997,
+          "quantity": 1,
+          "gearCategory": "RANGED"
+        },
+        {
+          "id": "cox_elder_maul",
+          "description": "Elder maul",
+          "itemId": 21003,
+          "altItemIds": [
+            27100
+          ],
+          "quantity": 1,
+          "gearCategory": "MELEE"
+        },
+        {
+          "id": "cox_kodai",
+          "description": "Kodai wand (Kodai insignia + Master wand)",
+          "itemId": 21006,
+          "altItemIds": [
+            23626
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch19_tob",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Chambers_of_Xeric",
+      "notes": "Owning Kodai wand automatically marks Master wand obtained on the Gear Progression Map."
+    },
+    {
       "id": "ch19_tob",
-      "orderIndex": 284,
+      "orderIndex": 297,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Theatre of Blood (ToB)",
-      "title": "Enter Theatre of Blood (ToB) for Avernic defender hilt & endgame gear",
-      "titlePt": "Entre em Theatre of Blood (ToB) por Avernic defender hilt e gear endgame.",
-      "titleEs": "Entra a Theatre of Blood (ToB) por Avernic defender hilt y equipo endgame.",
+      "title": "Enter Theatre of Blood (ToB) for Avernic defender, Scythe of vitur & Sanguinesti staff",
+      "titlePt": "Entre em Theatre of Blood (ToB) por Avernic defender, Scythe of vitur e Sanguinesti staff.",
+      "titleEs": "Entra a Theatre of Blood (ToB) por Avernic defender, Scythe of vitur y Sanguinesti staff.",
       "description": "Team up for Theatre of Blood with Elite Void/Bandos, Tentacle whip/Blade, Bowfa/Blowpipe, and BGS/DWH to earn your Avernic defender hilt and chase Scythe of vitur / Sanguinesti staff.",
       "descriptionPt": "Monte grupo para Theatre of Blood com Elite Void/Bandos, Tentacle whip, Bowfa/Blowpipe e BGS/DWH para pegar Avernic defender hilt e buscar Scythe of vitur / Sanguinesti staff.",
       "descriptionEs": "Haz Theatre of Blood en equipo para obtener Avernic defender hilt y buscar Scythe of vitur / Sanguinesti staff.",
-      "objective": "Enter Theatre of Blood (ToB) for Avernic defender hilt & endgame gear",
+      "objective": "Enter Theatre of Blood (ToB) for Avernic defender, Scythe of vitur & Sanguinesti staff",
       "stepType": "BOSS_PVM",
       "location": "Ver Sinhaza (Theatre of Blood)",
       "coordinates": {
@@ -16848,7 +18826,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch19_cox"
+        "ch19_cox_megarares"
       ],
       "subObjectives": [
         {
@@ -16877,6 +18855,18 @@
             25741
           ],
           "quantity": 1
+        },
+        {
+          "id": "tob_sang",
+          "description": "Sanguinesti staff",
+          "itemId": 22323,
+          "altItemIds": [
+            22481,
+            25731,
+            25733
+          ],
+          "quantity": 1,
+          "gearCategory": "MAGIC"
         }
       ],
       "completionCondition": {
@@ -16885,18 +18875,18 @@
       "nextStepId": "ch19_tfa",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
-      "titleDe": "Starte Theatre of Blood (ToB) für Avernic defender hilt & Endgame-Gear",
+      "titleDe": "Starte Theatre of Blood (ToB) für Avernic defender, Scythe of vitur & Sanguinesti staff",
       "descriptionDe": "Spiele Theatre of Blood im Team für Avernic defender hilt sowie Endgame-Waffen wie Scythe of vitur und Sanguinesti staff.",
-      "titleFr": "Lance Theatre of Blood (ToB) pour Avernic defender hilt & gear endgame",
+      "titleFr": "Lance Theatre of Blood (ToB) pour Avernic defender, Scythe of vitur & Sanguinesti staff",
       "descriptionFr": "Fais Theatre of Blood en équipe pour obtenir l'Avernic defender hilt et viser Scythe of vitur / Sanguinesti staff.",
-      "titleNl": "Start Theatre of Blood (ToB) voor Avernic defender hilt & endgame gear",
+      "titleNl": "Start Theatre of Blood (ToB) voor Avernic defender, Scythe of vitur & Sanguinesti staff",
       "descriptionNl": "Doe Theatre of Blood in een team om Avernic defender hilt te halen en te jagen op Scythe of vitur / Sanguinesti staff.",
-      "titleJa": "Theatre of Blood (ToB) で Avernic defender hilt & 終盤装備を狙う",
+      "titleJa": "Theatre of Blood (ToB) で Avernic defender・Scythe of vitur・Sanguinesti staff を狙う",
       "descriptionJa": "チームで Theatre of Blood に挑戦し、Avernic defender hilt や Scythe of vitur・Sanguinesti staff を目指す。"
     },
     {
       "id": "ch19_tfa",
-      "orderIndex": 285,
+      "orderIndex": 298,
       "chapterId": "ch19",
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
@@ -16932,9 +18922,12 @@
       "subObjectives": [
         {
           "id": "tfa_zeal",
-          "description": "Horn of Bran (Zeal prayer)",
+          "description": "Zeal prayer (Horn of Bran)",
           "varbitId": 16578,
-          "minValue": 1
+          "minValue": 1,
+          "displayItemId": 34679,
+          "gearCategory": "MELEE",
+          "badgeLabel": "Upgrade"
         },
         {
           "id": "tfa_ascension",

@@ -1,6 +1,8 @@
 package com.mootrius.ironmanhelper.ui;
 
 import com.mootrius.ironmanhelper.IronmanHelperConfig;
+import com.mootrius.ironmanhelper.gear.GearProgressionPanel;
+import com.mootrius.ironmanhelper.gear.GearProgressionService;
 import com.mootrius.ironmanhelper.guide.GuideManager;
 import com.mootrius.ironmanhelper.guide.StepManager;
 import com.mootrius.ironmanhelper.i18n.GuideLanguage;
@@ -34,7 +36,9 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
+import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -87,6 +91,7 @@ public class IronmanHelperPanel extends PluginPanel
 	private static final String VIEW_GUIDE = "GUIDE";
 	private static final String VIEW_PREP = "PREP";
 	private static final String VIEW_SYNC = "SYNC";
+	private static final String VIEW_GEAR = "GEAR";
 	private static final String VIEW_ABOUT = "ABOUT";
 
 	private static final Color COLOR_COMPLETE = new Color(90, 215, 115);
@@ -141,7 +146,12 @@ public class IronmanHelperPanel extends PluginPanel
 	private final JButton tabGuideBtn = new JButton("Guia");
 	private final JButton tabPrepBtn = new JButton("Prep");
 	private final JButton tabSyncBtn = new JButton("Sync");
+	private final JButton tabGearBtn = new JButton("Gear");
 	private final JButton tabAboutBtn = new JButton("Sobre");
+
+	private final GearProgressionPanel gearPanel;
+	private final Map<String, JPanel> stepRowComponents = new HashMap<>();
+	private String inspectedStepId;
 
 	// Quest Helper handoff banner
 	private final JPanel handoffBanner = new JPanel(new BorderLayout(0, 4));
@@ -242,6 +252,18 @@ public class IronmanHelperPanel extends PluginPanel
 		QuestCompatibilityService compatibilityService,
 		IronmanHelperConfig config)
 	{
+		this(guideManager, stepManager, progressManager, profileManager, compatibilityService, config, null);
+	}
+
+	public IronmanHelperPanel(
+		GuideManager guideManager,
+		StepManager stepManager,
+		ProgressManager progressManager,
+		AccountProfileManager profileManager,
+		QuestCompatibilityService compatibilityService,
+		IronmanHelperConfig config,
+		GearProgressionService gearProgressionService)
+	{
 		super(false);
 		this.guideManager = guideManager;
 		this.stepManager = stepManager;
@@ -250,6 +272,18 @@ public class IronmanHelperPanel extends PluginPanel
 		this.compatibilityService = compatibilityService;
 		this.compactModeLocal = config != null && config.compactMode();
 		this.currentLanguage = (config != null && config.language() != null) ? config.language() : GuideLanguage.PT_BR;
+		this.gearPanel = new GearProgressionPanel(gearProgressionService);
+		this.gearPanel.setCallbacks(
+			this::inspectGuideStep,
+			() -> {
+				if (gearProgressionService != null)
+				{
+					gearProgressionService.refreshState();
+					this.gearPanel.refreshView();
+					showStatusMessage(t("gear.refreshed"));
+				}
+			}
+		);
 
 		setLayout(new BorderLayout());
 		setBackground(ColorScheme.DARK_GRAY_COLOR);
@@ -276,6 +310,7 @@ public class IronmanHelperPanel extends PluginPanel
 		viewContainer.add(buildGuideView(), VIEW_GUIDE);
 		viewContainer.add(buildPrepView(), VIEW_PREP);
 		viewContainer.add(buildSyncView(), VIEW_SYNC);
+		viewContainer.add(gearPanel, VIEW_GEAR);
 		viewContainer.add(buildAboutView(), VIEW_ABOUT);
 
 		FixedWidthPanel scrollHost = new FixedWidthPanel(new BorderLayout());
@@ -349,6 +384,58 @@ public class IronmanHelperPanel extends PluginPanel
 		switchView(VIEW_ABOUT);
 	}
 
+	public void showGearTab()
+	{
+		switchView(VIEW_GEAR);
+	}
+
+	public List<JButton> getTabButtonsInOrder()
+	{
+		return Arrays.asList(tabGuideBtn, tabPrepBtn, tabSyncBtn, tabGearBtn, tabAboutBtn);
+	}
+
+	public void refreshGearView()
+	{
+		SwingUtilities.invokeLater(gearPanel::refreshView);
+	}
+
+	/**
+	 * Navigates to the Guide tab, expands the chapter containing {@code stepId}, highlights
+	 * the target step row, and scrolls it into view — strictly WITHOUT mutating AccountProgress.
+	 */
+	public void inspectGuideStep(String stepId)
+	{
+		if (stepId == null || stepId.isEmpty())
+		{
+			return;
+		}
+		SwingUtilities.invokeLater(() -> {
+			GuideStep target = guideManager.getStepById(stepId).orElse(null);
+			if (target == null)
+			{
+				return;
+			}
+			this.inspectedStepId = target.getId();
+			searchField.setText("");
+			if (filterCombo.getSelectedIndex() != 0)
+			{
+				filterCombo.setSelectedIndex(0);
+			}
+			expandedChapterIds.add(target.getChapterId());
+			lastAccordionFingerprint = "";
+			switchView(VIEW_GUIDE);
+			refreshAllViews();
+			showStatusMessage(t("gear.navigated_step") + target.getOrderIndex() + ". " + target.getLocalizedTitle(currentLanguage));
+			SwingUtilities.invokeLater(() -> {
+				JPanel row = stepRowComponents.get(target.getId());
+				if (row != null)
+				{
+					row.scrollRectToVisible(row.getBounds());
+				}
+			});
+		});
+	}
+
 	public void setLanguage(GuideLanguage language)
 	{
 		if (language == null)
@@ -408,11 +495,14 @@ public class IronmanHelperPanel extends PluginPanel
 		tabGuideBtn.setFont(small);
 		tabPrepBtn.setFont(small);
 		tabSyncBtn.setFont(small);
+		tabGearBtn.setFont(small);
 		tabAboutBtn.setFont(small);
 		tabGuideBtn.setText(t("tab.guide"));
 		tabPrepBtn.setText(t("tab.prep"));
 		tabSyncBtn.setText(t("tab.sync"));
+		tabGearBtn.setText(t("tab.gear"));
 		tabAboutBtn.setText(t("tab.about"));
+		gearPanel.setLanguage(currentLanguage);
 		handoffTitleArea.setFont(bold);
 		handoffMessageArea.setFont(small);
 		handoffCopyBtn.setFont(small);
@@ -523,6 +613,7 @@ public class IronmanHelperPanel extends PluginPanel
 		SwingUtilities.invokeLater(() -> {
 			this.compactModeLocal = compact;
 			compactToggle.setSelected(compact);
+			gearPanel.setCompactMode(compact);
 			refreshAllViews();
 		});
 	}
@@ -579,6 +670,7 @@ public class IronmanHelperPanel extends PluginPanel
 		compactToggle.setBorder(null);
 		compactToggle.addActionListener(e -> {
 			compactModeLocal = compactToggle.isSelected();
+			gearPanel.setCompactMode(compactModeLocal);
 			refreshAllViews();
 		});
 		accountRow.add(compactToggle, BorderLayout.EAST);
@@ -701,22 +793,25 @@ public class IronmanHelperPanel extends PluginPanel
 
 	private JPanel buildTabBar()
 	{
-		JPanel bar = new JPanel(new GridLayout(1, 4, 3, 0));
+		JPanel bar = new JPanel(new GridLayout(1, 5, 2, 0));
 		bar.setBackground(ColorScheme.DARK_GRAY_COLOR);
 
 		styleTabButton(tabGuideBtn, true);
 		styleTabButton(tabPrepBtn, false);
 		styleTabButton(tabSyncBtn, false);
+		styleTabButton(tabGearBtn, false);
 		styleTabButton(tabAboutBtn, false);
 
 		tabGuideBtn.addActionListener(e -> switchView(VIEW_GUIDE));
 		tabPrepBtn.addActionListener(e -> switchView(VIEW_PREP));
 		tabSyncBtn.addActionListener(e -> switchView(VIEW_SYNC));
+		tabGearBtn.addActionListener(e -> switchView(VIEW_GEAR));
 		tabAboutBtn.addActionListener(e -> switchView(VIEW_ABOUT));
 
 		bar.add(tabGuideBtn);
 		bar.add(tabPrepBtn);
 		bar.add(tabSyncBtn);
+		bar.add(tabGearBtn);
 		bar.add(tabAboutBtn);
 		return bar;
 	}
@@ -728,10 +823,15 @@ public class IronmanHelperPanel extends PluginPanel
 		styleTabButton(tabGuideBtn, VIEW_GUIDE.equals(view));
 		styleTabButton(tabPrepBtn, VIEW_PREP.equals(view));
 		styleTabButton(tabSyncBtn, VIEW_SYNC.equals(view));
+		styleTabButton(tabGearBtn, VIEW_GEAR.equals(view));
 		styleTabButton(tabAboutBtn, VIEW_ABOUT.equals(view));
 		if (VIEW_PREP.equals(view))
 		{
 			renderPreparationView(false);
+		}
+		else if (VIEW_GEAR.equals(view))
+		{
+			gearPanel.refreshView();
 		}
 		if (mainScrollPane != null)
 		{
@@ -1210,10 +1310,14 @@ public class IronmanHelperPanel extends PluginPanel
 		//    Never tears down Swing checkboxes while the user is scrolling!
 		renderChaptersAccordion(false);
 
-		// 4. Only update Prep tab when Prep tab is actually visible
+		// 4. Only update Prep / Gear tab when visible
 		if (VIEW_PREP.equals(activeView))
 		{
 			renderPreparationView(false);
+		}
+		else if (VIEW_GEAR.equals(activeView))
+		{
+			gearPanel.refreshView();
 		}
 	}
 
@@ -1462,6 +1566,7 @@ public class IronmanHelperPanel extends PluginPanel
 		final int savedScrollY = mainScrollPane != null ? mainScrollPane.getVerticalScrollBar().getValue() : 0;
 
 		chaptersAccordionPanel.removeAll();
+		stepRowComponents.clear();
 		boolean searching = !query.isEmpty();
 
 		int totalMatched = 0;
@@ -1640,6 +1745,14 @@ public class IronmanHelperPanel extends PluginPanel
 								new EmptyBorder(3, 4, 3, 4)
 							));
 						}
+						else if (step.getId().equals(inspectedStepId))
+						{
+							row.setBorder(new CompoundBorder(
+								BorderFactory.createLineBorder(COLOR_ACTIVE_TITLE, 1),
+								new EmptyBorder(2, 3, 2, 3)
+							));
+						}
+						stepRowComponents.put(step.getId(), row);
 						stepsBody.add(row);
 					}
 				}
@@ -1998,7 +2111,11 @@ public class IronmanHelperPanel extends PluginPanel
 		btn.setBackground(active ? COLOR_TAB_ACTIVE : COLOR_TAB_INACTIVE);
 		btn.setForeground(active ? Color.WHITE : Color.LIGHT_GRAY);
 		btn.setFocusPainted(false);
-		btn.setMargin(new Insets(3, 1, 3, 1));
+		btn.setMargin(new Insets(3, 0, 3, 0));
+		btn.setBorder(new CompoundBorder(
+			BorderFactory.createLineBorder(active ? COLOR_ACCENT : ColorScheme.MEDIUM_GRAY_COLOR, 1),
+			new EmptyBorder(3, 1, 3, 1)
+		));
 	}
 
 	private JButton createCompactButton(String text, Color bg)
