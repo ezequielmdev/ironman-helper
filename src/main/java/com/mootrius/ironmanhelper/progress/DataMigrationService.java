@@ -50,6 +50,25 @@ public class DataMigrationService
 		progress.getCompletedSubObjectivesSafe();
 		progress.getQuestHandoffStateSafe();
 
+		// Remap relocated step IDs seamlessly without losing user progress
+		if (progress.getCompletedStepIdsSafe().remove("ch18_quest_cape"))
+		{
+			progress.getCompletedStepIdsSafe().add("ch17_quest_cape");
+			modified = true;
+		}
+		if ("ch18_quest_cape".equals(progress.getCurrentStepId()))
+		{
+			progress.setCurrentStepId("ch17_quest_cape");
+			progress.setCurrentChapterId("ch17");
+			modified = true;
+		}
+		if ("ch11_s208".equals(progress.getCurrentStepId()))
+		{
+			progress.setCurrentStepId("ch11_s209");
+			progress.setCurrentChapterId("ch11");
+			modified = true;
+		}
+
 		if (progress.getGuideVersion() == null || !progress.getGuideVersion().equals(targetGuideVersion))
 		{
 			log.info("Migrating profile '{}' from guide version '{}' to '{}'",

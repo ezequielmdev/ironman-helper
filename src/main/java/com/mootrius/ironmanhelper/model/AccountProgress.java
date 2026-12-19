@@ -16,9 +16,14 @@ import lombok.NoArgsConstructor;
 public class AccountProgress
 {
 	public static final int CURRENT_DATA_VERSION = 1;
+	public static final int CURRENT_GEAR_HISTORY_VERSION = 2;
 
 	@Builder.Default
 	private int dataVersion = CURRENT_DATA_VERSION;
+
+	// Defaults to 0 so legacy v1.0.1 profiles lacking this field migrate cleanly once on bank scan
+	@Builder.Default
+	private int gearHistoryVersion = 0;
 
 	private String guideVersion;
 	private String profileKey;

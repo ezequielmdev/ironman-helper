@@ -74,6 +74,17 @@ public class GearProgressionSyncService
 		boolean bankFresh = bankService != null && bankService.isBankFresh();
 		boolean progressDirty = false;
 
+		// One-time migration from v1.0.1 (gearHistoryVersion < 2): clear stale false-positive
+		// entries produced by non-consumed upgrade chain propagation (e.g. Zombie axe, Fighter torso)
+		// once a fresh bank scan is available so real ownership & true consumed evolutions repopulate cleanly.
+		if (loggedIn && bankFresh && progress.getGearHistoryVersion() < AccountProgress.CURRENT_GEAR_HISTORY_VERSION)
+		{
+			previouslyObtained.clear();
+			obtainedTimestamps.clear();
+			progress.setGearHistoryVersion(AccountProgress.CURRENT_GEAR_HISTORY_VERSION);
+			progressDirty = true;
+		}
+
 		// Pass 1: Determine acquisition state & requirement status for every node
 		Map<String, GearAcquisitionState> acqMap = new HashMap<>();
 		Map<String, Boolean> reqMap = new HashMap<>();
@@ -126,46 +137,10 @@ public class GearProgressionSyncService
 			}
 		}
 
-		// Pass 1b: Transitive upgrade inheritance — if a player owns a direct evolution/successor
-		// (e.g. Divine rune pouch -> Rune pouch, Amulet of rancour -> Amulet of torture, Avernic -> Dragon defender,
-		// Infernal cape -> Fire cape, Dizana's quiver -> Ava's assembler, ZCB -> ACB, Torva -> Bandos, Ultor -> Berserker ring,
-		// Imbued god cape -> God cape, Slayer helmet -> Black mask, DHL -> Zammy hasta), mark predecessors obtained!
-		Map<String, GearProgressionNode> byId = new HashMap<>();
-		for (GearProgressionNode node : allNodes)
-		{
-			byId.put(node.getId(), node);
-		}
-		boolean propagated = true;
-		while (propagated)
-		{
-			propagated = false;
-			for (GearProgressionNode node : allNodes)
-			{
-				GearAcquisitionState curAcq = acqMap.get(node.getId());
-				if (curAcq != null && curAcq.isObtained())
-				{
-					for (String predId : node.getPredecessorIds())
-					{
-						GearAcquisitionState predAcq = acqMap.get(predId);
-						if (predAcq != null && !predAcq.isObtained())
-						{
-							acqMap.put(predId, GearAcquisitionState.PREVIOUSLY_OBTAINED);
-							if (previouslyObtained.add(predId))
-							{
-								obtainedTimestamps.put(predId, System.currentTimeMillis());
-								progressDirty = true;
-							}
-							GearProgressionNode predNode = byId.get(predId);
-							if (predNode != null && predNode.isAlternative())
-							{
-								altGroupSatisfied.put(predNode.getAlternativeGroup(), Boolean.TRUE);
-							}
-							propagated = true;
-						}
-					}
-				}
-			}
-		}
+		// Note: Only true consumed/upgraded evolutions (handled in GearVariantRegistry) mark their
+		// consumed source item as obtained. We intentionally do NOT walk generic progression chains
+		// (e.g. Bandos -> Fighter torso, Whip -> Zombie axe) so players who skipped optional/earlier
+		// gear are never falsely marked as having obtained items they never owned.
 
 		if (progressDirty)
 		{

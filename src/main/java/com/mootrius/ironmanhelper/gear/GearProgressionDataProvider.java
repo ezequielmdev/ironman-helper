@@ -61,12 +61,13 @@ public class GearProgressionDataProvider
 		EXCLUDED_ITEM_REASONS.put(1517, "Skilling resource (Maple logs)");
 		EXCLUDED_ITEM_REASONS.put(21504, "Crafting resource (Giant seaweed)");
 		EXCLUDED_ITEM_REASONS.put(28813, "Intermediate broken drop — superseded immediately by repaired Zombie axe");
+		EXCLUDED_ITEM_REASONS.put(1381, "Starter shop staff (Staff of air) — excluded from Gear Progression Map");
 	}
 
 	// Natural OSRS upgrade paths linking ONLY items actually extracted from the guide
-	// (Also drives transitive evolution inheritance in GearProgressionSyncService — keep sidegrades branched!)
+	// (Also drives UI upgrade links — keep sidegrades branched!)
 	private static final List<List<Integer>> UPGRADE_CHAINS = Arrays.asList(
-		Arrays.asList(1381, 12658, 28585, 30634, 11907, 12932, 34725), // Magic weapons (Trident seas -> swamp -> Zorya's tome)
+		Arrays.asList(12658, 28585, 30634, 11907, 12932, 34725),       // Magic weapons (Iban -> Warped -> Twinflame -> Trident -> Swamp -> Zorya's tome)
 		Arrays.asList(12932, 22323),                                   // Trident of the swamp -> Sanguinesti staff
 		Arrays.asList(6914, 21006),                                    // Master wand -> Kodai wand
 		Arrays.asList(4587, 28810, 4151, 26219, 22325),                // Melee primary weapons (D scim -> Zombie axe -> Whip -> Fang -> Scythe)
@@ -532,7 +533,10 @@ public class GearProgressionDataProvider
 				boolean twoLargeSteps = stepChanged && mainBuffer.size() >= 4 && curStepCount >= 2;
 				// Keep every Chapter 19 Raid step in its own clean dedicated box (ToA Entry, ToA Purples, CoX Prayers, CoX Purples, CoX Mega-rares, ToB, TFA)
 				boolean separateRaidStep = stepChanged && cur.getChapterNumber() == 19;
-				if (stageChanged || chapterBigJump || sizeFull || wouldSplitStep || twoLargeSteps || separateRaidStep)
+				boolean prevOnTask = "On Task".equalsIgnoreCase(mainBuffer.get(mainBuffer.size() - 1).getBadgeLabel());
+				boolean curOnTask = "On Task".equalsIgnoreCase(cur.getBadgeLabel());
+				boolean onTaskBoundary = stepChanged && (prevOnTask != curOnTask) && cur.getStage() == GearStage.END_GAME;
+				if (stageChanged || chapterBigJump || sizeFull || wouldSplitStep || twoLargeSteps || separateRaidStep || onTaskBoundary)
 				{
 					shouldFlush = true;
 				}

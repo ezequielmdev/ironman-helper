@@ -395,7 +395,6 @@
         "ch11_s205",
         "ch11_s206",
         "ch11_s207",
-        "ch11_s208",
         "ch11_s209",
         "ch11_void_knight",
         "ch11_royal_titans"
@@ -539,21 +538,23 @@
     {
       "id": "ch17",
       "number": 17,
-      "title": "Slayer Bosses & Demonbane",
-      "titleEs": "Slayer Bosses y Demonbane",
-      "titlePt": "Slayer Bosses e Demonbane",
-      "summary": "Unlock Abyssal whip (85 Slayer), Trident of the seas (87 Slayer), While Guthix Sleeps, and Tormented Demons demonbane weapons.",
+      "title": "Slayer Bosses, Quest Cape & Thread",
+      "titleEs": "Slayer Bosses, Quest Cape y Thread",
+      "titlePt": "Slayer Bosses, Quest Cape e Thread",
+      "summary": "Unlock Abyssal whip (85 Slayer), Trident of the seas (87 Slayer), While Guthix Sleeps, Tormented Demons demonbane weapons, claim your Quest Point Cape, and grab an early Thread of Elidinis (Divine rune pouch) from entry-level ToA.",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer",
       "stepIds": [
         "ch17_whip_85",
         "ch17_trident_87",
         "ch17_wgs",
-        "ch17_td_synapses"
+        "ch17_td_synapses",
+        "ch17_quest_cape",
+        "ch17_toa_thread"
       ],
-      "titleDe": "Slayer-Bosse & Demonbane-Waffen",
-      "titleFr": "Boss Slayer & Armes Demonbane",
-      "titleNl": "Slayer-bazen & Demonbane-wapens",
-      "titleJa": "Slayer ボス & Demonbane 装備",
+      "titleDe": "Slayer-Bosse, Quest Cape & Thread",
+      "titleFr": "Boss Slayer, Quest Cape & Thread",
+      "titleNl": "Slayer-bazen, Quest Cape & Thread",
+      "titleJa": "Slayer ボス・Quest Cape・Thread",
       "stage": "LATE"
     },
     {
@@ -571,7 +572,6 @@
         "ch18_gwd",
         "ch18_araxxor",
         "ch18_hydra_dhl",
-        "ch18_quest_cape",
         "ch18_wildy_revs",
         "ch18_voidwaker",
         "ch18_yama_oathplate",
@@ -5587,12 +5587,16 @@
         {
           "name": "Archer helm",
           "itemId": 3749,
-          "quantity": 1
+          "quantity": 1,
+          "optional": true,
+          "badgeLabel": "Optional"
         },
         {
           "name": "Farseer helm",
           "itemId": 3755,
-          "quantity": 1
+          "quantity": 1,
+          "optional": true,
+          "badgeLabel": "Optional"
         }
       ],
       "skillRequirements": {},
@@ -13109,7 +13113,7 @@
           }
         ]
       },
-      "nextStepId": "ch11_s208",
+      "nextStepId": "ch11_s209",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide#Fire_Cape",
       "notes": "",
       "titlePt": "Complete TzHaar Fight Cave for Fire cape",
@@ -13126,81 +13130,8 @@
       "descriptionJa": "the TzHaar Fight Cave in Mor Ul Rek and defeat TzTok-Jad to earn your Fire cape. Bring Ancient staff + Rune pouch for Blood Burst/Blitz healing (or extra Tuna potatoes & Prayer potions). に挑戦する"
     },
     {
-      "id": "ch11_s208",
-      "orderIndex": 219,
-      "chapterId": "ch11",
-      "chapterNumber": 11,
-      "chapterTitle": "Major PvM Milestones",
-      "subsectionTitle": "Toktz-ket-xil",
-      "title": "Buy Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "description": "Equip Karamja gloves 2 and sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek for 58,500 Tokkul, then purchase the Toktz-ket-xil for extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons).",
-      "objective": "Obtain Toktz-ket-xil",
-      "stepType": "ITEM_ACQUISITION",
-      "location": "Mor Ul Rek (TzHaar City)",
-      "coordinates": {
-        "x": 2465,
-        "y": 5147,
-        "plane": 0
-      },
-      "npcs": [
-        "Daga",
-        "TzHaar-Mej-Roh",
-        "Dagannoth Rex"
-      ],
-      "objects": [],
-      "requiredItems": [
-        {
-          "name": "Chaos rune",
-          "itemId": 562,
-          "quantity": 6500,
-          "preserveForLater": false
-        }
-      ],
-      "targetItems": [
-        {
-          "name": "Toktz-ket-xil",
-          "itemId": 6524,
-          "quantity": 1
-        }
-      ],
-      "skillRequirements": {},
-      "targetSkills": {},
-      "questRequirements": [],
-      "questName": null,
-      "questHelperName": null,
-      "dependencies": [
-        "ch11_s207"
-      ],
-      "subObjectives": [],
-      "completionCondition": {
-        "type": "ITEM_OWNED",
-        "items": [
-          {
-            "itemId": 6524,
-            "name": "Toktz-ket-xil",
-            "quantity": 1
-          }
-        ]
-      },
-      "nextStepId": "ch11_s209",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide#Toktz-ket-xil",
-      "notes": "",
-      "titlePt": "Compre Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "descriptionPt": "Equip Karamja gloves 2 and sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek for 58,500 Tokkul, then purchase the Toktz-ket-xil for extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons).",
-      "titleEs": "Compra Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "descriptionEs": "Equip Karamja gloves 2 and sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek for 58,500 Tokkul, then purchase the Toktz-ket-xil for extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons).",
-      "titleDe": "Kaufe Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "descriptionDe": "Rüste Karamja gloves 2 und sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek für 58,500 Tokkul, then purchase the Toktz-ket-xil für extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons). aus",
-      "titleFr": "Achète Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "descriptionFr": "Équipe Karamja gloves 2 et sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek pour 58,500 Tokkul, then purchase the Toktz-ket-xil pour extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons).",
-      "titleNl": "Koop Toktz-ket-xil (Obsidian shield) in Mor Ul Rek",
-      "descriptionNl": "Trek Karamja gloves 2 en sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek voor 58,500 Tokkul, then purchase the Toktz-ket-xil voor extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons). aan",
-      "titleJa": "Toktz-ket-xil (Obsidian shield) in Mor Ul Rek を購入する",
-      "descriptionJa": "Karamja gloves 2 and sell 6,500 Chaos runes to TzHaar-Mej-Roh's Rune Store in Mor Ul Rek for 58,500 Tokkul, then purchase the Toktz-ket-xil for extra Ranged/Slash defence (Dagannoth Rex & Perilous Moons). を装備する"
-    },
-    {
       "id": "ch11_s209",
-      "orderIndex": 220,
+      "orderIndex": 219,
       "chapterId": "ch11",
       "chapterNumber": 11,
       "chapterTitle": "Major PvM Milestones",
@@ -13247,7 +13178,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch11_s208"
+        "ch11_s207"
       ],
       "subObjectives": [],
       "completionCondition": {
@@ -13278,7 +13209,7 @@
     },
     {
       "id": "ch11_void_knight",
-      "orderIndex": 221,
+      "orderIndex": 220,
       "chapterId": "ch11",
       "chapterNumber": 11,
       "chapterTitle": "Major PvM Milestones",
@@ -13369,7 +13300,7 @@
     },
     {
       "id": "ch11_royal_titans",
-      "orderIndex": 222,
+      "orderIndex": 221,
       "chapterId": "ch11",
       "chapterNumber": 11,
       "chapterTitle": "Major PvM Milestones",
@@ -13440,7 +13371,7 @@
     },
     {
       "id": "ch12_s210",
-      "orderIndex": 223,
+      "orderIndex": 222,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13486,7 +13417,7 @@
     },
     {
       "id": "ch12_s211",
-      "orderIndex": 224,
+      "orderIndex": 223,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13536,7 +13467,7 @@
     },
     {
       "id": "ch12_s212",
-      "orderIndex": 225,
+      "orderIndex": 224,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13585,7 +13516,7 @@
     },
     {
       "id": "ch12_s213",
-      "orderIndex": 226,
+      "orderIndex": 225,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13635,7 +13566,7 @@
     },
     {
       "id": "ch12_s214",
-      "orderIndex": 227,
+      "orderIndex": 226,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13684,7 +13615,7 @@
     },
     {
       "id": "ch12_s215",
-      "orderIndex": 228,
+      "orderIndex": 227,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13734,7 +13665,7 @@
     },
     {
       "id": "ch12_s216",
-      "orderIndex": 229,
+      "orderIndex": 228,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13786,7 +13717,7 @@
     },
     {
       "id": "ch12_s217",
-      "orderIndex": 230,
+      "orderIndex": 229,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13839,7 +13770,7 @@
     },
     {
       "id": "ch12_s218",
-      "orderIndex": 231,
+      "orderIndex": 230,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13920,7 +13851,7 @@
     },
     {
       "id": "ch12_slayer_helm",
-      "orderIndex": 232,
+      "orderIndex": 231,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -13987,7 +13918,7 @@
     },
     {
       "id": "ch12_s219",
-      "orderIndex": 233,
+      "orderIndex": 232,
       "chapterId": "ch12",
       "chapterNumber": 12,
       "chapterTitle": "Sailing & Gryphon Grind",
@@ -14061,7 +13992,7 @@
     },
     {
       "id": "ch13_s220",
-      "orderIndex": 234,
+      "orderIndex": 233,
       "chapterId": "ch13",
       "chapterNumber": 13,
       "chapterTitle": "Moons of Peril Grind",
@@ -14111,7 +14042,7 @@
     },
     {
       "id": "ch13_s221",
-      "orderIndex": 235,
+      "orderIndex": 234,
       "chapterId": "ch13",
       "chapterNumber": 13,
       "chapterTitle": "Moons of Peril Grind",
@@ -14274,7 +14205,7 @@
     },
     {
       "id": "ch14_s222",
-      "orderIndex": 236,
+      "orderIndex": 235,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14328,7 +14259,7 @@
     },
     {
       "id": "ch14_s223",
-      "orderIndex": 237,
+      "orderIndex": 236,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14382,7 +14313,7 @@
     },
     {
       "id": "ch14_s224",
-      "orderIndex": 238,
+      "orderIndex": 237,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14436,7 +14367,7 @@
     },
     {
       "id": "ch14_s225",
-      "orderIndex": 239,
+      "orderIndex": 238,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14490,7 +14421,7 @@
     },
     {
       "id": "ch14_s226",
-      "orderIndex": 240,
+      "orderIndex": 239,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14546,7 +14477,7 @@
     },
     {
       "id": "ch14_s227",
-      "orderIndex": 241,
+      "orderIndex": 240,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14600,7 +14531,7 @@
     },
     {
       "id": "ch14_s228",
-      "orderIndex": 242,
+      "orderIndex": 241,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14646,7 +14577,7 @@
     },
     {
       "id": "ch14_s229",
-      "orderIndex": 243,
+      "orderIndex": 242,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14707,7 +14638,7 @@
     },
     {
       "id": "ch14_s230",
-      "orderIndex": 244,
+      "orderIndex": 243,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14760,7 +14691,7 @@
     },
     {
       "id": "ch14_s231",
-      "orderIndex": 245,
+      "orderIndex": 244,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14816,7 +14747,7 @@
     },
     {
       "id": "ch14_s232",
-      "orderIndex": 246,
+      "orderIndex": 245,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14870,7 +14801,7 @@
     },
     {
       "id": "ch14_s233",
-      "orderIndex": 247,
+      "orderIndex": 246,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14924,7 +14855,7 @@
     },
     {
       "id": "ch14_s234",
-      "orderIndex": 248,
+      "orderIndex": 247,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -14976,7 +14907,7 @@
     },
     {
       "id": "ch14_s235",
-      "orderIndex": 249,
+      "orderIndex": 248,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15026,7 +14957,7 @@
     },
     {
       "id": "ch14_s236",
-      "orderIndex": 250,
+      "orderIndex": 249,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15072,7 +15003,7 @@
     },
     {
       "id": "ch14_s237",
-      "orderIndex": 251,
+      "orderIndex": 250,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15118,7 +15049,7 @@
     },
     {
       "id": "ch14_s238",
-      "orderIndex": 252,
+      "orderIndex": 251,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15164,7 +15095,7 @@
     },
     {
       "id": "ch14_s239",
-      "orderIndex": 253,
+      "orderIndex": 252,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15210,7 +15141,7 @@
     },
     {
       "id": "ch14_s240",
-      "orderIndex": 254,
+      "orderIndex": 253,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15256,7 +15187,7 @@
     },
     {
       "id": "ch14_s241",
-      "orderIndex": 255,
+      "orderIndex": 254,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15302,7 +15233,7 @@
     },
     {
       "id": "ch14_s242",
-      "orderIndex": 256,
+      "orderIndex": 255,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15352,7 +15283,7 @@
     },
     {
       "id": "ch14_s243",
-      "orderIndex": 257,
+      "orderIndex": 256,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15398,7 +15329,7 @@
     },
     {
       "id": "ch14_s244",
-      "orderIndex": 258,
+      "orderIndex": 257,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15444,7 +15375,7 @@
     },
     {
       "id": "ch14_s245",
-      "orderIndex": 259,
+      "orderIndex": 258,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15490,7 +15421,7 @@
     },
     {
       "id": "ch14_plank_sack",
-      "orderIndex": 260,
+      "orderIndex": 259,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15553,7 +15484,7 @@
     },
     {
       "id": "ch14_poh_83",
-      "orderIndex": 261,
+      "orderIndex": 260,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15626,7 +15557,7 @@
     },
     {
       "id": "ch14_fury_85craft",
-      "orderIndex": 262,
+      "orderIndex": 261,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15694,7 +15625,7 @@
     },
     {
       "id": "ch14_mm2",
-      "orderIndex": 263,
+      "orderIndex": 262,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15755,7 +15686,7 @@
     },
     {
       "id": "ch14_zenytes",
-      "orderIndex": 264,
+      "orderIndex": 263,
       "chapterId": "ch14",
       "chapterNumber": 14,
       "chapterTitle": "Hard Diary Sweep",
@@ -15852,7 +15783,7 @@
     },
     {
       "id": "ch15_s246",
-      "orderIndex": 265,
+      "orderIndex": 264,
       "chapterId": "ch15",
       "chapterNumber": 15,
       "chapterTitle": "Road to Prifddinas",
@@ -15901,7 +15832,7 @@
     },
     {
       "id": "ch15_s247",
-      "orderIndex": 266,
+      "orderIndex": 265,
       "chapterId": "ch15",
       "chapterNumber": 15,
       "chapterTitle": "Road to Prifddinas",
@@ -15955,7 +15886,7 @@
     },
     {
       "id": "ch15_s248",
-      "orderIndex": 267,
+      "orderIndex": 266,
       "chapterId": "ch15",
       "chapterNumber": 15,
       "chapterTitle": "Road to Prifddinas",
@@ -16009,7 +15940,7 @@
     },
     {
       "id": "ch15_s249",
-      "orderIndex": 268,
+      "orderIndex": 267,
       "chapterId": "ch15",
       "chapterNumber": 15,
       "chapterTitle": "Road to Prifddinas",
@@ -16073,7 +16004,7 @@
     },
     {
       "id": "ch16_cg_learn",
-      "orderIndex": 269,
+      "orderIndex": 268,
       "chapterId": "ch16",
       "chapterNumber": 16,
       "chapterTitle": "Corrupted Gauntlet (Bowfa)",
@@ -16124,7 +16055,7 @@
     },
     {
       "id": "ch16_bowfa_crystal",
-      "orderIndex": 270,
+      "orderIndex": 269,
       "chapterId": "ch16",
       "chapterNumber": 16,
       "chapterTitle": "Corrupted Gauntlet (Bowfa)",
@@ -16220,10 +16151,10 @@
     },
     {
       "id": "ch17_whip_85",
-      "orderIndex": 271,
+      "orderIndex": 270,
       "chapterId": "ch17",
       "chapterNumber": 17,
-      "chapterTitle": "Slayer Bosses & Demonbane",
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
       "subsectionTitle": "Abyssal Whip",
       "title": "Train 85 Slayer & obtain Abyssal whip",
       "titlePt": "Treine 85 Slayer e consiga Abyssal whip.",
@@ -16288,10 +16219,10 @@
     },
     {
       "id": "ch17_trident_87",
-      "orderIndex": 272,
+      "orderIndex": 271,
       "chapterId": "ch17",
       "chapterNumber": 17,
-      "chapterTitle": "Slayer Bosses & Demonbane",
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
       "subsectionTitle": "Trident of the Seas",
       "title": "Train 87 Slayer & obtain Trident of the seas from Cave kraken",
       "titlePt": "Treine 87 Slayer e consiga Trident of the seas em Cave kraken.",
@@ -16355,10 +16286,10 @@
     },
     {
       "id": "ch17_wgs",
-      "orderIndex": 273,
+      "orderIndex": 272,
       "chapterId": "ch17",
       "chapterNumber": 17,
-      "chapterTitle": "Slayer Bosses & Demonbane",
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
       "subsectionTitle": "Tormented Demons",
       "title": "Complete While Guthix Sleeps",
       "titlePt": "Complete a quest While Guthix Sleeps.",
@@ -16412,10 +16343,10 @@
     },
     {
       "id": "ch17_td_synapses",
-      "orderIndex": 274,
+      "orderIndex": 273,
       "chapterId": "ch17",
       "chapterNumber": 17,
-      "chapterTitle": "Slayer Bosses & Demonbane",
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
       "subsectionTitle": "Tormented Demons",
       "title": "Grind Tormented Demons for Emberlight, Scorching bow & Burning claws",
       "titlePt": "Farme Tormented Demons para Emberlight, Scorching bow e Burning claws.",
@@ -16472,7 +16403,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_ds2",
+      "nextStepId": "ch17_quest_cape",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
       "titleDe": "Farme Tormented Demons für Emberlight, Scorching bow & Burning claws",
@@ -16485,8 +16416,160 @@
       "descriptionJa": "Tormented Demons on Greater Demon tasks for 2 Tormented synapses (upgrade Arclight -> Emberlight, and craft Scorching bow — BiS for K'ril Tsutsaroth GWD & Demonic Gorillas!) and 2 Burning claw drops. を倒す"
     },
     {
-      "id": "ch18_ds2",
+      "id": "ch17_quest_cape",
+      "orderIndex": 274,
+      "chapterId": "ch17",
+      "chapterNumber": 17,
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
+      "subsectionTitle": "Quest Point Cape",
+      "title": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
+      "titlePt": "Finalize as quests restantes (DT2, Beneath Cursed Sands, etc.) e pegue a Quest point cape.",
+      "titleEs": "Termina las misiones restantes (DT2, Beneath Cursed Sands, etc.) y reclama Quest point cape.",
+      "description": "With your Bowfa, Zulrah, and God Wars upgrades ready, knock out the remaining Grandmaster & Master quests (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) and buy the Quest point cape from the Wise Old Man in Draynor Village (best Fairy Ring teleport in OSRS!).",
+      "descriptionPt": "Agora já equipado com Bowfa, Zulrah e God Wars Dungeon, conclua as últimas quests Grandmaster/Master (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) e compre sua Quest point cape no Wise Old Man em Draynor Village!",
+      "descriptionEs": "Ya equipado con Bowfa, Zulrah y God Wars, completa las misiones restantes (Desert Treasure II, Beneath Cursed Sands, etc.) y compra Quest point cape con el Wise Old Man en Draynor Village.",
+      "objective": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
+      "stepType": "ITEM_ACQUISITION",
+      "location": "Draynor Village (Wise Old Man)",
+      "coordinates": {
+        "x": 3088,
+        "y": 3254,
+        "plane": 0
+      },
+      "npcs": [
+        "Wise Old Man"
+      ],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Quest point cape",
+          "itemId": 9813,
+          "quantity": 1,
+          "preserveForLater": true
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch17_td_synapses"
+      ],
+      "subObjectives": [
+        {
+          "id": "qpc_bcs",
+          "description": "Complete Beneath Cursed Sands",
+          "quest": "BENEATH_CURSED_SANDS"
+        },
+        {
+          "id": "qpc_dt2",
+          "description": "Complete Desert Treasure II - The Fallen Empire",
+          "quest": "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+        },
+        {
+          "id": "qpc_cape",
+          "description": "Quest point cape (Wise Old Man)",
+          "itemId": 9813,
+          "quantity": 1
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch17_toa_thread",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
+      "notes": "Also completes the Lumbridge & Draynor Elite Diary Quest Cape emote task (permanent no-staff Fairy Rings!).",
+      "titleDe": "Beende übrige Quests & hole dir die Quest point cape",
+      "descriptionDe": "Schließe nach Bowfa, Zulrah und God Wars die restlichen Grandmaster-Quests ab (Desert Treasure II, Beneath Cursed Sands usw.) und kaufe die Quest point cape beim Wise Old Man in Draynor Village.",
+      "titleFr": "Termine les dernières quests et récupère la Quest point cape",
+      "descriptionFr": "Avec Bowfa, Zulrah et God Wars en main, finis les dernières quests Grandmaster (Desert Treasure II, Beneath Cursed Sands, etc.) et achète la Quest point cape au Wise Old Man à Draynor Village.",
+      "titleNl": "Voltooi resterende quests en haal je Quest point cape",
+      "descriptionNl": "Rond na Bowfa, Zulrah en God Wars de laatste Grandmaster-quests af (Desert Treasure II, Beneath Cursed Sands, enz.) en koop de Quest point cape bij de Wise Old Man in Draynor Village.",
+      "titleJa": "残りの Quest を完了して Quest point cape を入手する",
+      "descriptionJa": "Bowfa・Zulrah・God Wars 装備を揃えたら、残りの Grandmaster Quest (Desert Treasure II・Beneath Cursed Sands 等) を完了し、Draynor Village の Wise Old Man から Quest point cape を購入する。"
+    },
+    {
+      "id": "ch17_toa_thread",
       "orderIndex": 275,
+      "chapterId": "ch17",
+      "chapterNumber": 17,
+      "chapterTitle": "Slayer Bosses, Quest Cape & Thread",
+      "subsectionTitle": "Early ToA (Thread of Elidinis / Divine Rune Pouch)",
+      "title": "Run entry-level ToA (0–150 invo) for Thread of Elidinis (Divine rune pouch)",
+      "titlePt": "Faça ToA entry (0–150 invo) cedo para pegar o Thread of Elidinis (Divine rune pouch).",
+      "titleEs": "Haz ToA entry (0–150 invo) temprano por Thread of Elidinis (Divine rune pouch).",
+      "titleDe": "Spiele frühes Entry-ToA (0–150 Invo) für Thread of Elidinis (Divine rune pouch)",
+      "titleFr": "Fais du ToA entry (0–150 invo) tôt pour Thread of Elidinis (Divine rune pouch)",
+      "titleNl": "Doe vroeg entry-ToA (0–150 invo) voor Thread of Elidinis (Divine rune pouch)",
+      "titleJa": "序盤の Entry ToA (0–150) で Thread of Elidinis (Divine rune pouch) を入手する",
+      "description": "Right after completing Beneath Cursed Sands, send a few fast 0–150 invocation Tombs of Amascut runs for the Thread of Elidinis (1/10 drop rate with bad-luck mitigation) to upgrade your Rune pouch into the 4-slot Divine rune pouch before Endgame bossing.",
+      "descriptionPt": "Logo após concluir Beneath Cursed Sands, faça algumas runs rápidas de ToA entry (0–150 invocation) para pegar o Thread of Elidinis (drop 1/10 com proteção contra azar) e evoluir sua Rune pouch para Divine rune pouch (4 slots) antes do Endgame.",
+      "descriptionEs": "Justo tras Beneath Cursed Sands, haz runs rápidas de ToA (0–150) para conseguir Thread of Elidinis y mejorar tu Rune pouch a Divine rune pouch de 4 ranuras.",
+      "descriptionDe": "Direkt nach Beneath Cursed Sands spiele einige schnelle 0–150 ToA-Runs für Thread of Elidinis und werte deinen Rune pouch zum 4-Slot Divine rune pouch auf.",
+      "descriptionFr": "Juste après Beneath Cursed Sands, fais quelques runs rapides de ToA (0–150) pour obtenir Thread of Elidinis et améliorer ta Rune pouch en Divine rune pouch à 4 emplacements.",
+      "descriptionNl": "Doe direct na Beneath Cursed Sands een paar snelle 0–150 ToA-runs voor Thread of Elidinis om je Rune pouch te upgraden naar de 4-slot Divine rune pouch.",
+      "descriptionJa": "Beneath Cursed Sands 完了後、早めに Entry ToA (0–150) を数周して Thread of Elidinis を入手し、Rune pouch を 4 スロットの Divine rune pouch にアップグレードする。",
+      "objective": "Run entry-level ToA (0–150 invo) for Thread of Elidinis (Divine rune pouch)",
+      "stepType": "BOSS_PVM",
+      "location": "Necropolis (Early ToA Thread)",
+      "coordinates": {
+        "x": 3358,
+        "y": 9120,
+        "plane": 0
+      },
+      "npcs": [],
+      "objects": [],
+      "requiredItems": [],
+      "targetItems": [
+        {
+          "name": "Thread of Elidinis / Divine rune pouch",
+          "itemId": 27279,
+          "altItemIds": [
+            27281,
+            27509
+          ],
+          "quantity": 1,
+          "preserveForLater": true,
+          "gearCategory": "UTILITY",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "skillRequirements": {},
+      "targetSkills": {},
+      "questRequirements": [
+        "Beneath Cursed Sands"
+      ],
+      "questName": null,
+      "questHelperName": null,
+      "dependencies": [
+        "ch17_quest_cape"
+      ],
+      "subObjectives": [
+        {
+          "id": "toa_thread",
+          "description": "Thread of Elidinis / Divine rune pouch",
+          "itemId": 27279,
+          "altItemIds": [
+            27281,
+            27509
+          ],
+          "quantity": 1,
+          "gearCategory": "UTILITY",
+          "badgeLabel": "Upgrade"
+        }
+      ],
+      "completionCondition": {
+        "type": "SUB_OBJECTIVES"
+      },
+      "nextStepId": "ch18_ds2",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Thread_of_elidinis",
+      "notes": "Upgrading Rune pouch into Divine rune pouch requires 75 Crafting (boostable)."
+    },
+    {
+      "id": "ch18_ds2",
+      "orderIndex": 276,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16545,7 +16628,7 @@
     },
     {
       "id": "ch18_vorkath",
-      "orderIndex": 276,
+      "orderIndex": 277,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16610,7 +16693,7 @@
     },
     {
       "id": "ch18_zulrah",
-      "orderIndex": 277,
+      "orderIndex": 278,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16695,7 +16778,7 @@
     },
     {
       "id": "ch18_gwd",
-      "orderIndex": 278,
+      "orderIndex": 279,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16793,7 +16876,7 @@
     },
     {
       "id": "ch18_araxxor",
-      "orderIndex": 279,
+      "orderIndex": 280,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16899,7 +16982,7 @@
     },
     {
       "id": "ch18_hydra_dhl",
-      "orderIndex": 280,
+      "orderIndex": 281,
       "chapterId": "ch18",
       "chapterNumber": 18,
       "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
@@ -16958,7 +17041,7 @@
       "completionCondition": {
         "type": "SUB_OBJECTIVES"
       },
-      "nextStepId": "ch18_quest_cape",
+      "nextStepId": "ch18_wildy_revs",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_hunter_lance",
       "notes": "",
       "titleDe": "Erreiche 95 Slayer, besiege Alchemical Hydra & fertige Dragon hunter lance",
@@ -16969,81 +17052,6 @@
       "descriptionNl": "Bereik 95 Slayer, pak Hydra-tasks bij Konar quo Maten en versla Alchemical Hydra in Karuulm Slayer Dungeon voor Hydra's claw om met je Zamorakian hasta de Dragon hunter lance te maken.",
       "titleJa": "Slayer 95 を達成し Alchemical Hydra を倒して Dragon hunter lance を作成する",
       "descriptionJa": "Slayer 95 に到達後、Konar quo Maten から Hydra タスクを受けて Karuulm Slayer Dungeon の Alchemical Hydra から Hydra's claw を入手し、Zamorakian hasta と合成して Dragon hunter lance を作成する。"
-    },
-    {
-      "id": "ch18_quest_cape",
-      "orderIndex": 281,
-      "chapterId": "ch18",
-      "chapterNumber": 18,
-      "chapterTitle": "Endgame Bosses (GWD, Wildy, Yama, Doom, DT2 & Nex)",
-      "subsectionTitle": "Quest Point Cape",
-      "title": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
-      "titlePt": "Finalize as quests restantes (DT2, Beneath Cursed Sands, etc.) e pegue a Quest point cape.",
-      "titleEs": "Termina las misiones restantes (DT2, Beneath Cursed Sands, etc.) y reclama Quest point cape.",
-      "description": "With your Bowfa, Zulrah, and God Wars upgrades ready, knock out the remaining Grandmaster & Master quests (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) and buy the Quest point cape from the Wise Old Man in Draynor Village (best Fairy Ring teleport in OSRS!).",
-      "descriptionPt": "Agora já equipado com Bowfa, Zulrah e God Wars Dungeon, conclua as últimas quests Grandmaster/Master (Desert Treasure II, Beneath Cursed Sands, Secrets of the North, Sins of the Father, A Night at the Theatre) e compre sua Quest point cape no Wise Old Man em Draynor Village!",
-      "descriptionEs": "Ya equipado con Bowfa, Zulrah y God Wars, completa las misiones restantes (Desert Treasure II, Beneath Cursed Sands, etc.) y compra Quest point cape con el Wise Old Man en Draynor Village.",
-      "objective": "Finish remaining quests (DT2, Beneath Cursed Sands, etc.) & claim Quest point cape",
-      "stepType": "ITEM_ACQUISITION",
-      "location": "Draynor Village (Wise Old Man)",
-      "coordinates": {
-        "x": 3088,
-        "y": 3254,
-        "plane": 0
-      },
-      "npcs": [
-        "Wise Old Man"
-      ],
-      "objects": [],
-      "requiredItems": [],
-      "targetItems": [
-        {
-          "name": "Quest point cape",
-          "itemId": 9813,
-          "quantity": 1,
-          "preserveForLater": true
-        }
-      ],
-      "skillRequirements": {},
-      "targetSkills": {},
-      "questRequirements": [],
-      "questName": null,
-      "questHelperName": null,
-      "dependencies": [
-        "ch18_hydra_dhl"
-      ],
-      "subObjectives": [
-        {
-          "id": "qpc_bcs",
-          "description": "Complete Beneath Cursed Sands",
-          "quest": "BENEATH_CURSED_SANDS"
-        },
-        {
-          "id": "qpc_dt2",
-          "description": "Complete Desert Treasure II - The Fallen Empire",
-          "quest": "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
-        },
-        {
-          "id": "qpc_cape",
-          "description": "Quest point cape (Wise Old Man)",
-          "itemId": 9813,
-          "quantity": 1
-        }
-      ],
-      "completionCondition": {
-        "type": "SUB_OBJECTIVES"
-      },
-      "nextStepId": "ch18_wildy_revs",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
-      "notes": "Also completes the Lumbridge & Draynor Elite Diary Quest Cape emote task (permanent no-staff Fairy Rings!).",
-      "titleDe": "Beende übrige Quests & hole dir die Quest point cape",
-      "descriptionDe": "Schließe nach Bowfa, Zulrah und God Wars die restlichen Grandmaster-Quests ab (Desert Treasure II, Beneath Cursed Sands usw.) und kaufe die Quest point cape beim Wise Old Man in Draynor Village.",
-      "titleFr": "Termine les dernières quests et récupère la Quest point cape",
-      "descriptionFr": "Avec Bowfa, Zulrah et God Wars en main, finis les dernières quests Grandmaster (Desert Treasure II, Beneath Cursed Sands, etc.) et achète la Quest point cape au Wise Old Man à Draynor Village.",
-      "titleNl": "Voltooi resterende quests en haal je Quest point cape",
-      "descriptionNl": "Rond na Bowfa, Zulrah en God Wars de laatste Grandmaster-quests af (Desert Treasure II, Beneath Cursed Sands, enz.) en koop de Quest point cape bij de Wise Old Man in Draynor Village.",
-      "titleJa": "残りの Quest を完了して Quest point cape を入手する",
-      "descriptionJa": "Bowfa・Zulrah・God Wars 装備を揃えたら、残りの Grandmaster Quest (Desert Treasure II・Beneath Cursed Sands 等) を完了し、Draynor Village の Wise Old Man から Quest point cape を購入する。"
     },
     {
       "id": "ch18_wildy_revs",
@@ -17130,7 +17138,7 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_quest_cape"
+        "ch18_hydra_dhl"
       ],
       "subObjectives": [
         {
@@ -18216,13 +18224,13 @@
       "chapterNumber": 19,
       "chapterTitle": "Raids Entry (ToA, CoX, ToB & TFA)",
       "subsectionTitle": "Tombs of Amascut (ToA)",
-      "title": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Fang, Lightbearer & Jewel of the sun",
-      "titlePt": "Entre em Tombs of Amascut (ToA) por Thread of Elidinis, Fang, Lightbearer e Jewel of the sun.",
-      "titleEs": "Entra a Tombs of Amascut (ToA) por Thread of Elidinis, Fang, Lightbearer y Jewel of the sun.",
+      "title": "Enter Tombs of Amascut (ToA) for Osmumten's fang, Lightbearer & Jewel of the sun",
+      "titlePt": "Entre em Tombs of Amascut (ToA) por Osmumten's fang, Lightbearer e Jewel of the sun.",
+      "titleEs": "Entra a Tombs of Amascut (ToA) por Osmumten's fang, Lightbearer y Jewel of the sun.",
       "description": "With Zamorakian hasta, Bowfa, Trident of the swamp, and BGS, start running Tombs of Amascut (150 -> 300+ invocation) for Thread of Elidinis (4-slot Divine rune pouch!), Osmumten's fang, and Lightbearer.",
       "descriptionPt": "Com Zamorakian hasta, Bowfa, Trident of the swamp e BGS, comece Tombs of Amascut (150 -> 300+ invocation) para pegar Thread of Elidinis (Divine rune pouch de 4 slots!), Osmumten's fang e Lightbearer.",
       "descriptionEs": "Con Zamorakian hasta, Bowfa, Trident of the swamp y BGS, haz Tombs of Amascut por Thread of Elidinis, Osmumten's fang y Lightbearer.",
-      "objective": "Enter Tombs of Amascut (ToA) for Thread of Elidinis, Fang, Lightbearer & Jewel of the sun",
+      "objective": "Enter Tombs of Amascut (ToA) for Osmumten's fang, Lightbearer & Jewel of the sun",
       "stepType": "BOSS_PVM",
       "location": "Necropolis (ToA Entry)",
       "coordinates": {
@@ -18242,19 +18250,9 @@
       "questName": null,
       "questHelperName": null,
       "dependencies": [
-        "ch18_quest_cape"
+        "ch17_toa_thread"
       ],
       "subObjectives": [
-        {
-          "id": "toa_thread",
-          "description": "Thread of Elidinis / Divine rune pouch",
-          "itemId": 27279,
-          "altItemIds": [
-            27281,
-            27509
-          ],
-          "quantity": 1
-        },
         {
           "id": "toa_fang",
           "description": "Osmumten's fang",
@@ -18287,13 +18285,13 @@
       "nextStepId": "ch19_toa_purples",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide",
       "notes": "",
-      "titleDe": "Starte Tombs of Amascut (ToA) für Thread, Fang, Lightbearer & Jewel of the sun",
+      "titleDe": "Starte Tombs of Amascut (ToA) für Osmumten's fang, Lightbearer & Jewel of the sun",
       "descriptionDe": "Spiele Tombs of Amascut (150 -> 300+ Invocation) mit Zamorakian hasta, Bowfa, Trident of the swamp und BGS für Thread of Elidinis, Osmumten's fang und Lightbearer.",
-      "titleFr": "Lance Tombs of Amascut (ToA) pour Thread, Fang, Lightbearer & Jewel of the sun",
+      "titleFr": "Lance Tombs of Amascut (ToA) pour Osmumten's fang, Lightbearer & Jewel of the sun",
       "descriptionFr": "Fais Tombs of Amascut (150 -> 300+ invocation) avec Zamorakian hasta, Bowfa, Trident of the swamp et BGS pour Thread of Elidinis, Osmumten's fang et Lightbearer.",
-      "titleNl": "Start Tombs of Amascut (ToA) voor Thread, Fang, Lightbearer & Jewel of the sun",
+      "titleNl": "Start Tombs of Amascut (ToA) voor Osmumten's fang, Lightbearer & Jewel of the sun",
       "descriptionNl": "Doe Tombs of Amascut (150 -> 300+ invocation) met Zamorakian hasta, Bowfa, Trident of the swamp en BGS voor Thread of Elidinis, Osmumten's fang en Lightbearer.",
-      "titleJa": "Tombs of Amascut (ToA) で Thread・Fang・Lightbearer・Jewel of the sun を入手する",
+      "titleJa": "Tombs of Amascut (ToA) で Osmumten's fang・Lightbearer・Jewel of the sun を入手する",
       "descriptionJa": "Zamorakian hasta・Bowfa・Trident of the swamp・BGS を持って Tombs of Amascut (150 -> 300+) に挑戦し、Thread of Elidinis・Osmumten's fang・Lightbearer を獲得する。"
     },
     {

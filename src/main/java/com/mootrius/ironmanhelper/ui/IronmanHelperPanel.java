@@ -86,7 +86,7 @@ public class IronmanHelperPanel extends PluginPanel
 {
 	public static final String DISCORD_INVITE_URL = "https://discord.gg/Y7AAmYTDJY";
 	public static final String GITHUB_REPO_URL = "https://github.com/ezequielmdev/ironman-helper";
-	public static final String PLUGIN_VERSION = "v1.0.0";
+	public static final String PLUGIN_VERSION = "v1.0.2";
 
 	private static final String VIEW_GUIDE = "GUIDE";
 	private static final String VIEW_PREP = "PREP";

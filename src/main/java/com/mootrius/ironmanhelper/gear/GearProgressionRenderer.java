@@ -118,6 +118,9 @@ public class GearProgressionRenderer
 		// 5. Branch connectors (Optional & Alternative)
 		drawBranchConnectors(g, layout, rc);
 
+		// 5b. End Game branching tree track headers (e.g. Bosses & Slayer, Wilderness & Capes, DT2 & Nex, ToA, CoX, ToB, TFA)
+		drawTrackHeaders(g, layout);
+
 		// 6. OSRS Inventory-style gear group panels & interactive item slots
 		for (GearProgressionLayoutEngine.PlacedGroup pg : layout.getGroups())
 		{
@@ -281,6 +284,40 @@ public class GearProgressionRenderer
 		if (layout.getPathEndPoint() != null)
 		{
 			drawPathCap(g, layout.getPathEndPoint(), base);
+		}
+		if (layout.getExtraEndPoints() != null)
+		{
+			for (Point2D.Double extra : layout.getExtraEndPoints())
+			{
+				drawPathCap(g, extra, base);
+			}
+		}
+	}
+
+	private void drawTrackHeaders(Graphics2D g, GearProgressionLayoutEngine.LayoutResult layout)
+	{
+		if (layout.getTrackHeaders() == null || layout.getTrackHeaders().isEmpty())
+		{
+			return;
+		}
+		Font f = new Font(Font.SANS_SERIF, Font.BOLD, 11);
+		g.setFont(f);
+		FontMetrics fm = g.getFontMetrics();
+		for (GearProgressionLayoutEngine.TrackHeader th : layout.getTrackHeaders())
+		{
+			String txt = th.getTitle().toUpperCase();
+			int pillW = fm.stringWidth(txt) + 18;
+			int pillH = 20;
+			int px = (int) Math.round(th.getCenterX() - pillW / 2.0);
+			int py = (int) Math.round(th.getY() - pillH / 2.0);
+			Color accent = th.isRaidTrack() ? new Color(245, 165, 65) : GOLD_TITLE;
+
+			g.setColor(new Color(22, 19, 16, 238));
+			g.fillRoundRect(px, py, pillW, pillH, 9, 9);
+			g.setColor(accent);
+			g.setStroke(new BasicStroke(1.2f));
+			g.drawRoundRect(px, py, pillW, pillH, 9, 9);
+			g.drawString(txt, px + 9, py + 14);
 		}
 	}
 

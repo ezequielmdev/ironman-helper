@@ -88,6 +88,16 @@ public class GearProgressionLayoutEngine
 	}
 
 	@Data
+	@AllArgsConstructor
+	public static class TrackHeader
+	{
+		private final String title;
+		private final double centerX;
+		private final double y;
+		private final boolean raidTrack;
+	}
+
+	@Data
 	public static class LayoutResult
 	{
 		private final double width;
@@ -99,6 +109,8 @@ public class GearProgressionLayoutEngine
 		private final Path2D.Double mainSerpentinePath;
 		private final Point2D.Double pathStartPoint;
 		private final Point2D.Double pathEndPoint;
+		private final List<Point2D.Double> extraEndPoints;
+		private final List<TrackHeader> trackHeaders;
 		private final List<BranchConnector> branchConnectors;
 		private final Rectangle2D.Double legendBounds;
 	}
@@ -185,10 +197,25 @@ public class GearProgressionLayoutEngine
 			return emptyLayout();
 		}
 
-		// Split main groups into serpentine rows (max MAIN_GROUPS_PER_ROW per row, breaking cleanly on stage change)
+		// Separate Early/Mid/Late serpentine groups from End Game branching tree groups
+		List<GearGroup> serpentineMain = new ArrayList<>();
+		List<GearGroup> endgameMain = new ArrayList<>();
+		for (GearGroup mg : visibleMain)
+		{
+			if (mg.getStage() == GearStage.END_GAME)
+			{
+				endgameMain.add(mg);
+			}
+			else
+			{
+				serpentineMain.add(mg);
+			}
+		}
+
+		// Split Early/Mid/Late main groups into serpentine rows (max MAIN_GROUPS_PER_ROW per row, breaking cleanly on stage change)
 		List<List<GearGroup>> rows = new ArrayList<>();
 		List<GearGroup> currentRow = new ArrayList<>();
-		for (GearGroup mg : visibleMain)
+		for (GearGroup mg : serpentineMain)
 		{
 			boolean stageChanged = !currentRow.isEmpty() && currentRow.get(0).getStage() != mg.getStage();
 			if (currentRow.size() >= MAIN_GROUPS_PER_ROW || stageChanged)
@@ -203,17 +230,66 @@ public class GearProgressionLayoutEngine
 			rows.add(currentRow);
 		}
 
-		// Precompute dimensions of every group box
-		Map<String, double[]> boxSizes = new HashMap<>();
-		for (List<GearGroup> row : rows)
+		// Build End Game branching tree tracks (Tier 1: 3 parallel Bossing branches; Tier 2: 4 parallel Raid branches)
+		Map<String, List<GearGroup>> tier1Tracks = new LinkedHashMap<>();
+		tier1Tracks.put("Bosses & Slayer", new ArrayList<>());
+		tier1Tracks.put("Wilderness, Yama & BiS Capes", new ArrayList<>());
+		tier1Tracks.put("DT2 & Nex", new ArrayList<>());
+
+		Map<String, List<GearGroup>> tier2Tracks = new LinkedHashMap<>();
+		tier2Tracks.put("ToA", new ArrayList<>());
+		tier2Tracks.put("CoX", new ArrayList<>());
+		tier2Tracks.put("ToB", new ArrayList<>());
+		tier2Tracks.put("TFA", new ArrayList<>());
+
+		for (GearGroup eg : endgameMain)
 		{
-			for (GearGroup g : row)
+			String stepId = eg.getNodes().isEmpty() ? "" : eg.getNodes().get(0).getPrimaryStepId();
+			if (eg.getChapterNumber() >= 19 || stepId.startsWith("ch19_"))
 			{
-				boxSizes.put(g.getId(), measureGroup(g.getNodes().size(), slotW, slotH, groupHeaderH));
-				for (GearGroup br : branchesByAnchor.getOrDefault(g.getId(), Collections.emptyList()))
+				if (stepId.startsWith("ch19_toa"))
 				{
-					boxSizes.put(br.getId(), measureGroup(br.getNodes().size(), slotW, slotH, groupHeaderH));
+					tier2Tracks.get("ToA").add(eg);
 				}
+				else if (stepId.startsWith("ch19_cox"))
+				{
+					tier2Tracks.get("CoX").add(eg);
+				}
+				else if (stepId.startsWith("ch19_tob"))
+				{
+					tier2Tracks.get("ToB").add(eg);
+				}
+				else
+				{
+					tier2Tracks.get("TFA").add(eg);
+				}
+			}
+			else if (stepId.equals("ch18_wildy_revs") || stepId.equals("ch18_voidwaker")
+				|| stepId.equals("ch18_yama_oathplate") || stepId.equals("ch18_colosseum") || stepId.equals("ch18_inferno"))
+			{
+				tier1Tracks.get("Wilderness, Yama & BiS Capes").add(eg);
+			}
+			else if (stepId.equals("ch18_muspah") || stepId.equals("ch18_dt2_bosses")
+				|| stepId.equals("ch18_dt2_virtus_axe") || stepId.equals("ch18_nex"))
+			{
+				tier1Tracks.get("DT2 & Nex").add(eg);
+			}
+			else
+			{
+				tier1Tracks.get("Bosses & Slayer").add(eg);
+			}
+		}
+		tier1Tracks.entrySet().removeIf(e -> e.getValue().isEmpty());
+		tier2Tracks.entrySet().removeIf(e -> e.getValue().isEmpty());
+
+		// Precompute dimensions of every group box (serpentine + endgame tree + branches)
+		Map<String, double[]> boxSizes = new HashMap<>();
+		for (GearGroup g : visibleMain)
+		{
+			boxSizes.put(g.getId(), measureGroup(g.getNodes().size(), slotW, slotH, groupHeaderH));
+			for (GearGroup br : branchesByAnchor.getOrDefault(g.getId(), Collections.emptyList()))
+			{
+				boxSizes.put(br.getId(), measureGroup(br.getNodes().size(), slotW, slotH, groupHeaderH));
 			}
 		}
 
@@ -248,6 +324,9 @@ public class GearProgressionLayoutEngine
 			}
 			maxRowWidth = Math.max(maxRowWidth, w);
 		}
+		double tier1TotalW = computeTrackTierWidth(tier1Tracks, boxSizes, 56.0);
+		double tier2TotalW = computeTrackTierWidth(tier2Tracks, boxSizes, 48.0);
+		maxRowWidth = Math.max(maxRowWidth, Math.max(tier1TotalW, tier2TotalW));
 
 		double totalWidth = maxRowWidth + OUTER_MARGIN_X * 2.0;
 
@@ -256,6 +335,8 @@ public class GearProgressionLayoutEngine
 		Map<String, PlacedNode> placedNodesById = new LinkedHashMap<>();
 		Map<Integer, Rectangle2D.Double> chapterBounds = new LinkedHashMap<>();
 		List<BranchConnector> branchConnectors = new ArrayList<>();
+		List<TrackHeader> trackHeaders = new ArrayList<>();
+		List<Point2D.Double> extraEndPoints = new ArrayList<>();
 		Map<GearStage, double[]> stageSpan = new LinkedHashMap<>();
 
 		List<PlacedGroup> orderedMainPath = new ArrayList<>();
@@ -410,10 +491,97 @@ public class GearProgressionLayoutEngine
 			}
 
 			PlacedGroup last = orderedMainPath.get(orderedMainPath.size() - 1);
-			double endX = last.getBounds().getCenterX();
-			double endY = last.getBounds().getMaxY() + 34.0;
-			path.lineTo(endX, endY);
-			endPt = new Point2D.Double(endX, endY);
+			if (endgameMain.isEmpty())
+			{
+				double endX = last.getBounds().getCenterX();
+				double endY = last.getBounds().getMaxY() + 34.0;
+				path.lineTo(endX, endY);
+				endPt = new Point2D.Double(endX, endY);
+			}
+		}
+
+		// Layout End Game as a true branching PvM Tree (Tier 1: Bossing/Wildy/DT2&Nex; Tier 2: parallel Raids)
+		if (!endgameMain.isEmpty())
+		{
+			double endgameZoneTop = cursorY - 6.0;
+			double trunkStartX;
+			double trunkStartY;
+			if (!orderedMainPath.isEmpty())
+			{
+				PlacedGroup lastSerp = orderedMainPath.get(orderedMainPath.size() - 1);
+				trunkStartX = lastSerp.getBounds().getCenterX();
+				trunkStartY = lastSerp.getBounds().getCenterY();
+			}
+			else
+			{
+				trunkStartX = totalWidth / 2.0;
+				trunkStartY = cursorY;
+				startPt = new Point2D.Double(trunkStartX, trunkStartY);
+			}
+
+			double tier1BusY = cursorY + 34.0;
+			double leftConduitX = OUTER_MARGIN_X - 46.0;
+			double nextTierTopY = cursorY;
+
+			// Route smoothly from the last Late Game box into the End Game branching bus
+			if (!orderedMainPath.isEmpty())
+			{
+				PlacedGroup lastSerp = orderedMainPath.get(orderedMainPath.size() - 1);
+				double exitY = lastSerp.getBounds().getMaxY();
+				path.moveTo(trunkStartX, trunkStartY);
+				path.lineTo(trunkStartX, exitY + 24.0);
+				path.curveTo(trunkStartX, tier1BusY, totalWidth / 2.0, exitY + 24.0, totalWidth / 2.0, tier1BusY);
+			}
+			else
+			{
+				path.moveTo(trunkStartX, trunkStartY);
+				path.lineTo(totalWidth / 2.0, tier1BusY);
+			}
+
+			if (!tier1Tracks.isEmpty())
+			{
+				double[] tier1Span = layoutTrackTier(
+					tier1Tracks, false, tier1BusY, totalWidth, 56.0, 38.0,
+					boxSizes, spriteSize, slotW, slotH, groupHeaderH, rows.size(),
+					placedGroups, placedNodesById, chapterBounds, trackHeaders, extraEndPoints, path);
+				nextTierTopY = tier1Span[1] + 54.0;
+
+				if (!tier2Tracks.isEmpty())
+				{
+					// Route outer left conduit smoothly from Tier 1 bus down to Tier 2 Raids bus (never crossing boxes!)
+					double tier2BusY = nextTierTopY + 14.0;
+					double tier1BusLeft = Math.min(tier1Span[2], totalWidth / 2.0);
+					path.moveTo(tier1BusLeft, tier1BusY);
+					path.lineTo(leftConduitX + 18.0, tier1BusY);
+					path.quadTo(leftConduitX, tier1BusY, leftConduitX, tier1BusY + 18.0);
+					path.lineTo(leftConduitX, tier2BusY - 18.0);
+					path.quadTo(leftConduitX, tier2BusY, leftConduitX + 18.0, tier2BusY);
+
+					double[] tier2Span = layoutTrackTier(
+						tier2Tracks, true, tier2BusY, totalWidth, 48.0, 38.0,
+						boxSizes, spriteSize, slotW, slotH, groupHeaderH, rows.size() + 10,
+						placedGroups, placedNodesById, chapterBounds, trackHeaders, extraEndPoints, path);
+
+					// Connect left conduit cleanly into Tier 2 Raids bus
+					path.moveTo(leftConduitX + 18.0, tier2BusY);
+					path.lineTo(tier2Span[2], tier2BusY);
+					cursorY = tier2Span[1] + 34.0;
+				}
+				else
+				{
+					cursorY = tier1Span[1] + 34.0;
+				}
+			}
+			else if (!tier2Tracks.isEmpty())
+			{
+				double[] tier2Span = layoutTrackTier(
+					tier2Tracks, true, tier1BusY, totalWidth, 48.0, 38.0,
+					boxSizes, spriteSize, slotW, slotH, groupHeaderH, rows.size() + 10,
+					placedGroups, placedNodesById, chapterBounds, trackHeaders, extraEndPoints, path);
+				cursorY = tier2Span[1] + 34.0;
+			}
+
+			updateStageSpan(stageSpan, GearStage.END_GAME, endgameZoneTop, cursorY - 6.0);
 		}
 
 		double legendY = cursorY + 12.0;
@@ -436,9 +604,153 @@ public class GearProgressionLayoutEngine
 			path,
 			startPt,
 			endPt,
+			Collections.unmodifiableList(extraEndPoints),
+			Collections.unmodifiableList(trackHeaders),
 			Collections.unmodifiableList(branchConnectors),
 			legendBounds
 		);
+	}
+
+	private static double computeTrackTierWidth(
+		Map<String, List<GearGroup>> tracks,
+		Map<String, double[]> boxSizes,
+		double colGapX)
+	{
+		if (tracks.isEmpty())
+		{
+			return 0.0;
+		}
+		double total = 0.0;
+		int idx = 0;
+		for (List<GearGroup> col : tracks.values())
+		{
+			double colW = 140.0;
+			for (GearGroup g : col)
+			{
+				colW = Math.max(colW, boxSizes.get(g.getId())[0]);
+			}
+			total += colW;
+			if (idx > 0)
+			{
+				total += colGapX;
+			}
+			idx++;
+		}
+		return total;
+	}
+
+	/**
+	 * Places a parallel branching tier (vertical columns hanging cleanly from a shared horizontal bus).
+	 * Returns { topY, bottomY, leftmostColCenterX, rightmostColCenterX }.
+	 */
+	private static double[] layoutTrackTier(
+		Map<String, List<GearGroup>> tracks,
+		boolean raidTrack,
+		double busY,
+		double totalWidth,
+		double colGapX,
+		double boxGapY,
+		Map<String, double[]> boxSizes,
+		int spriteSize,
+		double slotW,
+		double slotH,
+		double groupHeaderH,
+		int baseRowIdx,
+		List<PlacedGroup> placedGroups,
+		Map<String, PlacedNode> placedNodesById,
+		Map<Integer, Rectangle2D.Double> chapterBounds,
+		List<TrackHeader> trackHeaders,
+		List<Point2D.Double> extraEndPoints,
+		Path2D.Double path)
+	{
+		List<String> names = new ArrayList<>(tracks.keySet());
+		double[] colWidths = new double[names.size()];
+		double tierW = 0.0;
+		for (int c = 0; c < names.size(); c++)
+		{
+			double w = 140.0;
+			for (GearGroup g : tracks.get(names.get(c)))
+			{
+				w = Math.max(w, boxSizes.get(g.getId())[0]);
+			}
+			colWidths[c] = w;
+			tierW += w;
+			if (c > 0)
+			{
+				tierW += colGapX;
+			}
+		}
+
+		double startX = (totalWidth - tierW) / 2.0;
+		double[] colCenters = new double[names.size()];
+		double cx = startX;
+		for (int c = 0; c < names.size(); c++)
+		{
+			colCenters[c] = cx + colWidths[c] / 2.0;
+			cx += colWidths[c] + colGapX;
+		}
+
+		// Horizontal tree bus spanning from leftmost column center to rightmost column center (and center hub)
+		double busLeft = Math.min(colCenters[0], totalWidth / 2.0);
+		double busRight = Math.max(colCenters[colCenters.length - 1], totalWidth / 2.0);
+		path.moveTo(busLeft, busY);
+		path.lineTo(busRight, busY);
+
+		double maxBottomY = busY + 60.0;
+		double headerY = busY + 28.0;
+		double firstBoxTopY = busY + 60.0;
+
+		for (int c = 0; c < names.size(); c++)
+		{
+			String trackName = names.get(c);
+			List<GearGroup> colGroups = tracks.get(trackName);
+			double colX = colCenters[c];
+			trackHeaders.add(new TrackHeader(trackName, colX, headerY, raidTrack));
+
+			double y = firstBoxTopY;
+			PlacedGroup prevInCol = null;
+			for (int k = 0; k < colGroups.size(); k++)
+			{
+				GearGroup g = colGroups.get(k);
+				double[] sz = boxSizes.get(g.getId());
+				double gx = colX - sz[0] / 2.0;
+				// Add extra top space if this group has a floating badge (e.g. "On Task")
+				if (g.getBadgeLabel() != null && !g.getBadgeLabel().isEmpty())
+				{
+					y += 14.0;
+				}
+				PlacedGroup pg = placeGroup(g, gx, y, sz[0], sz[1], baseRowIdx + c, true, spriteSize, slotW, slotH, groupHeaderH);
+				placedGroups.add(pg);
+				recordNodesAndChapters(pg, placedNodesById, chapterBounds);
+
+				if (prevInCol == null)
+				{
+					// Connect column top straight up to the horizontal tree bus
+					path.moveTo(colX, busY);
+					path.lineTo(colX, pg.getBounds().getCenterY());
+				}
+				else
+				{
+					// Connect sequentially ONLY within this independent track
+					path.moveTo(colX, prevInCol.getBounds().getCenterY());
+					path.lineTo(colX, pg.getBounds().getCenterY());
+				}
+
+				prevInCol = pg;
+				y += sz[1] + boxGapY;
+			}
+
+			if (prevInCol != null)
+			{
+				double capY = prevInCol.getBounds().getMaxY() + 20.0;
+				path.moveTo(colX, prevInCol.getBounds().getCenterY());
+				path.lineTo(colX, capY);
+				extraEndPoints.add(new Point2D.Double(colX, capY));
+				maxBottomY = Math.max(maxBottomY, capY + 8.0);
+			}
+		}
+
+		return new double[]{ busY, maxBottomY, colCenters[0], colCenters[colCenters.length - 1] };
 	}
 
 	private static double[] measureGroup(int itemCount, double slotW, double slotH, double headerH)
@@ -546,6 +858,8 @@ public class GearProgressionLayoutEngine
 			new Path2D.Double(),
 			null,
 			null,
+			Collections.emptyList(),
+			Collections.emptyList(),
 			Collections.emptyList(),
 			new Rectangle2D.Double(40, 340, 720, 56)
 		);

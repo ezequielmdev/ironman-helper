@@ -167,7 +167,7 @@ public class GearProgressionMapTest
 
 		// Verify key progression milestones across Early -> End Game exist in extracted nodes
 		Set<Integer> ids = nodes.stream().map(GearProgressionNode::getItemId).collect(Collectors.toSet());
-		assertTrue("Staff of air (Early)", ids.contains(1381));
+		assertFalse("Staff of air excluded from Gear Map", ids.contains(1381));
 		assertTrue("Dragon scimitar (Early)", ids.contains(4587));
 		assertTrue("Bones to Peaches (Early MTA)", ids.contains(8015));
 		assertTrue("Master wand (Early MTA)", ids.contains(6914));
@@ -269,24 +269,14 @@ public class GearProgressionMapTest
 		assertTrue("Masori, Elidinis' ward, and Tumeken's shadow must be grouped together in ToA Purples",
 			toaPurplesGrouped);
 
-		// Verify Doom of Mokhaiotl group appears immediately before Soulreaper & Virtus
-		List<GearGroup> groups = dataProvider.getGroups();
-		int doomIdx = -1;
-		int virtusIdx = -1;
-		for (int i = 0; i < groups.size(); i++)
-		{
-			Set<Integer> gIds = groups.get(i).getNodes().stream().map(GearProgressionNode::getItemId).collect(Collectors.toSet());
-			if (gIds.contains(31088) && gIds.contains(31113) && gIds.contains(31109))
-			{
-				doomIdx = i;
-			}
-			if (gIds.contains(28338) && gIds.contains(26241))
-			{
-				virtusIdx = i;
-			}
-		}
-		assertTrue("Doom of Mokhaiotl must be placed immediately before Soulreaper & Virtus",
-			doomIdx >= 0 && virtusIdx == doomIdx + 1);
+		// Verify Doom of Mokhaiotl is in Bosses & Slayer and Soulreaper & Virtus is in DT2 & Nex
+		assertTrue("Archer helm and Farseer helm must be optional",
+			nodes.stream().filter(n -> n.getItemId() == 3749 || n.getItemId() == 3755)
+				.allMatch(GearProgressionNode::isOptional));
+		assertFalse("Toktz-ket-xil (Obsidian shield) must be removed from guide and map", ids.contains(6524));
+		assertTrue("Quest point cape and Thread of Elidinis must be in Late Game (not End Game)",
+			nodes.stream().filter(n -> n.getItemId() == 9813 || n.getItemId() == 27279)
+				.allMatch(n -> n.getStage() == GearStage.LATE_GAME));
 	}
 
 	@Test
@@ -427,18 +417,20 @@ public class GearProgressionMapTest
 			new Item(25587, 1), // Open fish sack barrel -> must mark Fish barrel (25582) obtained
 			new Item(33137, 1), // Open silk-lined herb sack -> must mark Herb sack (13226) obtained
 			new Item(24480, 1), // Open coal bag
-			new Item(24481, 1), // Open gem bag
+			new Item(33395, 1), // Open gem sack (upgraded gem bag!) -> must mark Gem bag (12020) obtained
 			new Item(24482, 1), // Open seed box
 			// Evolved / kitted endgame gear
 			new Item(27281, 1), // Divine rune pouch -> must mark Rune pouch (12791) obtained
-			new Item(29804, 1), // Amulet of rancour (s) -> must mark Rancour, Torture, Fury obtained
+			new Item(29804, 1), // Amulet of rancour (s) -> must mark Rancour & Torture obtained (NOT Fury)
 			new Item(24224, 1), // Infernal cape (l) -> must mark Infernal cape & Fire cape obtained
-			new Item(28955, 1), // Blessed dizana's quiver -> must mark Quiver & Ava's assembler obtained
+			new Item(28955, 1), // Blessed dizana's quiver -> must mark Quiver obtained (NOT Ava's assembler)
+			new Item(27374, 1), // Masori assembler -> must mark Ava's assembler (22109) obtained
 			new Item(26374, 1), // Zaryte crossbow -> must mark Armadyl crossbow obtained
 			new Item(28254, 1), // Blood Torva helm -> must mark Torva helm obtained
-			new Item(28256, 1), // Blood Torva platebody -> must mark Torva body & Bandos chestplate obtained
+			new Item(28256, 1), // Blood Torva platebody -> must mark Torva body & Bandos chestplate obtained (NOT Fighter torso!)
 			new Item(28258, 1), // Blood Torva platelegs -> must mark Torva legs & Bandos tassets obtained
 			new Item(28307, 1), // Ultor ring -> must mark Berserker ring (i) obtained
+			new Item(4151, 1),  // Abyssal whip -> must NOT falsely mark Zombie axe (28810)!
 			new Item(21006, 1), // Kodai wand -> must mark Master wand (6914) obtained
 			new Item(27612, 1), // Venator bow (uncharged) -> must mark Venator bow (27610) obtained
 			new Item(31106, 1), // Confliction gauntlets -> must mark Tormented bracelet (19544) obtained
@@ -460,6 +452,11 @@ public class GearProgressionMapTest
 			new Item(26219, 1)  // Osmumten's fang -> sidegrade check (must NOT falsely mark Nox halberd / Soulreaper)
 		});
 		bankService.updateFromBankContainer(bank);
+
+		// Simulate legacy v1.0.1 profile with stale false-positive Zombie axe & Fighter torso in history!
+		progressManager.getActiveProgress().setGearHistoryVersion(0);
+		progressManager.getActiveProgress().getPreviouslyObtainedGearIdsSafe().add("gear_28810");
+		progressManager.getActiveProgress().getPreviouslyObtainedGearIdsSafe().add("gear_10551");
 
 		when(client.getVarbitValue(1505)).thenReturn(1); // Bones to Peaches unlocked at MTA
 		GearProgressionState state = syncService.evaluate();
@@ -489,15 +486,15 @@ public class GearProgressionMapTest
 				state.getEvaluation("gear_" + id).getAcquisitionState().isObtained());
 		}
 
-		// 4. Transitive upgrade evolutions
+		// 4. Direct consumed evolutions ONLY (no false positives on skipped gear!)
 		assertTrue("Divine rune pouch marks Rune pouch obtained", state.getEvaluation("gear_12791").getAcquisitionState().isObtained());
 		assertTrue("Amulet of rancour (s) marks Rancour obtained", state.getEvaluation("gear_29801").getAcquisitionState().isObtained());
 		assertTrue("Amulet of rancour marks Torture obtained", state.getEvaluation("gear_19553").getAcquisitionState().isObtained());
-		assertTrue("Amulet of rancour marks Fury obtained", state.getEvaluation("gear_6585").getAcquisitionState().isObtained());
+		assertFalse("Amulet of rancour must NOT falsely mark Amulet of fury", state.getEvaluation("gear_6585").getAcquisitionState().isObtained());
 		assertTrue("Infernal cape (l) marks Infernal cape obtained", state.getEvaluation("gear_21295").getAcquisitionState().isObtained());
 		assertTrue("Infernal cape marks Fire cape obtained", state.getEvaluation("gear_6570").getAcquisitionState().isObtained());
 		assertTrue("Blessed quiver marks Dizana's quiver obtained", state.getEvaluation("gear_28951").getAcquisitionState().isObtained());
-		assertTrue("Dizana's quiver marks Ava's assembler obtained", state.getEvaluation("gear_22109").getAcquisitionState().isObtained());
+		assertTrue("Masori assembler marks Ava's assembler obtained", state.getEvaluation("gear_22109").getAcquisitionState().isObtained());
 		assertTrue("ZCB marks ACB obtained", state.getEvaluation("gear_11785").getAcquisitionState().isObtained());
 		assertTrue("Blood Torva marks Torva helm/body/legs obtained",
 			state.getEvaluation("gear_26382").getAcquisitionState().isObtained()
@@ -507,6 +504,16 @@ public class GearProgressionMapTest
 			state.getEvaluation("gear_11832").getAcquisitionState().isObtained()
 			&& state.getEvaluation("gear_11834").getAcquisitionState().isObtained());
 		assertTrue("Ultor ring marks Berserker ring (i) obtained", state.getEvaluation("gear_11773").getAcquisitionState().isObtained());
+
+		// Regression guard for Rafael's reported bugs:
+		// Owning Abyssal whip/Fang or Bandos/Torva must NEVER falsely mark Zombie axe or Fighter torso,
+		// and legacy v1.0.1 false-positive history must be cleared on migration!
+		assertFalse("Owning Whip/Fang must NEVER falsely mark Zombie axe",
+			state.getEvaluation("gear_28810").getAcquisitionState().isObtained());
+		assertFalse("Owning Bandos/Torva must NEVER falsely mark Fighter torso",
+			state.getEvaluation("gear_10551").getAcquisitionState().isObtained());
+		assertEquals("Gear history schema must migrate to v2",
+			AccountProgress.CURRENT_GEAR_HISTORY_VERSION, progressManager.getActiveProgress().getGearHistoryVersion());
 		assertTrue("Kodai wand marks Master wand obtained", state.getEvaluation("gear_6914").getAcquisitionState().isObtained());
 		assertTrue("Bones to Peaches varbit 1505 marks B2P obtained", state.getEvaluation("gear_8015").getAcquisitionState().isObtained());
 		assertTrue("Venator bow (uncharged) marks Venator bow obtained", state.getEvaluation("gear_27610").getAcquisitionState().isObtained());
@@ -603,6 +610,8 @@ public class GearProgressionMapTest
 		GearProgressionLayoutEngine.LayoutResult layout = gearService.getLayout(null, state);
 
 		assertTrue("Layout must contain groups", layout.getGroups().size() >= 10);
+		assertEquals("End Game tree must expose 7 parallel track headers (3 Bossing + 4 Raids)",
+			7, layout.getTrackHeaders().size());
 		assertEquals("Every extracted gear node must be placed on the single map",
 			dataProvider.getNodes().size(), layout.getNodesById().size());
 

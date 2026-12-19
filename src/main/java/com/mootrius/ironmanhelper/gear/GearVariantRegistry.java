@@ -74,9 +74,9 @@ public final class GearVariantRegistry
 		// Open / closed / upgraded utility & skilling containers (players usually leave these open in bank/inv!)
 		reg(25582, 25584, 25585, 25587);           // Fish barrel + Open + Fish sack barrel (closed/open)
 		reg(13226, 24478, 33135, 33137);           // Herb sack + Open + Silk-lined herb sack (closed/open)
-		reg(12019, 24480, 25627);                  // Coal bag + Open coal bag
-		reg(12020, 24481, 25628);                  // Gem bag + Open gem bag
-		reg(13639, 24482);                         // Seed box + Open seed box
+		reg(12019, 24480, 25627);                              // Coal bag + Open coal bag
+		reg(12020, 24481, 25628, 33384, 33386, 33393, 33395);  // Gem bag + Open + Gem pouch/sack (closed/open)
+		reg(13639, 24482);                                     // Seed box + Open seed box
 		reg(24882, 25629);                         // Plank sack
 
 		// Void Knight armour (base, Trouver (l), Shattered Relics (or)/(lor), and Elite Void upgrades)
@@ -108,7 +108,7 @@ public final class GearVariantRegistry
 		reg(22322, 22477, 22441, 24186, 27550, 27551, 27552);                  // Avernic defender + (l) + kits
 		reg(6570, 24223, 13329, 24134, 21295, 24224, 21285, 24133);            // Fire cape + (l) + Fire max + Infernal cape + Max
 		reg(21295, 24224, 21285, 24133);                                       // Infernal cape + (l) + Infernal max cape
-		reg(22109, 24222, 27374, 27376, 21898, 24135, 27363, 27365, 28951, 28947, 28949, 28953, 28955, 28957, 28902, 28906); // Ava's assembler + Masori + Max + Dizana's quiver
+		reg(22109, 24222, 27374, 27376, 21898, 24135, 27363, 27365);           // Ava's assembler + Masori + Max + (l)
 		reg(28951, 28947, 28949, 28953, 28955, 28957, 28902, 28906);           // Dizana's quiver + blessed + max + (l)
 		reg(9813, 13068);                                                      // Quest point cape + (t)
 		reg(11840, 22234, 28055, 13239, 31091, 31094, 31095, 31097);           // Dragon boots + (g) + Primordial + Avernic treads
